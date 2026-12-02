@@ -21,6 +21,26 @@
 <script>try{document.documentElement.dataset.look=localStorage.getItem("fionah-theme")||"pastel"}catch(e){}</script>
 <style>
   @font-face{font-family:'Italianno';src:url('../fonts/Italianno-Regular.ttf') format('truetype');font-display:block}
+  /* 19 curly fonts Fi picked (free Google Fonts, SIL Open Font License) for the video words */
+  @font-face{font-family:'Satisfy';src:url('../fonts/curly/satisfy.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Parisienne';src:url('../fonts/curly/parisienne.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Sacramento';src:url('../fonts/curly/sacramento.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Allura';src:url('../fonts/curly/allura.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Tangerine';src:url('../fonts/curly/tangerine.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Kaushan Script';src:url('../fonts/curly/kaushan-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Yellowtail';src:url('../fonts/curly/yellowtail.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Cookie';src:url('../fonts/curly/cookie.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Lobster';src:url('../fonts/curly/lobster.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Courgette';src:url('../fonts/curly/courgette.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Italianno';src:url('../fonts/curly/italianno.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Rouge Script';src:url('../fonts/curly/rouge-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Petit Formal Script';src:url('../fonts/curly/petit-formal-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Mr Dafoe';src:url('../fonts/curly/mr-dafoe.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Pinyon Script';src:url('../fonts/curly/pinyon-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Alex Brush';src:url('../fonts/curly/alex-brush.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Dancing Script';src:url('../fonts/curly/dancing-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Great Vibes';src:url('../fonts/curly/great-vibes.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Pacifico';src:url('../fonts/curly/pacifico.woff2') format('woff2');font-display:swap}
   /* =========================================================
      fionah Motion Studio — minimal design system
      Font: Arial everywhere, logo included
@@ -334,6 +354,9 @@
   <!-- 3. Words & music -->
   <section class="card">
     <h2>3 · Words & music <small style="color:var(--muted);text-transform:none;letter-spacing:0">(optional)</small></h2>
+    <label class="f" for="wordFont">Font <small>(for Intro and Thank you)</small>:</label>
+    <select id="wordFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
+    <div id="fontPeek" style="margin-top:8px;padding:10px 12px;border-radius:var(--r);background:#2a2733;color:#fff;font-size:26px;line-height:1.3;min-height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">12 Sample Street</div>
     <label class="f">Intro:</label>
     <input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80">
     <div class="cnt" id="headlineCnt" data-lim="25"></div>
@@ -342,7 +365,7 @@
     <div class="cnt" id="sublineCnt" data-lim="40"></div>
     <label class="f">Thank you:</label>
     <input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80">
-    <div class="cnt" id="closingCnt" data-lim="25"></div>
+    <div class="cnt" id="closingCnt" data-lim="40"></div>
     <div class="drop" id="musicDrop" style="padding:14px;margin-top:16px">
       <b id="musicName">Tap To Add Music</b>
       <input type="file" id="music" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg">
@@ -613,6 +636,7 @@
     else { c.textContent = `${n} / ${lim} · too long — letters will shrink`; c.className = 'cnt bad'; }
   }
   ['headline', 'subline', 'closing'].forEach(id => { countFor(id); $(id).addEventListener('input', () => { countFor(id); draw(S.t); }); });
+  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
 
   // ---------- music: choose part, fades ----------
   const M = { start: 0, end: 0, dur: 0, fi: 2, fo: 3, fadeIn: true, fadeOut: true, loop: true, on: false, vol: 10 };
@@ -829,6 +853,56 @@
     ctx.globalAlpha = 1;
   }
 
+  // ---------- curly font for the Intro and Thank you words (Details stays plain Arial so it is easy to read) ----------
+  const FONT_SCALE = {'Satisfy':1.25,'Parisienne':1.3,'Sacramento':1.5,'Allura':1.4,'Tangerine':1.7,'Kaushan Script':1.1,'Yellowtail':1.25,'Cookie':1.4,'Lobster':1.1,'Courgette':1.05,'Italianno':1.6,'Rouge Script':1.45,'Petit Formal Script':1.0,'Mr Dafoe':1.35,'Pinyon Script':1.2,'Alex Brush':1.3,'Dancing Script':1.2,'Great Vibes':1.35,'Pacifico':1.0};   // script fonts look smaller than Arial at the same size
+  const curlyFont = () => { const v = $('wordFont') ? $('wordFont').value : ''; return FONT_SCALE[v] ? v : ''; };
+  function fontChanged() {
+    const cf = curlyFont(), pk = $('fontPeek');
+    if (pk) { pk.style.fontFamily = cf ? `'${cf}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif'; pk.style.fontWeight = cf ? '400' : '700';
+      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); pk.textContent = ($('headline').value.trim() || '12 Sample Street'); }
+    try { if (cf) document.fonts.load(`48px '${cf}'`).then(() => draw(S.t)); } catch (e) {}
+    draw(S.t);
+  }
+  // ---------- words colour: automatic (dark words on light images, white words on dark images) ----------
+  const peekCv = document.createElement('canvas'); peekCv.width = 24; peekCv.height = 10;
+  function bottomLight(s) {   // 0 = black … 1 = white, for the bottom part of the image where the words sit
+    if (s.light != null) return s.light;
+    try {
+      const pc = peekCv.getContext('2d', { willReadFrequently: true }), w = s.src.width, h = s.src.height;
+      pc.drawImage(s.src, 0, h * 0.55, w, h * 0.45, 0, 0, 24, 10);
+      const d = pc.getImageData(0, 0, 24, 10).data; let sum = 0;
+      for (let i = 0; i < d.length; i += 4) sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      s.light = sum / (d.length / 4);
+    } catch (e) { s.light = 0; }   // if the image cannot be read, keep white words
+    return s.light;
+  }
+  function wordsDark(si, where) {
+    const s = S.slides[si]; return !!s && (where === 'middle' ? middleLight(s) : bottomLight(s)) > 0.58;
+  }
+  function middleLight(s) {   // the middle band of the image, where Thank you sits
+    if (s.lightMid != null) return s.lightMid;
+    try {
+      const pc = peekCv.getContext('2d', { willReadFrequently: true }), w = s.src.width, h = s.src.height;
+      pc.drawImage(s.src, w * 0.1, h * 0.38, w * 0.8, h * 0.24, 0, 0, 24, 10);
+      const d = pc.getImageData(0, 0, 24, 10).data; let sum = 0;
+      for (let i = 0; i < d.length; i += 4) sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      s.lightMid = sum / (d.length / 4);
+    } catch (e) { s.lightMid = 0; }
+    return s.lightMid;
+  }
+  function drawThanks(text, alpha, dark) {   // Thank you, just above the address
+    if (!text || alpha <= 0) return;
+    const W = cv.width, H = cv.height, u = Math.min(W, H), pad = u * 0.07, maxW = W - pad * 2;
+    const cf = curlyFont(), k = cf ? (FONT_SCALE[cf] || 1.25) : 1;
+    const fam = cf ? `400 {s}px '${cf}', Arial, sans-serif` : '700 {s}px Arial, Arimo, Helvetica, sans-serif';
+    const f = fitLines(text, fam, u * 0.05 * k, u * 0.036 * k, maxW, 2);
+    ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.shadowColor = dark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.6)'; ctx.shadowBlur = u * 0.025;
+    ctx.fillStyle = dark ? '#16131c' : '#ffffff';
+    let yb = wordsTop != null ? wordsTop : H - pad;   // just above the address (or at the bottom if there is no address)
+    for (let i = f.lines.length - 1; i >= 0; i--) { ctx.fillText(f.lines[i], pad, yb, maxW); yb -= f.size * 1.2; }
+    ctx.restore();
+  }
   // split text into at most `max` lines that fit `maxW` (long addresses wrap neatly)
   function wrap(text, maxW, max) {
     const words = text.split(/\s+/).filter(Boolean), lines = [];
@@ -853,28 +927,34 @@
     ctx.font = weightFamily.replace('{s}', Math.round(s));
     return { lines: wrap(text, maxW, max), size: s };
   }
-  function drawText(main, sub, alpha) {
+  let wordsTop = null;
+  function drawText(main, sub, alpha, si) {
     if (!main && !sub || alpha <= 0) return;
     const W = cv.width, H = cv.height, u = Math.min(W, H);
+    const dark = wordsDark(si);   // dark words on light images, white words on dark images
     const pad = u * 0.07, maxW = W - pad * 2;
     const g = ctx.createLinearGradient(0, H * 0.5, 0, H);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.62)');
+    const bandC = dark ? '255,255,255' : '0,0,0'; g.addColorStop(0, `rgba(${bandC},0)`); g.addColorStop(1, `rgba(${bandC},${dark ? 0.55 : 0.62})`);
     ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(0, H * 0.5, W, H * 0.5);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = u * 0.02;
+    ctx.shadowColor = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)'; ctx.shadowBlur = u * 0.02;
     let yb = H - pad;
     if (sub) {
       const f = fitLines(sub, '400 {s}px Arial, Arimo, Helvetica, sans-serif', u * 0.038, u * 0.03, maxW, 2);
-      ctx.fillStyle = '#e9dcc4';
+      ctx.fillStyle = dark ? '#3b3226' : '#e9dcc4';
       for (let i = f.lines.length - 1; i >= 0; i--) { ctx.fillText(f.lines[i], pad, yb, maxW); yb -= f.size * 1.35; }
       yb -= u * 0.012;
     }
     if (main) {
-      const f = fitLines(main, '700 {s}px Arial, Arimo, Helvetica, sans-serif', u * 0.068, u * 0.05, maxW, 2);
-      ctx.fillStyle = '#ffffff';
+      const cf = curlyFont(), k = cf ? (FONT_SCALE[cf] || 1.25) : 1;
+      const fam = cf ? `400 {s}px '${cf}', Arial, sans-serif` : '700 {s}px Arial, Arimo, Helvetica, sans-serif';
+      const f = fitLines(main, fam, u * 0.068 * k, u * 0.05 * k, maxW, 2);
+      ctx.fillStyle = dark ? '#16131c' : '#ffffff';
       let top = yb;
       for (let i = f.lines.length - 1; i >= 0; i--) { ctx.fillText(f.lines[i], pad, yb, maxW); top = yb; yb -= f.size * 1.18; }
+      yb = top - f.size * 1.0;
     }
+    wordsTop = yb;   // Thank you sits just above these words
     ctx.shadowBlur = 0; ctx.globalAlpha = 1;
   }
 
@@ -893,19 +973,26 @@
     // words
     const safe = id => wordsOk(id) ? $(id).value.trim() : '';   // blocked words are never drawn
     const h = safe('headline'), sl = safe('subline'), cl = safe('closing');
+    // Intro and Details stay on EVERY image (Fi, 2 Dec); their colour follows each image, blending during the soft fades
+    wordsTop = null;
     if (h || sl) {
-      const a = Math.min(clamp((t - 1) / 1.2), clamp((st - 0.5 - t) / 1.2));
-      drawText(h, sl, easeSine(a));
-    }
-    if (cl) {
-      const s0 = T - tr - S.imgSec + 1, e0 = T - 0.3;
-      const a = Math.min(clamp((t - s0) / 1.2), clamp((e0 - t) / 1.5));
-      drawText(cl, '', easeSine(a));
+      const a = easeSine(clamp((t - 1) / 1.2));
+      if (k > 0 && local < tr) { const e = easeSine(local / tr); drawText(h, sl, a * (1 - e), k - 1); drawText(h, sl, a * e, k); }
+      else drawText(h, sl, a, k);
     }
     // fade from black at start, to black at end
     const fin = 1 - clamp(t / 1.2), fout = clamp((t - (T - tr)) / tr);
     const blk = Math.max(fin, easeSine(fout));
     if (blk > 0) { ctx.globalAlpha = blk; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    // Thank you: only on the last 2 images, in the middle, and it stays on while the video fades to black (Fi, 2 Dec)
+    if (cl) {
+      const s0 = Math.max(0, n - 2) * st, a = easeSine(clamp((t - s0 - 0.6) / 1.2));
+      if (a > 0) {
+        const dk = wordsDark(n - 1) && fin === 0 ? 1 - blk : 0;   // dark words on a light image; white again as it fades to black
+        if (dk > 0) drawThanks(cl, a * dk, true);
+        if (dk < 1) drawThanks(cl, a * (1 - dk), false);
+      }
+    }
     if (showMark()) drawMark(W, H);
   }
 

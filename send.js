@@ -53,6 +53,17 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       m.textContent = list.length === 1 ? SMALL_MSG(list[0]) : `Images ${list.join(', ')} are small and may not appear clearly on all screens. For the best result, please send the original images.`;
     }
 
+    // font for the address on the video (Fi, 2 Dec): the strip shows the address in that font
+    const FONT_SCALE = {'Satisfy':1.25,'Parisienne':1.3,'Sacramento':1.5,'Allura':1.4,'Tangerine':1.7,'Kaushan Script':1.1,'Yellowtail':1.25,'Cookie':1.4,'Lobster':1.1,'Courgette':1.05,'Italianno':1.6,'Rouge Script':1.45,'Petit Formal Script':1.0,'Mr Dafoe':1.35,'Pinyon Script':1.2,'Alex Brush':1.3,'Dancing Script':1.2,'Great Vibes':1.35,'Pacifico':1.0};
+    const fontUpd = () => {
+      const f = $('#sbFont').value, pk = $('#sbFontPeek'), k = FONT_SCALE[f] || 1;
+      pk.style.fontFamily = f ? `'${f}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif';
+      pk.style.fontWeight = f ? '400' : '700';
+      pk.style.setProperty('font-size', Math.round(22 * k) + 'px', 'important');
+      pk.textContent = $('#sbAddr').value.trim() || '12 Sample Street';
+    };
+    $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); fontUpd();
+
     // letter counters (same limits as the app: address 25, notes 40)
     box.querySelectorAll('input[data-lim]').forEach(inp => {
       const out = inp.parentElement.querySelector('.cnt[data-for="' + inp.id + '"]');
@@ -210,7 +221,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), notes: $('#sbNotes').value.trim(), length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: $('#sbNotes').value.trim(), length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)

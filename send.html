@@ -246,6 +246,28 @@
   body, body *{font-weight:700 !important}
 </style>
 <link rel="stylesheet" href="send.css">
+<style>
+  /* 19 curly fonts Fi picked (free Google Fonts, SIL Open Font License) for the address on the video */
+  @font-face{font-family:'Alex Brush';src:url('fonts/curly/alex-brush.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Allura';src:url('fonts/curly/allura.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Cookie';src:url('fonts/curly/cookie.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Courgette';src:url('fonts/curly/courgette.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Dancing Script';src:url('fonts/curly/dancing-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Great Vibes';src:url('fonts/curly/great-vibes.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Italianno';src:url('fonts/curly/italianno.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Kaushan Script';src:url('fonts/curly/kaushan-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Lobster';src:url('fonts/curly/lobster.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Mr Dafoe';src:url('fonts/curly/mr-dafoe.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Pacifico';src:url('fonts/curly/pacifico.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Parisienne';src:url('fonts/curly/parisienne.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Petit Formal Script';src:url('fonts/curly/petit-formal-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Pinyon Script';src:url('fonts/curly/pinyon-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Rouge Script';src:url('fonts/curly/rouge-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Sacramento';src:url('fonts/curly/sacramento.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Satisfy';src:url('fonts/curly/satisfy.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Tangerine';src:url('fonts/curly/tangerine.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Yellowtail';src:url('fonts/curly/yellowtail.woff2') format('woff2');font-display:swap}
+</style>
 <style id="tapfix">
   /* No grey/blue flash or leftover outline when tapping; outline stays for keyboard users */
   html{-webkit-tap-highlight-color:transparent}
@@ -281,6 +303,9 @@
     <label for="sbPack">Enter your Emailed Stripe Receipt Number:</label>
     <input type="text" id="sbPack" autocomplete="off" inputmode="numeric" maxlength="20" placeholder="e.g. #1234-5678">
     <div class="packnote"></div>
+    <label for="sbFont">Font for the address on your video:</label>
+    <select id="sbFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
+    <div id="sbFontPeek" class="fontpeek" aria-hidden="true">12 Sample Street</div>
     <label for="sbAddr">Property address (25 characters):</label>
     <input type="text" id="sbAddr" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street, 1234">
     <div class="cnt" data-for="sbAddr"></div>

@@ -125,3 +125,7 @@
 
 /* Collect My Video: messages and replies (28 Nov) */
 .gmsgs{text-align:left;margin-top:16px}.gmsg{border:1.5px solid #E2E0EA;border-radius:6px;padding:10px 12px;margin:8px 0}.gmsg p{margin:6px 0}.greply{background:#F3F0FF;border-radius:4px;padding:8px 10px;color:#111014}
+
+/* font choice for the address on the video (Fi, 2 Dec) */
+.sendbox select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-field);color:var(--sb-ink)}
+.sendbox .fontpeek{margin:8px 0 4px;padding:10px 12px;border-radius:4px;background:#2a2733;color:#fff;line-height:1.3;min-height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700}
