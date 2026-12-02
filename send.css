@@ -129,3 +129,6 @@
 /* font choice for the address on the video (Fi, 2 Dec) */
 .sendbox select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-field);color:var(--sb-ink)}
 .sendbox .fontpeek{margin:8px 0 4px;padding:10px 12px;border-radius:4px;background:#1F2E2C;color:#fff;line-height:1.3;min-height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700}
+
+/* pointer finger only on things that really click (Fi, 3 Dec) */
+.sendbox button:not(:disabled),.sendbox select,.sendbox input[type=checkbox],.sendbox input[type=radio]{cursor:pointer}

@@ -110,6 +110,9 @@
   .card .hint{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.5}
   .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
         border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:24px 12px;text-align:center;cursor:pointer;background:var(--field)}
+  /* pointer finger only on things that really click (Fi, 3 Dec) */
+  button:not(:disabled),select,input[type=range],input[type=checkbox],input[type=radio],input[type=color],summary,#musicDrop{cursor:pointer}
+  #drop{cursor:default}
   .drop b{font-size:15px}
   .drop small{color:var(--muted);line-height:1.5}
   .drop.hot{border-color:var(--gold);background:var(--soft)}
