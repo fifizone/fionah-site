@@ -461,6 +461,17 @@
   // ---------- loading photos ----------
   const BLOCKED = { blocked: true };
   const BLOCK_MSG = "One or more of your images has been red flagged and cannot be used.";
+  // Terms (Fi, 2 Dec): if three images cannot be accepted, the video is stopped. Credits will not be refunded.
+  const MAX_REFUSED = 3;
+  const STOP_MSG = "Three images could not be accepted, so this video has been stopped. Credits will not be refunded.";
+  let refused = 0, videoStopped = false;
+  function refuseOne() {   // count a refused image; the third one stops the video
+    refused++;
+    if (refused < MAX_REFUSED || videoStopped) return false;
+    videoStopped = true; S.slides = [];
+    try { renderList(); renderStats(); draw(S.t); } catch (e) {}
+    toast(STOP_MSG); return true;
+  }
   const WORDS_MSG = "Please change these words. Motion Studio does not accept rude, sexual or violent words.";
   async function loadFile(file) {
     const url = URL.createObjectURL(file);
@@ -487,6 +498,7 @@
   async function addFiles(list) {
     const files = [...list].filter(f => f.type.startsWith('image/') || /\.(heic|heif|jpe?g|png|webp|gif|bmp|tiff?|avif)$/i.test(f.name));
     if (!files.length) return;
+    if (videoStopped) return toast(STOP_MSG);
     // photo limit: free videos up to 10 photos, credit (no icon) videos up to 15
     const max = photoMax();
     if (S.slides.length >= max) return toast(photoLimitMsg());
@@ -496,7 +508,7 @@
     for (const f of files) {
       if (S.slides.length >= max) break;
       const s = await loadFile(f);
-      if (s === BLOCKED) blocked++; else if (s) S.slides.push(s); else bad++;
+      if (s === BLOCKED) { blocked++; if (refuseOne()) return; } else if (s) S.slides.push(s); else bad++;
       renderStats(bad);
     }
     renderList(); renderStats(bad); if (S.preset) applyPreset(S.preset); draw(S.t);
@@ -818,7 +830,7 @@
         if (!b64) throw new Error('no data');
         const blob = b64ToBlob(b64, f.mimeType);
         const s = await loadFile(new File([blob], f.title || 'drive-image', { type: f.mimeType }));
-        if (s === BLOCKED) { bad++; toast(BLOCK_MSG); } else if (s) { S.slides.push(s); ok++; } else bad++;
+        if (s === BLOCKED) { bad++; if (refuseOne()) { closeModal(); return; } toast(BLOCK_MSG); } else if (s) { S.slides.push(s); ok++; } else bad++;
       } catch (e) {
         bad++;
         if (e && e.code && e.code !== 'tool_error') { closeModal(); renderList(); renderStats(); draw(S.t); return toast(mcpMsg(e)); }
@@ -1255,6 +1267,7 @@
   }
 
   $('makeBtn').onclick = () => {
+    if (videoStopped) return toast(STOP_MSG);
     if (!S.slides.length) return toast('Add your images first 📷');
     if (!allWordsOk()) return toast(WORDS_MSG);
     if (S.slides.length > photoMax()) return toast(photoLimitMsg() + ' Please remove ' + (S.slides.length - photoMax()) + ' image' + (S.slides.length - photoMax() === 1 ? '' : 's') + ' first.');
