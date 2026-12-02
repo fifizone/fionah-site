@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preload" href="fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fionah — Turn Your Property Images Into Videos</title>
@@ -528,9 +529,9 @@
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
         <div class="wbt-wrap">
-          <div class="wbt wbt-write"><img src="img/teacher/write-body.webp" alt="" width="720" height="1280" loading="lazy"><img class="hand" src="img/teacher/write-hand.webp" alt="" width="720" height="1280" loading="lazy"></div>
-          <div class="wbt wbt-wipe"><img src="img/teacher/wipe-body.webp" alt="" width="720" height="1280" loading="lazy"><img class="hand" src="img/teacher/wipe-hand.webp" alt="" width="720" height="1280" loading="lazy"></div>
-          <div class="wbt wbt-face"><img src="img/teacher/face.webp" alt="" width="720" height="1280" loading="lazy"></div>
+          <div class="wbt wbt-write"><img src="img/teacher/write-body.webp" alt="" width="720" height="1280" loading="eager"><img class="hand" src="img/teacher/write-hand.webp" alt="" width="720" height="1280" loading="eager"></div>
+          <div class="wbt wbt-wipe"><img src="img/teacher/wipe-body.webp" alt="" width="720" height="1280" loading="eager"><img class="hand" src="img/teacher/wipe-hand.webp" alt="" width="720" height="1280" loading="eager"></div>
+          <div class="wbt wbt-face"><img src="img/teacher/face.webp" alt="" width="720" height="1280" loading="eager"></div>
         </div>
       </div>
       <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
@@ -791,16 +792,20 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
     ls.forEach((l, j) => { l.className = 'wbl'; l.style.display = j === k ? '' : 'none'; l.querySelectorAll('.ln span').forEach(sp => sp.style.clipPath = ''); });
     [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
     pose('write'); phase = 'busy';
-    writeLines([...ls[k].querySelectorAll('.ln span')], 0, () => {
+    timer = setTimeout(() => writeLines([...ls[k].querySelectorAll('.ln span')], 0, () => {
       ls[k].classList.add('shown'); ls[k].querySelectorAll('.ln span').forEach(sp => sp.style.clipPath = '');
       glide(restPoint(), 600, () => {                              // step back to the start of the board
         pose('face');                                               // turn to the class
         timer = setTimeout(() => { pose('write');                   // turn back to the board
           timer = setTimeout(() => { wipeBoard(() => { k = (k + 1) % ls.length; next(); }); }, 600); }, 8000);   // then wipe it clean
       });
-    });
+    }), 450);   // give her time to finish turning to the board before the marker moves
   };
-  const play = () => { if (phase === 'busy' || paused || !seen) return; next(); };
+  let ready = false;
+  const imgs = [...wrap.querySelectorAll('img')];
+  Promise.all([document.fonts ? document.fonts.load("1em 'Permanent Marker'") : 0, ...imgs.map(i => i.decode ? i.decode().catch(() => 0) : 0)])
+    .then(() => { ready = true; settle(); play(); });   // start only when the marker writing style and her pictures are loaded
+  const play = () => { if (!ready || phase === 'busy' || paused || !seen) return; next(); };
   const stop = () => { clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; phase = 'idle'; };
   btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent); paused ? stop() : play(); });
   const fit = () => ls.forEach(l => {   // every word must fit on the board: shrink a lesson's writing if a line is too long
