@@ -129,9 +129,13 @@
   .pickbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #A9B0BC}
   input[type=file]{display:none}
   .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .overbar{display:flex;height:22px;border-radius:var(--r);overflow:hidden;margin:6px 0 4px;border:1px solid var(--line)}
-  .ob-ok{background:var(--gold)} .ob-bad{flex:1;background:var(--bad)}
-  .ob-nums{position:relative;height:24px;margin:0 0 6px;font-weight:700;color:var(--text)}
+  /* over-time pop-up: same in every colour look (Fi, 3 Dec) — chrome = allowed time on a white time line; small chrome OK button */
+  .overbar{display:flex;height:22px;border-radius:var(--r);overflow:hidden;margin:6px 0 4px;background:#FFFFFF;border:1.5px solid #9AA3B2}
+  .ob-ok{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%)} .ob-bad{flex:1;background:#FFFFFF}
+  .ob-acts{display:flex;justify-content:center}
+  .ob-ok-btn{font:inherit;font-weight:700;color:#111014;background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%);border:none;border-radius:var(--r);padding:8px 26px;box-shadow:3px 3px 0 #A9B0BC;cursor:pointer}
+  .ob-ok-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #A9B0BC}
+  .ob-nums{position:relative;height:24px;margin:0 0 6px;font-weight:700;color:#111014}
   .ob-nums span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
   .ob-nums span::before{content:'';position:absolute;left:50%;top:-4px}
   .ob-nums span.ob-end{transform:translateX(-100%);color:var(--bad)}
@@ -1148,7 +1152,7 @@
     openModal(`<div class="ob-nums"><span style="left:${pc}%">${fmt(lim)}</span></div>
       <div class="overbar" aria-label="${fmt(T)} of ${fmt(lim)}"><div class="ob-ok" style="width:${pc}%"></div><div class="ob-bad"></div></div>
       <div class="ob-nums"><span style="left:100%" class="ob-end">${fmt(T)}</span></div>
-      <div class="acts"><button class="b1" id="okx">OK</button></div>`);
+      <div class="ob-acts"><button class="ob-ok-btn" id="okx">OK</button></div>`);
     $('okx').onclick = closeModal;
   }
   let wasOver = false, overTimer = 0;
