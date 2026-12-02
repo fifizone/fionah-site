@@ -366,39 +366,47 @@
   [data-look="purple"] .cur button.on::after{box-shadow:none}
   .themer .t4{background:linear-gradient(135deg,#4B33C4 50%,#FFFFFF 50%);box-shadow:inset 0 0 0 1px #E4E2EC}
 
-  /* "How Our Packages Work" whiteboard video (Fi, 2 Dec): one scene at a time draws itself, like a whiteboard video. Made in code: free, no credits */
+  /* "How Our Packages Work" whiteboard lesson (Fi, 3 Dec): a cartoon teacher (made in Higgsfield Unlimited mode, 0 credits)
+     writes each instruction in black and purple marker, turns to the class for 8 seconds, turns back, wipes the board, writes the next one */
+  @font-face{font-family:'Permanent Marker';src:url('fonts/permanent-marker.woff2') format('woff2');font-display:swap}
   :root{--wb-accent:#1E8C7E}
   [data-look="purple"]{--wb-accent:#4B33C4}
   .wb{background:#FFFFFF;color:#111014;border:2px solid #111014;border-radius:14px;padding:14px;box-shadow:6px 6px 0 rgba(17,16,20,.12)}
-  .wb-stage{position:relative;aspect-ratio:16/9;background:#FDFDFB;border:1.5px solid #D6DAE0;border-radius:10px;overflow:hidden}
-  .wb-title{position:absolute;top:10px;left:0;right:0;text-align:center;font-weight:700;color:#6B7384;letter-spacing:.02em}
-  .wbs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 16px 10px;text-align:center;opacity:0;transition:opacity .45s ease}
-  .wbs.on{opacity:1}
-  .wbs svg{width:min(26%,130px);height:auto;fill:none;stroke:#111014;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .wbs svg *{stroke-dasharray:200;stroke-dashoffset:200}
-  .wbs svg .a{stroke:var(--wb-accent)}
-  .wbs.on svg *{animation:wbdraw 1.4s ease forwards}
-  .wbs.on svg .a{animation-delay:.5s}
-  .wbs b{color:var(--wb-accent);font-size:22px !important;clip-path:inset(0 100% 0 0)}
-  .wbs span{color:#111014;max-width:30em;line-height:1.35;clip-path:inset(0 100% 0 0)}
-  .wbs.on b{animation:wbwrite .9s steps(18) .9s forwards}
-  .wbs.on span{animation:wbwrite 1.2s steps(26) 1.6s forwards}
-  @keyframes wbdraw{to{stroke-dashoffset:0}}
+  .wb-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#EFEDE8,#E4E1DA);border-radius:10px;overflow:hidden;container-type:inline-size}
+  .wb-board{position:absolute;left:4%;right:4%;top:6%;bottom:16%;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
+  #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
+  .wbl{position:absolute;left:31%;right:4%;top:20%;display:flex;flex-direction:column;gap:2.6cqw;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.2}
+  #wbLesson .wbl b{font-weight:400;font-size:6cqw !important;color:#4B33C4;clip-path:inset(0 100% 0 0)}
+  #wbLesson .wbl span{font-size:3.8cqw !important;color:#111014;clip-path:inset(0 100% 0 0)}
+  .wbl.write b{animation:wbwrite 1.4s steps(22) forwards}
+  .wbl.write span{animation:wbwrite 2s steps(30) 1.5s forwards}
+  .wbl.shown b,.wbl.shown span{clip-path:inset(0 0 0 0)}
+  .wbl.wipe{transition:clip-path 1.4s ease-in-out;clip-path:inset(0 0 0 100%)}
   @keyframes wbwrite{to{clip-path:inset(0 0 0 0)}}
+  .wb-tray{position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
+  .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
+  .wb-tray i.p{left:70%;background:#4B33C4}
+  .wb-tray i.e{left:80%;width:7cqw;height:1.6cqw;background:#8A93A3;border-radius:.3cqw}
+  .wbt{position:absolute;left:-2%;top:14%;height:125%;width:auto;opacity:0;transition:opacity .35s ease;pointer-events:none;filter:drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.18))}
+  .wbt.on{opacity:1}
+  .wbt-write.on.busy{animation:wbhand .5s ease-in-out infinite alternate}
+  .wbt-wipe.on{animation:wbwipe .45s ease-in-out infinite alternate}
+  @keyframes wbhand{to{transform:translate(.4cqw,-.25cqw)}}
+  @keyframes wbwipe{from{transform:translateX(-.8cqw)}to{transform:translateX(1.2cqw)}}
   .wb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
   .wb-dots{display:flex;gap:6px;flex-wrap:wrap}
   .wb-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--wb-accent);display:block}
   .wb-dots i.on{background:var(--wb-accent)}
   .wb-play{font:inherit;font-weight:700;background:#FFFFFF;color:#111014;border:1.5px solid #111014;border-radius:8px;padding:6px 14px;cursor:pointer}
-    .wbs{padding-left:30%}
-  .wb-teacher{position:absolute;left:3%;bottom:4%;height:82%;width:auto;fill:none;stroke:#111014;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .wb-teacher .fill{fill:#111014;stroke:none}
-  .wb-teacher .a{stroke:var(--wb-accent)}
-  .wb-arm{transform-origin:57px 60px}
-  .wb-arm.point{animation:wbpoint 2.6s ease-in-out}
-  @keyframes wbpoint{0%{transform:rotate(18deg)}25%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
-  @media (max-width:520px){.wbs{padding-left:34%}.wbs b{font-size:18px !important}}
-  @media (prefers-reduced-motion:reduce){.wbs svg *,.wbs b,.wbs span{animation:none !important;stroke-dashoffset:0;clip-path:none}.wb-arm.point{animation:none}}
+  @media (max-width:560px){
+    .wb-stage{aspect-ratio:4/5}
+    .wb-board{top:4%;bottom:44%;left:3%;right:3%}
+    .wbl{left:6%;right:6%;top:20%;gap:3cqw}
+    #wbLesson .wbl b{font-size:7cqw !important}#wbLesson .wbl span{font-size:5.4cqw !important}
+    #wbLesson .wb-head{font-size:3.4cqw !important}
+    .wbt{left:2%;top:34%;height:92%}
+  }
+  @media (prefers-reduced-motion:reduce){.wbl b,.wbl span{animation:none !important;clip-path:none}.wbt{animation:none !important}}
   .wb-more{margin-top:14px;color:#111014}
   .wb-more summary{cursor:pointer;font-weight:700;color:var(--wb-accent);text-align:center}
   .wb-more p,.wb-more li{color:#111014}
@@ -502,26 +510,24 @@
       <div class="price"><h3>Standard</h3><div class="amt">$79<small>AUD</small></div><ul><li>3 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01">Buy Standard</a></div>
       <div class="price"><h3>Agent Pack</h3><div class="amt">$199<small>AUD</small></div><ul><li>8 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/6oUbJ20g62co31i1el4AU02">Buy Agent Pack</a></div>
     </div>
-    <div class="pnote wb" aria-label="How our packages work">
-      <div class="wb-stage" role="img" aria-label="How our packages work: ready in 24 hours Monday to Friday; each video can be a different property; send images with your Emailed Stripe Receipt Number; collect with your Order Number and Private Code; downloaded videos are yours; unused videos and credits do not expire; keep your numbers safe; no GST added; need it sooner, use Motion Studio.">
-        <div class="wb-title">How Our Packages Work</div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5" class="a"/></svg><b>Ready In 24 Hours</b><span>Monday to Friday, Perth time</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 26l9-8 9 8v14H5z"/><path d="M25 26l9-8 9 8v14H25z" class="a"/></svg><b>Different Homes</b><span>Each video can be a different property</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 34V12" class="a"/><path d="M15 21l9-9 9 9" class="a"/><path d="M10 38h28"/></svg><b>One Video At A Time</b><span>Send images with your Emailed Stripe Receipt Number</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="20" rx="3"/><path d="M13 22h10M13 27h16" class="a"/><circle cx="35" cy="24" r="2.5"/></svg><b>Collect Them All</b><span>With your Order Number and Private Code</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10v22"/><path d="M15 24l9 9 9-9"/><path d="M10 38h28" class="a"/></svg><b>Yours To Use</b><span>Downloaded videos are yours</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 24c0-4 3-7 6-7 6 0 8 14 14 14 3 0 6-3 6-7s-3-7-6-7c-6 0-8 14-14 14-3 0-6-3-6-7z" class="a"/></svg><b>Never Expire</b><span>Unused videos and credits do not expire</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="22" width="24" height="18" rx="3"/><path d="M17 22v-5a7 7 0 0114 0v5"/><circle cx="24" cy="31" r="2" class="a"/></svg><b>Keep Them Safe</b><span>Keep your numbers safe</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h16l16 16-14 14L10 24z"/><circle cx="17" cy="18" r="2.5" class="a"/></svg><b>No GST Added</b><span>The checkout price is the full price</span></div>
-        <div class="wbs"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="34" height="24" rx="3"/><path d="M21 19l9 5-9 5z" class="a"/></svg><b>Need It Sooner?</b><span>Make it yourself in Motion Studio</span></div>
-        <svg class="wb-teacher" viewBox="0 0 100 170" aria-hidden="true">
-          <circle cx="44" cy="30" r="15"/><path d="M30 24c2-12 26-14 29 0" /><circle cx="44" cy="12" r="6"/>
-          <circle cx="39" cy="30" r="1.4" class="fill"/><circle cx="50" cy="30" r="1.4" class="fill"/><path d="M38 37c4 4 9 4 13 0"/>
-          <path d="M44 45v6"/><path d="M30 55h28l10 62H20z" class="a"/>
-          <path d="M34 117v40M54 117v40M28 157h12M50 157h12"/>
-          <path d="M31 60l-12 30 6 4"/>
-          <g class="wb-arm"><path d="M57 60l20-14"/><path d="M77 46l18-16" class="a"/></g>
-        </svg>
+    <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
+      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Monday to Friday, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number; collect with your Order Number and Private Code; downloaded videos are yours; unused videos and credits do not expire; keep your numbers safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
+        <div class="wb-board">
+          <div class="wb-head">How Our Packages Work</div>
+          <div class="wbl"><b>Ready In 24 Hours</b><span>Monday to Friday, Perth time</span></div>
+          <div class="wbl"><b>Different Homes</b><span>Each video can be a different property</span></div>
+          <div class="wbl"><b>One Video At A Time</b><span>Send images with your Emailed Stripe Receipt Number</span></div>
+          <div class="wbl"><b>Collect Them All</b><span>With your Order Number and Private Code</span></div>
+          <div class="wbl"><b>Yours To Use</b><span>Downloaded videos are yours</span></div>
+          <div class="wbl"><b>Never Expire</b><span>Unused videos and credits do not expire</span></div>
+          <div class="wbl"><b>Keep Them Safe</b><span>Keep your numbers safe</span></div>
+          <div class="wbl"><b>No GST Added</b><span>The checkout price is the full price</span></div>
+          <div class="wbl"><b>Need It Sooner?</b><span>Make it yourself in Motion Studio</span></div>
+          <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
+        </div>
+        <img class="wbt wbt-write" src="img/teacher/write.webp" alt="" width="720" height="1280" loading="lazy">
+        <img class="wbt wbt-wipe" src="img/teacher/wipe.webp" alt="" width="720" height="1280" loading="lazy">
+        <img class="wbt wbt-face" src="img/teacher/face.webp" alt="" width="720" height="1280" loading="lazy">
       </div>
       <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
       <details class="wb-more"><summary>Read The Full Details</summary>
@@ -734,22 +740,32 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
 });
 </script>
 <script>
-// whiteboard video: plays scene by scene (about 4 seconds each) while it is on screen, then starts again
+// whiteboard lesson: write (about 3.5 s) -> turn to the class (8 s) -> turn back and wipe (1.6 s) -> next instruction
 (() => {
   const wb = document.querySelector('.wb'); if (!wb) return;
-  const sc = [...wb.querySelectorAll('.wbs')], dots = wb.querySelector('.wb-dots'), btn = wb.querySelector('.wb-play'), arm = wb.querySelector('.wb-arm');
-  sc.forEach(() => dots.appendChild(document.createElement('i')));
-  let k = -1, timer = 0, seen = false, paused = false;
-  const show = i => {
-    k = (i + sc.length) % sc.length;
-    sc.forEach((s, j) => s.classList.toggle('on', j === k));
-    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
-    arm.classList.remove('point'); void arm.getBoundingClientRect(); arm.classList.add('point');   // the teacher points to the new picture
-  };
-  const tick = () => { show(k + 1); timer = setTimeout(tick, 4200); };
-  const play = () => { if (timer || paused || !seen) return; tick(); };
+  const ls = [...wb.querySelectorAll('.wbl')], dots = wb.querySelector('.wb-dots'), btn = wb.querySelector('.wb-play');
+  const T = { write: wb.querySelector('.wbt-write'), wipe: wb.querySelector('.wbt-wipe'), face: wb.querySelector('.wbt-face') };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ls.forEach(() => dots.appendChild(document.createElement('i')));
+  let k = 0, step = 0, timer = 0, seen = false, paused = false;
+  const pose = p => Object.entries(T).forEach(([n, el]) => el.classList.toggle('on', n === p));
+  const steps = [
+    () => { // write the next instruction
+      ls.forEach((l, j) => { l.className = 'wbl'; l.style.display = j === k ? '' : 'none'; });
+      [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
+      void ls[k].offsetWidth; ls[k].classList.add(calm ? 'shown' : 'write');
+      pose('write'); T.write.classList.add('busy');
+      return calm ? 600 : 3600;
+    },
+    () => { T.write.classList.remove('busy'); ls[k].classList.add('shown'); pose('face'); return 8000; },   // face the class for 8 seconds
+    () => { pose('write'); return 700; },                                                                    // turn back to the board
+    () => { pose('wipe'); ls[k].classList.add('wipe'); return 1600; },                                      // wipe the board clean
+  ];
+  const run = () => { const wait = steps[step](); step = (step + 1) % steps.length; if (step === 0) k = (k + 1) % ls.length; timer = setTimeout(run, wait); };
+  const play = () => { if (timer || paused || !seen) return; run(); };
   const stop = () => { clearTimeout(timer); timer = 0; };
   btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent); paused ? stop() : play(); });
+  pose('face');
   if (!('IntersectionObserver' in window)) { seen = true; return play(); }
   new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); seen ? play() : stop(); }, { threshold: 0.3 }).observe(wb);
 })();
