@@ -129,10 +129,12 @@
   .pickbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #A9B0BC}
   input[type=file]{display:none}
   .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .pill.fitbtn{cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--btn-ink);background:var(--btn);border-color:transparent}
-  [data-look="pastel"] .pill.fitbtn{box-shadow:inset 0 0 0 1.5px #1E8C7E,3px 3px 0 #A9B0BC}
-  [data-look="purple"] .pill.fitbtn{box-shadow:inset 0 0 0 1.5px #4B33C4,3px 3px 0 #A9B0BC}
-  [data-look="classic"] .pill.fitbtn,[data-look="night"] .pill.fitbtn{box-shadow:3px 3px 0 #A9B0BC}
+  .overbar{display:flex;height:22px;border-radius:var(--r);overflow:hidden;margin:6px 0 4px;border:1px solid var(--line)}
+  .ob-ok{background:var(--gold)} .ob-bad{flex:1;background:var(--bad)}
+  .ob-nums{position:relative;height:24px;margin:0 0 6px;font-weight:700;color:var(--text)}
+  .ob-nums span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+  .ob-nums span::before{content:'';position:absolute;left:50%;top:-4px}
+  .ob-nums span.ob-end{transform:translateX(-100%);color:var(--bad)}
   .pill{background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;font-size:13px;color:var(--muted)}
   .pill b{color:var(--text);font-weight:700}
   .list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
@@ -590,11 +592,12 @@
     $('stats').innerHTML = n ? `
       <span class="pill"><b>${n}</b> of ${photoMax()} images</span>
       <span class="pill"${tooLong() ? ' style="color:var(--bad);border-color:var(--bad)"' : ''}>Video length <b>${fmt(total())}</b> of ${fmt(secsMax())}</span>
-      ${tooLong() ? `<button class="pill fitbtn" id="fitBtn" type="button">Make It Fit</button>` : ''}
       <span class="pill">File about <b>${Math.max(1, Math.round(bitrate() * total() / 8 / 1048576))} MB</b></span>
       ${bad ? `<span class="pill" style="color:var(--bad)">${bad} could not open</span>` : ''}` : '';
     $('timeLbl').textContent = `${fmt(S.t)} / ${fmt(total())}`;
-    const fb = $('fitBtn'); if (fb) fb.onclick = makeItFit;
+    const over = n > 0 && tooLong();
+    if (over && !wasOver) { clearTimeout(overTimer); overTimer = setTimeout(() => { if (S.slides.length && tooLong() && !S.recording) showOver(); }, 1200); }   // wait until images finish loading
+    if (!over) clearTimeout(overTimer); wasOver = over;
     if (typeof musicInfo === 'function') musicInfo();
   }
   function resolveMotion(i) { const m = S.slides[i].motion; return m === 'auto' ? AUTO[i % AUTO.length] : m; }
@@ -1139,20 +1142,16 @@
   const SECS_FREE = 60, SECS_PAID = 90;
   const secsMax = () => noIcon() ? SECS_PAID : SECS_FREE;
   const tooLong = () => total() > secsMax() + 0.01;
-  const timeLimitMsg = () => noIcon()
-    ? 'Videos can be up to 1 minute 30 seconds. Tap Make It Fit, shorten the image or fade time, or remove some images.'
-    : (credits() > 0 ? 'Free videos can be up to 1 minute. Tap Make It Fit, shorten the image or fade time, remove some images, or choose No Icon (1 Credit) for up to 1 minute 30 seconds.' : 'Free videos can be up to 1 minute. Tap Make It Fit, shorten the image or fade time, remove some images, or buy credits for up to 1 minute 30 seconds.');
-  // shorten the image time (then the fade time) so the video fits; never below 3 seconds per image
-  function makeItFit() {
-    const n = S.slides.length; if (!n) return;
-    const lim = secsMax(); let tr = S.trSec;
-    let img = Math.floor(((lim - tr) / n - tr) * 2) / 2;
-    if (img < 3) { img = 3; tr = Math.max(0.5, Math.floor(((lim / n - img) * n / (n + 1)) * 2) / 2); }
-    clearPreset(); S.imgSec = Math.min(S.imgSec, img); S.trSec = Math.min(S.trSec, tr);
-    setSlider('imgSec', 'imgOut', S.imgSec); setSlider('trSec', 'trOut', S.trSec);
-    renderStats(); draw(Math.min(S.t, total()));
-    toast(tooLong() ? timeLimitMsg() : 'Done. Your video now fits ' + fmt(secsMax()) + '.');
+  // over the time: a picture only, no words (Fi, 3 Dec) — jade = allowed time, red = time over
+  function showOver() {
+    const T = total(), lim = secsMax(), pc = Math.max(1, Math.min(99, lim / T * 100));
+    openModal(`<div class="ob-nums"><span style="left:${pc}%">${fmt(lim)}</span></div>
+      <div class="overbar" aria-label="${fmt(T)} of ${fmt(lim)}"><div class="ob-ok" style="width:${pc}%"></div><div class="ob-bad"></div></div>
+      <div class="ob-nums"><span style="left:100%" class="ob-end">${fmt(T)}</span></div>
+      <div class="acts"><button class="b1" id="okx">OK</button></div>`);
+    $('okx').onclick = closeModal;
   }
+  let wasOver = false, overTimer = 0;
   const photoMax = () => noIcon() ? PHOTOS_PAID : PHOTOS_FREE;
   const photoLimitMsg = () => noIcon()
     ? `You can add up to ${PHOTOS_PAID} images in one video.`
@@ -1330,7 +1329,7 @@
     if (!S.slides.length) return toast('Add your images first 📷');
     if (!allWordsOk()) return toast(WORDS_MSG);
     if (S.slides.length > photoMax()) return toast(photoLimitMsg() + ' Please remove ' + (S.slides.length - photoMax()) + ' image' + (S.slides.length - photoMax() === 1 ? '' : 's') + ' first.');
-    if (tooLong()) return toast(timeLimitMsg());
+    if (tooLong()) return showOver();
     if (!cv.captureStream || pickMime() === null) return toast('Sorry — this device\'s browser cannot record video. Try Chrome on Android or Safari on a recent iPhone.');
     pause();
     const T = total();
