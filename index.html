@@ -350,6 +350,21 @@
   #who .fi b{font-size:28px !important;vertical-align:-.12em}
   #who .whobtn .wt{display:inline;line-height:1.2}
   #fiFoot b{font-size:32px !important;vertical-align:-.12em}
+
+  /* Purple look — one of Fi's two brand colours (Fi, 2 Dec: keep both purple and jade) */
+  [data-look="purple"]{          /* "Purple / white" — the default look */
+    --bg:#4B33C4; --bg2:#432DB0; --card:#FFFFFF; --ink:#FFFFFF; --muted:#FFFFFF; --line:rgba(255,255,255,.28);
+    --accent:#FFFFFF; --accent-hover:#EEEAFB; --accent-ink:#111014; --logo-ink:#FFFFFF;
+  }
+  [data-look="purple"] .price{border-color:#FFFFFF !important}
+  [data-look="purple"] .price .tag{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4}
+  /* purple/white look: every button is white (bottom colour of the widget square) with a thin purple edge */
+  [data-look="purple"] .price,[data-look="purple"] .band{--accent:#FFFFFF;--accent-hover:#F3F0FF;--accent-ink:#111014}
+  [data-look="purple"] .price li::before{border-color:#4B33C4}
+  [data-look="purple"] .btn-main::after,[data-look="purple"] .cur button::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
+  [data-look="purple"] .btn-main:hover::after{background:#F3F0FF}
+  [data-look="purple"] .cur button.on::after{box-shadow:none}
+  .themer .t4{background:linear-gradient(135deg,#4B33C4 50%,#FFFFFF 50%);box-shadow:inset 0 0 0 1px #E4E2EC}
 </style>
 <style id="tapfix">
   /* No grey/blue flash or leftover outline when tapping; outline stays for keyboard users */
@@ -371,7 +386,8 @@
       <a class="l sp" href="send.html">Send Images</a>
       <a class="btn btn-main" href="app/"><span class="lg">Make Your Own</span> Free Video</a>
       <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
-        <button class="t1" data-t="pastel" title="Purple" aria-label="Purple theme"></button>
+        <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
+        <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
         <button class="t2" data-t="classic" title="Chrome" aria-label="Chrome theme"></button>
         <button class="t3" data-t="night" title="Night" aria-label="Night theme"></button>
       </div>

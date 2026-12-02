@@ -69,7 +69,7 @@
   [data-look="pastel"] .b1::after,[data-look="pastel"] .b2::after{box-shadow:inset 0 0 0 1.5px #1E8C7E}
   [data-look="pastel"] .pickbtn,[data-look="pastel"] .tiny,[data-look="pastel"] .ib,[data-look="pastel"] .seg button:not(.on),[data-look="pastel"] .presets button:not(.on),[data-look="pastel"] .trialtile,[data-look="pastel"] .trialnote,[data-look="pastel"] .closeapp{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   [data-look="pastel"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #B2E6DC}
-  [data-look="pastel"] header .brand .title,[data-look="pastel"] header .brand .title span{color:#FFFFFF}
+  [data-look="pastel"] header .brand .title,[data-look="pastel"] header .brand .title span{color:#111014}
   :root{
     --chrome:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%);
     --r:4px; --r-lg:6px;
@@ -267,6 +267,28 @@
   .pack .best{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:var(--r);background:var(--chrome);color:#111014;font-size:13px}
   .pack .acts{margin-top:10px}
   :root:not([data-look="classic"]):not([data-look="night"]) .mailnote{color:#fff}
+
+  /* Purple look — one of Fi's two brand colours (Fi, 2 Dec: keep both purple and jade) */
+  [data-look="purple"]{
+    --bg:#4B33C4; --card:#FFFFFF; --field:#F7F6FB; --line:#E4E2EC; --text:#111014; --muted:#111014;
+    --gold:#4B33C4; --gold-hover:#3A2699; --soft:#EEEAFB; --on-accent:#FFFFFF; --logo-ink:#111014;
+    --ok:#2F7D4F; --bad:#C2413B; --warn:#A86A12;
+  }
+  purple buttons inside white boxes */
+  [data-look="purple"]{--btn:#FFFFFF;--btn-ink:#111014}
+  /* purple/white look: every button and tile is white with a thin purple edge */
+  [data-look="purple"] .b1::after,[data-look="purple"] .b2::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
+  [data-look="purple"] .pickbtn,[data-look="purple"] .tiny,[data-look="purple"] .ib,[data-look="purple"] .seg button:not(.on),[data-look="purple"] .presets button:not(.on),[data-look="purple"] .trialtile,[data-look="purple"] .trialnote,[data-look="purple"] .closeapp{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+  [data-look="purple"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9C1F0}
+  [data-look="purple"] header .brand .title,[data-look="purple"] header .brand .title span{color:#FFFFFF}
+  [data-look="purple"] .warntile summary{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+  [data-look="purple"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+  [data-look="purple"] #musicDrop{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+  [data-look="purple"]{--btn:#4B33C4}
+  [data-look="purple"] input[type=range]{accent-color:#4B33C4}
+  [data-look="purple"] .iconpick button{border-color:#4B33C4}
+  [data-look="purple"] .pictile .pv{background:linear-gradient(135deg,#6A4FE0,#2E1F80)}
+  .themer .t4{background:linear-gradient(135deg,#4B33C4 50%,#FFFFFF 50%);box-shadow:inset 0 0 0 1px #E4E2EC}
 </style>
 <style id="tapfix">
   /* No grey/blue flash or leftover outline when tapping; outline stays for keyboard users */
@@ -282,7 +304,8 @@
   <div class="top">
     <h1 class="brand"><a class="logo md" href="../" aria-label="fionah home"><img src="../logo.svg" alt="fionah" width="40" height="40"></a><span class="title"><span>Motion</span> Studio</span></h1>
     <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
-      <button class="t1" data-t="pastel" title="Purple" aria-label="Purple theme"></button>
+      <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
+        <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
       <button class="t2" data-t="classic" title="Chrome" aria-label="Chrome theme"></button>
       <button class="t3" data-t="night" title="Night" aria-label="Night theme"></button>
     </div>

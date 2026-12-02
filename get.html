@@ -244,6 +244,15 @@
   input[type=range]{accent-color:#1E8C7E}
   /* every word bold */
   body, body *{font-weight:700 !important}
+
+  /* Purple look — one of Fi's two brand colours (Fi, 2 Dec: keep both purple and jade) */
+  [data-look="purple"]{          /* "Purple / white" — the default look */
+    --bg:#4B33C4; --bg2:#432DB0; --card:#FFFFFF; --ink:#FFFFFF; --muted:#FFFFFF; --line:rgba(255,255,255,.28);
+    --accent:#FFFFFF; --accent-hover:#EEEAFB; --accent-ink:#4B33C4; --logo-ink:#FFFFFF;
+  }
+  [data-look="purple"] .price{border-color:#FFFFFF !important}
+  [data-look="purple"] .price .tag{background:#111014;color:#fff}
+  .themer .t4{background:linear-gradient(135deg,#4B33C4 50%,#FFFFFF 50%);box-shadow:inset 0 0 0 1px #E4E2EC}
 </style>
 <link rel="stylesheet" href="send.css">
 <style id="tapfix">
@@ -265,7 +274,8 @@
       <a class="l" href="app/">Motion Studio</a>
       <a class="btn btn-main" href="./#pricing">Video Packages</a>
       <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
-        <button class="t1" data-t="pastel" title="Purple" aria-label="Purple theme"></button>
+        <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
+        <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
         <button class="t2" data-t="classic" title="Chrome" aria-label="Chrome theme"></button>
         <button class="t3" data-t="night" title="Night" aria-label="Night theme"></button>
       </div>
