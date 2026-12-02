@@ -381,6 +381,7 @@
   .wbl .ln span{display:inline-block;padding:0 .35em .08em 0;clip-path:inset(0 100% 0 0)}
   #wbLesson .wbl .t span{font-size:calc(5.6cqw * var(--fit,1)) !important;color:#4B33C4}
   #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
+  #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
   .wbl .t{margin-bottom:1.6cqw}
   .wbl.shown .ln span{clip-path:inset(-20% 0 -20% 0)}
   .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(-30% -6% -30% 100%)}
@@ -404,7 +405,7 @@
   @media (max-width:560px){
     .wb-stage{aspect-ratio:4/5}
     .wbl{left:6%;right:6%;top:18%}
-    #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}
+    #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
     .wbt-wrap{height:90%}
   }
@@ -513,16 +514,16 @@
       <div class="price"><h3>Agent Pack</h3><div class="amt">$199<small>AUD</small></div><ul><li>8 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/6oUbJ20g62co31i1el4AU02">Buy Agent Pack</a></div>
     </div>
     <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
-      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Monday to Friday, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number; collect with your Order Number and Private Code; downloaded videos are yours; unused videos and credits do not expire; keep your numbers safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
+      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Monday to Friday, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number, for example #1234-5678; collect with your Order Number, for example 1001, and Private Code, for example FN-A1B2C3; downloaded videos are yours; unused videos and credits do not expire; keep your Receipt Number, Order Number and Private Code safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
         <div class="wb-board">
           <div class="wb-head">How Our Packages Work</div>
           <div class="wbl"><div class="ln t"><span>Ready In 24 Hours</span></div><div class="ln l"><span>Monday to Friday, Perth time</span></div></div>
           <div class="wbl"><div class="ln t"><span>Different Homes</span></div><div class="ln l"><span>Each video can be a different property</span></div></div>
-          <div class="wbl"><div class="ln t"><span>One Video At A Time</span></div><div class="ln l"><span>Send images with your</span></div><div class="ln l"><span>Emailed Stripe Receipt Number</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Collect Them All</span></div><div class="ln l"><span>With your Order Number</span></div><div class="ln l"><span>and Private Code</span></div></div>
+          <div class="wbl"><div class="ln t"><span>One Video At A Time</span></div><div class="ln l"><span>Send images with your</span></div><div class="ln l"><span>Emailed Stripe Receipt Number</span></div><div class="ln l ex"><span>(for example #1234-5678)</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Collect Them All</span></div><div class="ln l"><span>With your Order Number</span></div><div class="ln l ex"><span>(for example 1001)</span></div><div class="ln l"><span>and Private Code</span></div><div class="ln l ex"><span>(for example FN-A1B2C3)</span></div></div>
           <div class="wbl"><div class="ln t"><span>Yours To Use</span></div><div class="ln l"><span>Downloaded videos are yours</span></div></div>
           <div class="wbl"><div class="ln t"><span>Never Expire</span></div><div class="ln l"><span>Unused videos and credits</span></div><div class="ln l"><span>do not expire</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Keep Them Safe</span></div><div class="ln l"><span>Keep your numbers safe</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Keep Them Safe</span></div><div class="ln l"><span>Keep your Receipt Number, Order Number</span></div><div class="ln l"><span>and Private Code safe</span></div><div class="ln l ex"><span>(we cannot replace them if they are lost)</span></div></div>
           <div class="wbl"><div class="ln t"><span>No GST Added</span></div><div class="ln l"><span>The checkout price is the full price</span></div></div>
           <div class="wbl"><div class="ln t"><span>Need It Sooner?</span></div><div class="ln l"><span>Make it yourself in Motion Studio</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
