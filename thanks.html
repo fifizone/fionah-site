@@ -15,7 +15,8 @@
 <script>try{document.documentElement.dataset.look=localStorage.getItem("fionah-theme")||"pastel"}catch(e){}</script>
 <style>
   :root{--chrome:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%)}
-  body{margin:0;min-height:100vh;background:#1E8C7E;color:#111014;font-family:Arial,Arimo,Helvetica,sans-serif;padding:20px;-webkit-font-smoothing:antialiased}
+  :root{--bg:#8FD8C9} [data-look="purple"]{--bg:#4B33C4} [data-look="classic"]{--bg:#D6DAE0} [data-look="night"]{--bg:#0C0C10}
+  body{margin:0;min-height:100vh;background:var(--bg);color:#111014;font-family:Arial,Arimo,Helvetica,sans-serif;padding:20px;-webkit-font-smoothing:antialiased}
   .card{background:#fff;border:1px solid #E3DDD3;border-radius:6px;padding:40px 36px 44px;max-width:560px;margin:20px auto;text-align:center}
   @media (max-width:480px){.card{padding:32px 18px 36px}}
   h1{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:20px 0 26px}
@@ -43,6 +44,7 @@
   /* uniform main buttons (Fi, 3 Dec) */
   a.btn{display:inline-flex;align-items:center;justify-content:center;width:240px;max-width:100%;min-height:78px;box-sizing:border-box}
   :root:not([data-look="classic"]):not([data-look="night"]) .btn::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #1E8C7E}
+  [data-look="purple"] .btn::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
   /* no blue tap flash or blue focus ring; keyboard users still see a ring, in purple */
   *{-webkit-tap-highlight-color:transparent}
   a:focus,button:focus,summary:focus,input:focus,select:focus,[tabindex]:focus{outline:none}
@@ -58,6 +60,28 @@
   [data-look="night"] .packcard{border-color:#2A2A33}
 </style>
 <link rel="stylesheet" href="send.css">
+<style>
+  /* 19 curly fonts Fi picked (free Google Fonts, SIL Open Font License) for the address on the video */
+  @font-face{font-family:'Alex Brush';src:url('fonts/curly/alex-brush.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Allura';src:url('fonts/curly/allura.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Cookie';src:url('fonts/curly/cookie.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Courgette';src:url('fonts/curly/courgette.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Dancing Script';src:url('fonts/curly/dancing-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Great Vibes';src:url('fonts/curly/great-vibes.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Italianno';src:url('fonts/curly/italianno.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Kaushan Script';src:url('fonts/curly/kaushan-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Lobster';src:url('fonts/curly/lobster.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Mr Dafoe';src:url('fonts/curly/mr-dafoe.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Pacifico';src:url('fonts/curly/pacifico.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Parisienne';src:url('fonts/curly/parisienne.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Petit Formal Script';src:url('fonts/curly/petit-formal-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Pinyon Script';src:url('fonts/curly/pinyon-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Rouge Script';src:url('fonts/curly/rouge-script.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Sacramento';src:url('fonts/curly/sacramento.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Satisfy';src:url('fonts/curly/satisfy.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Tangerine';src:url('fonts/curly/tangerine.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Yellowtail';src:url('fonts/curly/yellowtail.woff2') format('woff2');font-display:swap}
+</style>
 <style id="tapfix">
   /* No grey/blue flash or leftover outline when tapping; outline stays for keyboard users */
   html{-webkit-tap-highlight-color:transparent}
@@ -87,6 +111,11 @@
       <input type="text" id="sbPack" autocomplete="off" inputmode="numeric" maxlength="20" placeholder="e.g. #1234-5678">
       <div class="packnote"></div>
     </div>
+    <label for="sbFont">Font for the address on your video:</label>
+    <div class="fontrow">
+      <select id="sbFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
+      <div id="sbFontPeek" class="fontpeek" aria-hidden="true">12 Sample Street</div>
+    </div>
     <label for="sbAddr">Property address (25 characters):</label>
     <input type="text" id="sbAddr" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street, 1234">
     <div class="cnt" data-for="sbAddr"></div>
@@ -104,10 +133,7 @@
     </div>
     <div class="stylenote" id="sbStyleNote"></div>
     <label>Video shape:</label>
-    <div class="seg3" id="sbShape" role="group" aria-label="Video shape">
-      <button type="button" data-v="Widescreen">Widescreen</button><button type="button" data-v="Phone (Upright)">Phone (Upright)</button><button type="button" data-v="Both">Both</button>
-    </div>
-    <div class="stylenote" id="sbShapeNote"></div>
+    <div class="stylenote" id="sbShapeNote">Every video comes in two shapes, so it fits any screen: Wide for computers and listing websites, and Phone (Upright) for Reels, Stories and TikTok.</div>
     <label>Would you like music?</label>
     <div class="seg3 two" id="sbMusic" role="group" aria-label="Music">
       <button type="button" data-v="Yes">Yes</button><button type="button" data-v="No">No</button>
@@ -116,7 +142,7 @@
     <ul class="tips">
       <li>Original images work best.</li>
       <li>Screenshots and images saved from social media are smaller and may look blurry in your video.</li>
-      <li>Please send your images in the order you would like them to appear, with the floor plan last.</li>
+      <li>Please send your images in the order you would like them to appear.</li>
     </ul>
     <div class="row2">
       <button type="button" class="sbtn" id="sbTake">Take Photos</button>

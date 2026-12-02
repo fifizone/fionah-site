@@ -241,6 +241,13 @@
   #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
   .closeapp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none !important}
   .warntile summary{width:240px;max-width:100%;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+  /* buttons that cannot be pressed yet look the same as the others; only the pointer shows they are not ready (Fi, 3 Dec) */
+  button:disabled{opacity:1 !important}
+  .b2:disabled::after{background:var(--btn)}
+  [data-look="night"] .b2:disabled::after{background:var(--btn)}
+  [data-look="pastel"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #1E8C7E}
+  [data-look="purple"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #4B33C4}
+  button:disabled{cursor:not-allowed}
   .warntile p{margin:10px 2px 2px;line-height:1.45;color:var(--text)}
   .pictile{display:flex;align-items:stretch;gap:10px;font:inherit;margin:0 4px 18px 0 !important}
   .pictile .pt-buy{font:inherit;color:inherit;background:none;border:none;padding:4px;cursor:pointer;border-radius:var(--r)}
@@ -299,7 +306,7 @@
     --gold:#4B33C4; --gold-hover:#3A2699; --soft:#EEEAFB; --on-accent:#FFFFFF; --logo-ink:#111014;
     --ok:#2F7D4F; --bad:#C2413B; --warn:#A86A12;
   }
-  purple buttons inside white boxes */
+  /* purple look: white buttons with a thin purple edge */
   [data-look="purple"]{--btn:#FFFFFF;--btn-ink:#111014}
   /* purple/white look: every button and tile is white with a thin purple edge */
   [data-look="purple"] .b1::after,[data-look="purple"] .b2::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
@@ -309,7 +316,6 @@
   [data-look="purple"] .warntile summary{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
   [data-look="purple"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
   [data-look="purple"] #musicDrop{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
-  [data-look="purple"]{--btn:#4B33C4}
   [data-look="purple"] input[type=range]{accent-color:#4B33C4}
   [data-look="purple"] .iconpick button{border-color:#4B33C4}
   [data-look="purple"] .pictile .pv{background:linear-gradient(135deg,#6A4FE0,#2E1F80)}

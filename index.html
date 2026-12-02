@@ -316,7 +316,12 @@
   #ways .way .wsub{margin:0}
   #ways .way ul{margin:0 0 8px;padding-left:20px;flex:1}
   #ways .way li{margin:5px 0;line-height:1.5}
-  #ways .way .btn{align-self:flex-start;--accent:#1E8C7E;--accent-hover:#16695F;--accent-ink:#FFFFFF}
+  #ways .way .btn{align-self:flex-start}
+  /* purple look: purple instead of jade for edges and small accents (Fi, 3 Dec: everything must correspond) */
+  [data-look="purple"] #ways .way{border-color:#4B33C4}
+  [data-look="purple"] .flow .op,[data-look="purple"] .flow .inf,[data-look="purple"] .nums dt{color:#4B33C4}
+  [data-look="purple"] .steps li::before{background:#4B33C4}
+  [data-look="purple"] input[type=range]{accent-color:#4B33C4}
   #ways .back{text-align:center;margin:22px 0 0}
   #ways .back a,.pnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .nums{margin:28px auto 0;max-width:720px;background:var(--card);color:#111014;border-radius:var(--r-lg);padding:20px 22px}

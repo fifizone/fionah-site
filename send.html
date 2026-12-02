@@ -314,8 +314,10 @@
     <input type="text" id="sbPack" autocomplete="off" inputmode="numeric" maxlength="20" placeholder="e.g. #1234-5678">
     <div class="packnote"></div>
     <label for="sbFont">Font for the address on your video:</label>
-    <select id="sbFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
-    <div id="sbFontPeek" class="fontpeek" aria-hidden="true">12 Sample Street</div>
+    <div class="fontrow">
+      <select id="sbFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
+      <div id="sbFontPeek" class="fontpeek" aria-hidden="true">12 Sample Street</div>
+    </div>
     <label for="sbAddr">Property address (25 characters):</label>
     <input type="text" id="sbAddr" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street, 1234">
     <div class="cnt" data-for="sbAddr"></div>
@@ -342,7 +344,7 @@
     <ul class="tips">
       <li>Original images work best.</li>
       <li>Screenshots and images saved from social media are smaller and may look blurry in your video.</li>
-      <li>Please send your images in the order you would like them to appear, with the floor plan last.</li>
+      <li>Please send your images in the order you would like them to appear.</li>
     </ul>
     <div class="row2">
       <button type="button" class="sbtn" id="sbTake">Take Photos</button>
