@@ -645,7 +645,6 @@
       <h3>Contact Us</h3>
       <p>Order questions: <a href="mailto:orders@fionah.com">orders@fionah.com</a></p>
       <p>Payments and refunds: <a href="mailto:accounts@fionah.com">accounts@fionah.com</a></p>
-      <p>fionah is a small Australian business. Payments are handled securely by Stripe.</p>
     </div>
   </div>
 </section>
@@ -653,9 +652,19 @@
 <footer>
   <div class="wrap">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a class="logo sm" href="#top" aria-label="Back to top"><img src="logo.svg" alt="fionah" width="40" height="40"></a><span>www.<span class="fi" id="fiFoot"><b>F</b>ionah</span>.com 2026</span></div>
+    <div class="fphone">Leave a Message: <span class="pnum" data-p="879|738|468|61"></span><noscript>please use our message form</noscript><br>Monday to Friday</div>
     <div class="flinks"><a href="send.html">Send Images</a><a href="get.html">Collect My Video</a><a href="policies.html#about">About</a><a href="policies.html#contact">Contact</a><a href="qa.html">Questions And Answers</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#terms">Terms</a><a href="policies.html#privacy">Privacy</a></div>
   </div>
 </footer>
+
+<script>
+// the business mobile is put together here, in the device, so robots that collect numbers from web pages do not find it (Fi, 2 Dec)
+document.querySelectorAll('.pnum').forEach(el => {
+  const [d, c, b, a] = el.dataset.p.split('|'), link = document.createElement('a');
+  link.href = 'sms:+' + a + b + c + d; link.textContent = '+' + a + ' ' + b + ' ' + c + ' ' + d;
+  el.appendChild(link);
+});
+</script>
 
 <script>
 /* =========================================================
