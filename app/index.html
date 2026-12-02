@@ -129,6 +129,7 @@
   .pickbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #A9B0BC}
   input[type=file]{display:none}
   .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pill.fitbtn{cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--btn-ink);background:var(--btn);border-color:transparent}
   .pill{background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;font-size:13px;color:var(--muted)}
   .pill b{color:var(--text);font-weight:700}
   .list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
@@ -575,11 +576,13 @@
     $('tools').style.display = n ? 'flex' : 'none';
     $('empty').style.display = n ? 'none' : 'grid';
     $('stats').innerHTML = n ? `
-      <span class="pill"><b>${n}</b> of ${photoMax()} photos</span>
-      <span class="pill">Video length <b>${fmt(total())}</b></span>
+      <span class="pill"><b>${n}</b> of ${photoMax()} images</span>
+      <span class="pill"${tooLong() ? ' style="color:var(--bad);border-color:var(--bad)"' : ''}>Video length <b>${fmt(total())}</b> of ${fmt(secsMax())}</span>
+      ${tooLong() ? `<button class="pill fitbtn" id="fitBtn" type="button">Make It Fit</button>` : ''}
       <span class="pill">File about <b>${Math.max(1, Math.round(bitrate() * total() / 8 / 1048576))} MB</b></span>
       ${bad ? `<span class="pill" style="color:var(--bad)">${bad} could not open</span>` : ''}` : '';
     $('timeLbl').textContent = `${fmt(S.t)} / ${fmt(total())}`;
+    const fb = $('fitBtn'); if (fb) fb.onclick = makeItFit;
     if (typeof musicInfo === 'function') musicInfo();
   }
   function resolveMotion(i) { const m = S.slides[i].motion; return m === 'auto' ? AUTO[i % AUTO.length] : m; }
@@ -1120,6 +1123,24 @@
   const showMark = () => !noIcon();
   // photo limit for one video: 6 in a free video, 18 in a credit video
   const PHOTOS_FREE = 10, PHOTOS_PAID = 15;
+  // longest video (Fi, 3 Dec): free 60 seconds, credit (No Icon) 1 minute 30 seconds, same as the longest package video
+  const SECS_FREE = 60, SECS_PAID = 90;
+  const secsMax = () => noIcon() ? SECS_PAID : SECS_FREE;
+  const tooLong = () => total() > secsMax() + 0.01;
+  const timeLimitMsg = () => noIcon()
+    ? 'Videos can be up to 1 minute 30 seconds. Tap Make It Fit, shorten the image or fade time, or remove some images.'
+    : (credits() > 0 ? 'Free videos can be up to 1 minute. Tap Make It Fit, shorten the image or fade time, remove some images, or choose No Icon (1 Credit) for up to 1 minute 30 seconds.' : 'Free videos can be up to 1 minute. Tap Make It Fit, shorten the image or fade time, remove some images, or buy credits for up to 1 minute 30 seconds.');
+  // shorten the image time (then the fade time) so the video fits; never below 3 seconds per image
+  function makeItFit() {
+    const n = S.slides.length; if (!n) return;
+    const lim = secsMax(); let tr = S.trSec;
+    let img = Math.floor(((lim - tr) / n - tr) * 2) / 2;
+    if (img < 3) { img = 3; tr = Math.max(0.5, Math.floor(((lim / n - img) * n / (n + 1)) * 2) / 2); }
+    clearPreset(); S.imgSec = Math.min(S.imgSec, img); S.trSec = Math.min(S.trSec, tr);
+    setSlider('imgSec', 'imgOut', S.imgSec); setSlider('trSec', 'trOut', S.trSec);
+    renderStats(); draw(Math.min(S.t, total()));
+    toast(tooLong() ? timeLimitMsg() : 'Done. Your video now fits ' + fmt(secsMax()) + '.');
+  }
   const photoMax = () => noIcon() ? PHOTOS_PAID : PHOTOS_FREE;
   const photoLimitMsg = () => noIcon()
     ? `You can add up to ${PHOTOS_PAID} images in one video.`
@@ -1297,6 +1318,7 @@
     if (!S.slides.length) return toast('Add your images first 📷');
     if (!allWordsOk()) return toast(WORDS_MSG);
     if (S.slides.length > photoMax()) return toast(photoLimitMsg() + ' Please remove ' + (S.slides.length - photoMax()) + ' image' + (S.slides.length - photoMax() === 1 ? '' : 's') + ' first.');
+    if (tooLong()) return toast(timeLimitMsg());
     if (!cv.captureStream || pickMime() === null) return toast('Sorry — this device\'s browser cannot record video. Try Chrome on Android or Safari on a recent iPhone.');
     pause();
     const T = total();
