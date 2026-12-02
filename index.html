@@ -373,17 +373,17 @@
   :root{--wb-accent:#1E8C7E}
   [data-look="purple"]{--wb-accent:#4B33C4}
   .wb{background:#FFFFFF;color:#111014;border:2px solid #111014;border-radius:14px;padding:14px;box-shadow:6px 6px 0 rgba(17,16,20,.12)}
-  .wb-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#EFEDE8,#E4E1DA);border-radius:10px;overflow:hidden;container-type:inline-size}
+  .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:16/9;background:linear-gradient(#EFEDE8,#E4E1DA);border-radius:10px;overflow:hidden;container-type:inline-size}
   .wb-board{position:absolute;left:4%;right:4%;top:6%;bottom:16%;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
   #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
-  .wbl{position:absolute;left:26%;right:3%;top:20%;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.15;clip-path:inset(0 0 0 0);text-align:left}
+  .wbl{position:absolute;left:26%;right:3%;top:20%;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.15;clip-path:inset(-30% -6% -30% 0);text-align:left}
   .wbl .ln{white-space:nowrap}
-  .wbl .ln span{display:inline-block;clip-path:inset(0 100% 0 0)}
+  .wbl .ln span{display:inline-block;padding:0 .35em .08em 0;clip-path:inset(0 100% 0 0)}
   #wbLesson .wbl .t span{font-size:calc(5.6cqw * var(--fit,1)) !important;color:#4B33C4}
   #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
   .wbl .t{margin-bottom:1.6cqw}
-  .wbl.shown .ln span{clip-path:inset(0 0 0 0)}
-  .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(0 0 0 100%)}
+  .wbl.shown .ln span{clip-path:inset(-20% 0 -20% 0)}
+  .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(-30% -6% -30% 100%)}
   .wb-tray{position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
   .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
   .wb-tray i.p{left:70%;background:#4B33C4}
@@ -762,7 +762,7 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
     const r = wrap.getBoundingClientRect();
     cur = { x, y }; wrap.style.transform = `translate(${x - TIP.x * r.width}px, ${y - TIP.y * r.height}px)`;
   };
-  const lineBox = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top + r.height * 0.62, w: r.width }; };
+  const lineBox = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), pad = parseFloat(getComputedStyle(el).paddingRight) || 0; return { x: r.left - s.left, y: r.top - s.top + r.height * 0.62, w: r.width - pad }; };
   const restPoint = () => { const b = lineBox(ls[k].querySelector('.ln span')); return { x: b.x - 4, y: b.y }; };
   const glide = (to, ms, done) => { const from = { ...cur }, t0 = performance.now();
     const f = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
@@ -774,7 +774,7 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
     glide({ x: box.x, y: box.y }, i ? 350 : 250, () => {
       P.write.classList.add('busy'); const t0 = performance.now();
       const f = now => { const p = ms ? Math.min(1, (now - t0) / ms) : 1;
-        sp.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; tipAt(box.x + box.w * p, box.y);
+        sp.style.clipPath = `inset(-20% ${(1 - p) * 100}% -20% 0)`; tipAt(box.x + box.w * p, box.y);
         if (p < 1) raf = requestAnimationFrame(f); else { P.write.classList.remove('busy'); writeLines(spans, i + 1, done); } };
       raf = requestAnimationFrame(f);
     });
@@ -797,7 +797,7 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
       glide(restPoint(), 600, () => {                              // step back to the start of the board
         pose('face');                                               // turn to the class
         timer = setTimeout(() => { pose('write');                   // turn back to the board
-          timer = setTimeout(() => { wipeBoard(() => { k = (k + 1) % ls.length; next(); }); }, 600); }, 8000);   // then wipe it clean
+          timer = setTimeout(() => { wipeBoard(() => { k = (k + 1) % ls.length; next(); }); }, 600); }, 5500);   // faces the class for 5.5 seconds, then wipes it clean
       });
     }), 450);   // give her time to finish turning to the board before the marker moves
   };
