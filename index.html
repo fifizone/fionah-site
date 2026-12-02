@@ -331,6 +331,20 @@
   .pnote p{margin:6px 0}
   .pnote ul{display:inline-block;text-align:left;margin:2px 0 10px;padding-left:22px;line-height:1.5}
   @media (max-width:640px){.navlinks .lg{display:none}}
+  /* every main button the same size as the top buttons (Fi, 3 Dec): 240 wide, 78 tall */
+  .hero .btn-main,#ways .btn,#who button.whobtn,.price .btn{width:240px;max-width:100%;min-height:78px;min-width:0;white-space:normal;text-align:center}
+  .price .btn{display:flex;margin:0 auto 5px;flex:0 0 auto}
+  .hero .ctas.ctas-stack .btn{flex:0 0 auto;max-width:240px}
+  details.drawer>summary{width:240px;max-width:100%;min-height:78px;margin:0 auto 5px;padding:0 16px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);box-shadow:5px 5px 0 #A9B0BC;gap:10px}
+  details.drawer>summary:hover{background:var(--accent-hover)}
+  details.drawer>summary h2{font-size:15px !important;font-weight:700;letter-spacing:.01em;color:inherit}
+  details.drawer>summary::after{font-size:18px !important;color:inherit}
+  details.drawer>summary::before{display:none}
+  [data-look="pastel"] details.drawer>summary{box-shadow:inset 0 0 0 1.5px #1E8C7E,5px 5px 0 #A9B0BC}
+  [data-look="purple"] details.drawer>summary{box-shadow:inset 0 0 0 1.5px #4B33C4,5px 5px 0 #A9B0BC}
+  details.drawer[open]>summary{margin-bottom:22px}
+  #who button.whobtn{padding:10px 12px;gap:6px}
+  @media (max-width:640px){.hero .ctas.ctas-stack .btn{width:auto;max-width:none;min-height:64px}#who button.whobtn{width:calc(50% - 10px);min-height:64px}}
   @media (max-width:420px){.navlinks{gap:4px}.navlinks .btn{padding:8px 9px}.themer{gap:2px;padding:3px}.themer button{width:20px;height:20px}}
   .howh{text-align:center;margin:26px 0 0}
   .biz{max-width:760px;margin:26px auto 0;text-align:center}
@@ -586,7 +600,7 @@
 <section id="how">
   <div class="wrap">
     <details class="drawer">
-      <summary><h2>How it works</h2></summary>
+      <summary><h2>How It Works</h2></summary>
       <h3 class="howh">We Make It For You</h3>
       <ol class="steps">
         <li><b>Choose A Package</b><ul>
