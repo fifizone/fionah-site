@@ -372,9 +372,9 @@
   @font-face{font-family:'Permanent Marker';src:url('fonts/permanent-marker.woff2') format('woff2');font-display:swap}
   :root{--wb-accent:#1E8C7E}
   [data-look="purple"]{--wb-accent:#4B33C4}
-  .wb{background:#FFFFFF;color:#111014;border:2px solid #111014;border-radius:14px;padding:14px;box-shadow:6px 6px 0 rgba(17,16,20,.12)}
-  .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:16/9;background:linear-gradient(#EFEDE8,#E4E1DA);border-radius:10px;overflow:hidden;container-type:inline-size}
-  .wb-board{position:absolute;left:4%;right:4%;top:6%;bottom:16%;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
+  .wb{max-width:520px;margin-left:auto;margin-right:auto;background:#FFFFFF;color:#111014;border:2px solid #111014;border-radius:14px;padding:10px;box-shadow:6px 6px 0 rgba(17,16,20,.12)}
+  .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:16/9;background:#B9BFC9;border-radius:10px;overflow:hidden;container-type:inline-size}
+  .wb-board{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
   #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
   .wbl{position:absolute;left:26%;right:3%;top:20%;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.15;clip-path:inset(-30% -6% -30% 0);text-align:left}
   .wbl .ln{white-space:nowrap}
@@ -384,7 +384,7 @@
   .wbl .t{margin-bottom:1.6cqw}
   .wbl.shown .ln span{clip-path:inset(-20% 0 -20% 0)}
   .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(-30% -6% -30% 100%)}
-  .wb-tray{position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
+  .wb-tray{display:none;position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
   .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
   .wb-tray i.p{left:70%;background:#4B33C4}
   .wb-tray i.e{left:80%;width:7cqw;height:1.6cqw;background:#8A93A3;border-radius:.3cqw}
@@ -403,7 +403,6 @@
   .wb-play{font:inherit;font-weight:700;background:#FFFFFF;color:#111014;border:1.5px solid #111014;border-radius:8px;padding:6px 14px;cursor:pointer}
   @media (max-width:560px){
     .wb-stage{aspect-ratio:4/5}
-    .wb-board{top:4%;bottom:44%;left:3%;right:3%}
     .wbl{left:6%;right:6%;top:18%}
     #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
