@@ -375,24 +375,26 @@
   .wb-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(#EFEDE8,#E4E1DA);border-radius:10px;overflow:hidden;container-type:inline-size}
   .wb-board{position:absolute;left:4%;right:4%;top:6%;bottom:16%;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
   #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
-  .wbl{position:absolute;left:31%;right:4%;top:20%;display:flex;flex-direction:column;gap:2.6cqw;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.2}
-  #wbLesson .wbl b{font-weight:400;font-size:6cqw !important;color:#4B33C4;clip-path:inset(0 100% 0 0)}
-  #wbLesson .wbl span{font-size:3.8cqw !important;color:#111014;clip-path:inset(0 100% 0 0)}
-  .wbl.write b{animation:wbwrite 1.4s steps(22) forwards}
-  .wbl.write span{animation:wbwrite 2s steps(30) 1.5s forwards}
-  .wbl.shown b,.wbl.shown span{clip-path:inset(0 0 0 0)}
-  .wbl.wipe{transition:clip-path 1.4s ease-in-out;clip-path:inset(0 0 0 100%)}
-  @keyframes wbwrite{to{clip-path:inset(0 0 0 0)}}
+  .wbl{position:absolute;left:31%;right:4%;top:20%;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.15;clip-path:inset(0 0 0 0)}
+  .wbl .ln{white-space:nowrap}
+  .wbl .ln span{display:inline-block;clip-path:inset(0 100% 0 0)}
+  #wbLesson .wbl .t span{font-size:5.6cqw !important;color:#4B33C4}
+  #wbLesson .wbl .l span{font-size:3.6cqw !important;color:#111014}
+  .wbl .t{margin-bottom:1.6cqw}
+  .wbl.shown .ln span{clip-path:inset(0 0 0 0)}
+  .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(0 0 0 100%)}
   .wb-tray{position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
   .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
   .wb-tray i.p{left:70%;background:#4B33C4}
   .wb-tray i.e{left:80%;width:7cqw;height:1.6cqw;background:#8A93A3;border-radius:.3cqw}
-  .wbt{position:absolute;left:-2%;top:14%;height:125%;width:auto;opacity:0;transition:opacity .35s ease;pointer-events:none;filter:drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.18))}
+  .wbt-wrap{position:absolute;left:0;top:0;height:125%;aspect-ratio:9/16;pointer-events:none;will-change:transform}
+  .wbt{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;filter:drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.18))}
+  .wbt img{position:absolute;inset:0;width:100%;height:100%}
   .wbt.on{opacity:1}
-  .wbt-write.on.busy{animation:wbhand .5s ease-in-out infinite alternate}
-  .wbt-wipe.on{animation:wbwipe .45s ease-in-out infinite alternate}
-  @keyframes wbhand{to{transform:translate(.4cqw,-.25cqw)}}
-  @keyframes wbwipe{from{transform:translateX(-.8cqw)}to{transform:translateX(1.2cqw)}}
+  .wbt-write.busy .hand{animation:wbscribble .22s ease-in-out infinite alternate}   /* only her hand moves while she writes */
+  .wbt-wipe.on .hand{animation:wbwipe .4s ease-in-out infinite alternate}           /* only her hand moves while she wipes */
+  @keyframes wbscribble{0%{transform:translate(0,0)}50%{transform:translate(.25cqw,-.3cqw)}100%{transform:translate(.1cqw,.2cqw)}}
+  @keyframes wbwipe{from{transform:translate(-.6cqw,.2cqw)}to{transform:translate(.6cqw,-.2cqw)}}
   .wb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
   .wb-dots{display:flex;gap:6px;flex-wrap:wrap}
   .wb-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--wb-accent);display:block}
@@ -401,12 +403,12 @@
   @media (max-width:560px){
     .wb-stage{aspect-ratio:4/5}
     .wb-board{top:4%;bottom:44%;left:3%;right:3%}
-    .wbl{left:6%;right:6%;top:20%;gap:3cqw}
-    #wbLesson .wbl b{font-size:7cqw !important}#wbLesson .wbl span{font-size:5.4cqw !important}
+    .wbl{left:6%;right:6%;top:18%}
+    #wbLesson .wbl .t span{font-size:7cqw !important}#wbLesson .wbl .l span{font-size:5cqw !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
-    .wbt{left:2%;top:34%;height:92%}
+    .wbt-wrap{height:90%}
   }
-  @media (prefers-reduced-motion:reduce){.wbl b,.wbl span{animation:none !important;clip-path:none}.wbt{animation:none !important}}
+  @media (prefers-reduced-motion:reduce){.wbl .ln span{clip-path:none !important}.wbt .hand{animation:none !important}}
   .wb-more{margin-top:14px;color:#111014}
   .wb-more summary{cursor:pointer;font-weight:700;color:var(--wb-accent);text-align:center}
   .wb-more p,.wb-more li{color:#111014}
@@ -514,20 +516,22 @@
       <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Monday to Friday, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number; collect with your Order Number and Private Code; downloaded videos are yours; unused videos and credits do not expire; keep your numbers safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
         <div class="wb-board">
           <div class="wb-head">How Our Packages Work</div>
-          <div class="wbl"><b>Ready In 24 Hours</b><span>Monday to Friday, Perth time</span></div>
-          <div class="wbl"><b>Different Homes</b><span>Each video can be a different property</span></div>
-          <div class="wbl"><b>One Video At A Time</b><span>Send images with your Emailed Stripe Receipt Number</span></div>
-          <div class="wbl"><b>Collect Them All</b><span>With your Order Number and Private Code</span></div>
-          <div class="wbl"><b>Yours To Use</b><span>Downloaded videos are yours</span></div>
-          <div class="wbl"><b>Never Expire</b><span>Unused videos and credits do not expire</span></div>
-          <div class="wbl"><b>Keep Them Safe</b><span>Keep your numbers safe</span></div>
-          <div class="wbl"><b>No GST Added</b><span>The checkout price is the full price</span></div>
-          <div class="wbl"><b>Need It Sooner?</b><span>Make it yourself in Motion Studio</span></div>
+          <div class="wbl"><div class="ln t"><span>Ready In 24 Hours</span></div><div class="ln l"><span>Monday to Friday, Perth time</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Different Homes</span></div><div class="ln l"><span>Each video can be a different property</span></div></div>
+          <div class="wbl"><div class="ln t"><span>One Video At A Time</span></div><div class="ln l"><span>Send images with your</span></div><div class="ln l"><span>Emailed Stripe Receipt Number</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Collect Them All</span></div><div class="ln l"><span>With your Order Number</span></div><div class="ln l"><span>and Private Code</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Yours To Use</span></div><div class="ln l"><span>Downloaded videos are yours</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Never Expire</span></div><div class="ln l"><span>Unused videos and credits</span></div><div class="ln l"><span>do not expire</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Keep Them Safe</span></div><div class="ln l"><span>Keep your numbers safe</span></div></div>
+          <div class="wbl"><div class="ln t"><span>No GST Added</span></div><div class="ln l"><span>The checkout price is the full price</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Need It Sooner?</span></div><div class="ln l"><span>Make it yourself in Motion Studio</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
-        <img class="wbt wbt-write" src="img/teacher/write.webp" alt="" width="720" height="1280" loading="lazy">
-        <img class="wbt wbt-wipe" src="img/teacher/wipe.webp" alt="" width="720" height="1280" loading="lazy">
-        <img class="wbt wbt-face" src="img/teacher/face.webp" alt="" width="720" height="1280" loading="lazy">
+        <div class="wbt-wrap">
+          <div class="wbt wbt-write"><img src="img/teacher/write-body.webp" alt="" width="720" height="1280" loading="lazy"><img class="hand" src="img/teacher/write-hand.webp" alt="" width="720" height="1280" loading="lazy"></div>
+          <div class="wbt wbt-wipe"><img src="img/teacher/wipe-body.webp" alt="" width="720" height="1280" loading="lazy"><img class="hand" src="img/teacher/wipe-hand.webp" alt="" width="720" height="1280" loading="lazy"></div>
+          <div class="wbt wbt-face"><img src="img/teacher/face.webp" alt="" width="720" height="1280" loading="lazy"></div>
+        </div>
       </div>
       <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
       <details class="wb-more"><summary>Read The Full Details</summary>
@@ -740,32 +744,68 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
 });
 </script>
 <script>
-// whiteboard lesson: write (about 3.5 s) -> turn to the class (8 s) -> turn back and wipe (1.6 s) -> next instruction
+// whiteboard lesson (Fi, 3 Dec): she writes each line with her marker touching the letters (she steps along the board,
+// only her hand scribbles), steps back and turns to the class for 8 seconds, turns back, wipes, then writes the next one
 (() => {
   const wb = document.querySelector('.wb'); if (!wb) return;
+  const stage = wb.querySelector('.wb-stage'), wrap = wb.querySelector('.wbt-wrap');
   const ls = [...wb.querySelectorAll('.wbl')], dots = wb.querySelector('.wb-dots'), btn = wb.querySelector('.wb-play');
-  const T = { write: wb.querySelector('.wbt-write'), wipe: wb.querySelector('.wbt-wipe'), face: wb.querySelector('.wbt-face') };
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P = { write: wb.querySelector('.wbt-write'), wipe: wb.querySelector('.wbt-wipe'), face: wb.querySelector('.wbt-face') };
+  const TIP = { x: 0.828, y: 0.074 };   // where the marker tip is inside the teacher picture (fractions of its width / height)
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => matchMedia('(max-width:560px)').matches;
   ls.forEach(() => dots.appendChild(document.createElement('i')));
-  let k = 0, step = 0, timer = 0, seen = false, paused = false;
-  const pose = p => Object.entries(T).forEach(([n, el]) => el.classList.toggle('on', n === p));
-  const steps = [
-    () => { // write the next instruction
-      ls.forEach((l, j) => { l.className = 'wbl'; l.style.display = j === k ? '' : 'none'; });
-      [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
-      void ls[k].offsetWidth; ls[k].classList.add(calm ? 'shown' : 'write');
-      pose('write'); T.write.classList.add('busy');
-      return calm ? 600 : 3600;
-    },
-    () => { T.write.classList.remove('busy'); ls[k].classList.add('shown'); pose('face'); return 8000; },   // face the class for 8 seconds
-    () => { pose('write'); return 700; },                                                                    // turn back to the board
-    () => { pose('wipe'); ls[k].classList.add('wipe'); return 1600; },                                      // wipe the board clean
-  ];
-  const run = () => { const wait = steps[step](); step = (step + 1) % steps.length; if (step === 0) k = (k + 1) % ls.length; timer = setTimeout(run, wait); };
-  const play = () => { if (timer || paused || !seen) return; run(); };
-  const stop = () => { clearTimeout(timer); timer = 0; };
+  let k = 0, seen = false, paused = false, timer = 0, raf = 0, cur = { x: 0, y: 0 }, phase = 'idle';
+  const pose = p => Object.entries(P).forEach(([n, el]) => el.classList.toggle('on', n === p));
+  const tipAt = (x, y) => {   // move the teacher so her marker tip sits at (x, y) inside the board area
+    if (small()) { wrap.style.transform = 'translate(2%, 36%)'; return; }
+    const r = wrap.getBoundingClientRect();
+    cur = { x, y }; wrap.style.transform = `translate(${x - TIP.x * r.width}px, ${y - TIP.y * r.height}px)`;
+  };
+  const lineBox = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top + r.height * 0.62, w: r.width }; };
+  const restPoint = () => { const b = lineBox(ls[k].querySelector('.ln span')); return { x: b.x - 4, y: b.y }; };
+  const glide = (to, ms, done) => { const from = { ...cur }, t0 = performance.now();
+    const f = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      tipAt(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e); if (p < 1) raf = requestAnimationFrame(f); else done && done(); };
+    raf = requestAnimationFrame(f); };
+  const writeLines = (spans, i, done) => {
+    if (i >= spans.length) return done();
+    const sp = spans[i], box = lineBox(sp), ms = calm ? 0 : Math.max(900, sp.textContent.length * 75);
+    glide({ x: box.x, y: box.y }, i ? 350 : 250, () => {
+      P.write.classList.add('busy'); const t0 = performance.now();
+      const f = now => { const p = ms ? Math.min(1, (now - t0) / ms) : 1;
+        sp.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; tipAt(box.x + box.w * p, box.y);
+        if (p < 1) raf = requestAnimationFrame(f); else { P.write.classList.remove('busy'); writeLines(spans, i + 1, done); } };
+      raf = requestAnimationFrame(f);
+    });
+  };
+  const wipeBoard = done => {   // she wipes along the words she wrote, from left to right
+    const spans = [...ls[k].querySelectorAll('.ln span')], s = stage.getBoundingClientRect();
+    const rs = spans.map(sp => sp.getBoundingClientRect()), left = Math.min(...rs.map(r => r.left)) - s.left, right = Math.max(...rs.map(r => r.right)) - s.left;
+    const mid = (Math.min(...rs.map(r => r.top)) + Math.max(...rs.map(r => r.bottom))) / 2 - s.top;
+    const lift = (0.13 - TIP.y) * wrap.getBoundingClientRect().height;   // the eraser sits a little lower in her hand than the marker
+    pose('wipe'); ls[k].classList.add('wipe');
+    glide({ x: left, y: mid - lift }, 300, () => glide({ x: right, y: mid - lift }, 1300, () => timer = setTimeout(done, 200)));
+  };
+  const next = () => {
+    if (!seen || paused) { phase = 'idle'; return; }
+    ls.forEach((l, j) => { l.className = 'wbl'; l.style.display = j === k ? '' : 'none'; l.querySelectorAll('.ln span').forEach(sp => sp.style.clipPath = ''); });
+    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
+    pose('write'); phase = 'busy';
+    writeLines([...ls[k].querySelectorAll('.ln span')], 0, () => {
+      ls[k].classList.add('shown'); ls[k].querySelectorAll('.ln span').forEach(sp => sp.style.clipPath = '');
+      glide(restPoint(), 600, () => {                              // step back to the start of the board
+        pose('face');                                               // turn to the class
+        timer = setTimeout(() => { pose('write');                   // turn back to the board
+          timer = setTimeout(() => { wipeBoard(() => { k = (k + 1) % ls.length; next(); }); }, 600); }, 8000);   // then wipe it clean
+      });
+    });
+  };
+  const play = () => { if (phase === 'busy' || paused || !seen) return; next(); };
+  const stop = () => { clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; phase = 'idle'; };
   btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent); paused ? stop() : play(); });
-  pose('face');
+  const settle = () => { const r = restPoint(); tipAt(r.x, r.y); };
+  addEventListener('resize', settle); (document.fonts ? document.fonts.ready : Promise.resolve()).then(settle);
+  pose('face'); settle();
   if (!('IntersectionObserver' in window)) { seen = true; return play(); }
   new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); seen ? play() : stop(); }, { threshold: 0.3 }).observe(wb);
 })();
