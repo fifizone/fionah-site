@@ -236,6 +236,11 @@
   .finetune{margin-top:16px}
   .finetune .tip{margin:12px 0 0}
   .warntile[open] summary{background:var(--chrome);color:#111014;box-shadow:4px 4px 0 #A9B0BC}
+  /* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices (shape, size) stay as they are */
+  .pickbtn,#previewBtn,#makeBtn,.closeapp{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto}
+  #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
+  .closeapp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none !important}
+  .warntile summary{width:240px;max-width:100%;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
   .warntile p{margin:10px 2px 2px;line-height:1.45;color:var(--text)}
   .pictile{display:flex;align-items:stretch;gap:10px;font:inherit;margin:0 4px 18px 0 !important}
   .pictile .pt-buy{font:inherit;color:inherit;background:none;border:none;padding:4px;cursor:pointer;border-radius:var(--r)}

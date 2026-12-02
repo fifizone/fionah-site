@@ -132,3 +132,7 @@
 
 /* pointer finger only on things that really click (Fi, 3 Dec) */
 .sendbox button:not(:disabled),.sendbox select,.sendbox input[type=checkbox],.sendbox input[type=radio]{cursor:pointer}
+
+/* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices stay as they are */
+.sendbox .sbtn,.sendbox .getrow .sbtn,.sendbox .result .sbtn{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sendbox .warntile summary{width:240px;max-width:100%;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
