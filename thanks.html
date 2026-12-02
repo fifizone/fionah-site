@@ -15,7 +15,7 @@
 <script>try{document.documentElement.dataset.look=localStorage.getItem("fionah-theme")||"pastel"}catch(e){}</script>
 <style>
   :root{--chrome:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%)}
-  body{margin:0;min-height:100vh;background:#4B33C4;color:#111014;font-family:Arial,Arimo,Helvetica,sans-serif;padding:20px;-webkit-font-smoothing:antialiased}
+  body{margin:0;min-height:100vh;background:#1E8C7E;color:#111014;font-family:Arial,Arimo,Helvetica,sans-serif;padding:20px;-webkit-font-smoothing:antialiased}
   .card{background:#fff;border:1px solid #E3DDD3;border-radius:6px;padding:40px 36px 44px;max-width:560px;margin:20px auto;text-align:center}
   @media (max-width:480px){.card{padding:32px 18px 36px}}
   h1{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:20px 0 26px}
@@ -23,13 +23,13 @@
   ol{text-align:left;line-height:1.7;padding-left:22px;margin:20px 0 26px;color:#111014}
   a{color:inherit}
   .btn{position:relative;z-index:0;display:inline-block;margin:6px 5px 5px 0;color:#fff;text-decoration:none;font-weight:700;border-radius:4px;padding:14px 24px}
-  .btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#4B33C4;z-index:-1}
+  .btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#1E8C7E;z-index:-1}
   .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--chrome);transform:translate(5px,5px);z-index:-2}
   /* fionah logo: chrome lens + bold Arial name (purple "f") */
   .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
   .logo img{flex:none}
   .logo .wm{display:inline-flex;align-items:baseline;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1;white-space:nowrap}
-  .logo .f{background:linear-gradient(160deg,#8A6CF0 0%,#5A44C4 45%,#2E2270 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+  .logo .f{background:linear-gradient(160deg,#3FB5A3 0%,#23917F 45%,#10524A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
   .logo .rest{color:var(--logo-ink,#111014)}
   .logo.md img{width:42px;height:42px}
   .logo.md .wm{font-size:28px}
@@ -38,14 +38,14 @@
   [data-look="classic"] body{background:linear-gradient(160deg,#F4F6F9 0%,#C3C8D0 22%,#EEF0F3 42%,#AEB4BE 62%,#E6E9EE 82%,#BFC5CE 100%) fixed}
   [data-look="night"] body{background:#0C0C10;color:#F4F2EE}
   [data-look="night"] .card{background:#16161D;border-color:#2A2A33}
-  [data-look="night"] .btn::after{background:#6A4FE0}
+  [data-look="night"] .btn::after{background:#2A9E8E}
   :root:not([data-look="classic"]):not([data-look="night"]) .btn{color:#111014}
-  :root:not([data-look="classic"]):not([data-look="night"]) .btn::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #4B33C4}
+  :root:not([data-look="classic"]):not([data-look="night"]) .btn::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #1E8C7E}
   /* no blue tap flash or blue focus ring; keyboard users still see a ring, in purple */
   *{-webkit-tap-highlight-color:transparent}
   a:focus,button:focus,summary:focus,input:focus,select:focus,[tabindex]:focus{outline:none}
-  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8A6CF0;outline-offset:2px}
-  input[type=range]{accent-color:#4B33C4}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3FB5A3;outline-offset:2px}
+  input[type=range]{accent-color:#1E8C7E}
   body, body *{font-weight:700 !important}
   .packcard{border:1.5px solid #E3DDD3;border-radius:6px;padding:18px;margin:0 auto 22px;max-width:560px}
   .packcard .pkcode{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:4px;background:var(--chrome);color:#111014;font-size:26px;letter-spacing:.06em}
