@@ -424,7 +424,7 @@
     <input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80">
     <div class="cnt" id="closingCnt" data-lim="40"></div>
     <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
-         Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 14 slices (see renderSongs). -->
+         Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 15 slices (see renderSongs). -->
     <div id="musicRule" role="note">
       <b>Music:</b> Only Fionah Music can be added to videos made inside the Motion Studio.<br>
       We are not liable for music added outside fionah.com.
@@ -818,11 +818,11 @@
 
   // ---------- Fionah Music (3 Dec, Fi) ----------
   // Free videos (with icon, up to 1 minute): 5 free samples, each taken from inside the song, not its beginning.
-  // No Icon (1 Credit) videos: all 14 slices. The 14 slices are only fetched when a credit video picks one.
+  // No Icon (1 Credit) videos: all 15 slices. The 14 slices are only fetched when a credit video picks one.
   // Record of every slice and sample: fionah.com Project note "fionah-music-clips-record".
   const FM = {
-    free: [["Pixel Parade", "pixel-parade"], ["Pull Those Strings", "pull-those-strings"], ["Pūrerehua Trill", "purerehua-trill"], ["Sleepy Slumber", "sleepy-slumber"], ["Smooth Groove", "smooth-groove"]].map(([name, f]) => ({ name, src: '../music/samples/' + f + '.mp3' })),
-    paid: [["Midnight Lounge Groove 1", "midnight-lounge-groove-1"], ["Midnight Lounge Groove 2", "midnight-lounge-groove-2"], ["Midnight Lounge Groove 3", "midnight-lounge-groove-3"], ["Midnight Lounge Groove 4", "midnight-lounge-groove-4"], ["Pixel Parade 1", "pixel-parade-1"], ["Pixel Parade 2", "pixel-parade-2"], ["Pull Those Strings 1", "pull-those-strings-1"], ["Pull Those Strings 2", "pull-those-strings-2"], ["Pūrerehua Trill 1", "purerehua-trill-1"], ["Pūrerehua Trill 2", "purerehua-trill-2"], ["Sleepy Slumber 1", "sleepy-slumber-1"], ["Sleepy Slumber 2", "sleepy-slumber-2"], ["Smooth Groove 1", "smooth-groove-1"], ["Smooth Groove 2", "smooth-groove-2"]].map(([name, f]) => ({ name, src: '../music/clips/' + f + '.mp3' }))
+    free: [["The Emperor", "the-emperor"], ["Pull Those Strings", "pull-those-strings"], ["Mind Your Own", "mind-your-own"], ["Sleepy Slumber", "sleepy-slumber"], ["Smooth Groove", "smooth-groove"]].map(([name, f]) => ({ name, src: '../music/samples/' + f + '.mp3' })),
+    paid: [["Midnight Lounge Groove 1", "midnight-lounge-groove-1"], ["Midnight Lounge Groove 2", "midnight-lounge-groove-2"], ["Midnight Lounge Groove 3", "midnight-lounge-groove-3"], ["Midnight Lounge Groove 4", "midnight-lounge-groove-4"], ["The Emperor 1", "the-emperor-1"], ["The Emperor 2", "the-emperor-2"], ["The Emperor 3", "the-emperor-3"], ["Pull Those Strings 1", "pull-those-strings-1"], ["Pull Those Strings 2", "pull-those-strings-2"], ["Mind Your Own 1", "mind-your-own-1"], ["Mind Your Own 2", "mind-your-own-2"], ["Sleepy Slumber 1", "sleepy-slumber-1"], ["Sleepy Slumber 2", "sleepy-slumber-2"], ["Smooth Groove 1", "smooth-groove-1"], ["Smooth Groove 2", "smooth-groove-2"]].map(([name, f]) => ({ name, src: '../music/clips/' + f + '.mp3' }))
   };
   let songNow = null;
   function clearSong() {
@@ -854,8 +854,8 @@
     box.innerHTML = `<button type="button" data-i="-1" class="${songNow ? '' : 'on'}">No Music</button>` +
       list.map((x, i) => `<button type="button" data-i="${i}" class="${songNow && songNow.src === x.src ? 'on' : ''}">${x.name}</button>`).join('');
     box.querySelectorAll('button').forEach(b => b.onclick = () => { const i = Number(b.dataset.i); if (i < 0) { clearSong(); renderSongs(); } else pickSong(list[i]); });
-    $('songNote').innerHTML = paidOk ? 'No Icon Credit Videos: Choose from 14 audio options from Fionah Music clips.'
-      : 'Free Videos: Choose from 5 audio options from Fionah Music samples.<br>No Icon Credit Videos: Choose from 14 audio options from Fionah Music clips.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
+    $('songNote').innerHTML = paidOk ? 'No Icon Credit Videos: Choose from 15 audio options from Fionah Music clips.'
+      : 'Free Videos: Choose from 5 audio options from Fionah Music samples.<br>No Icon Credit Videos: Choose from 15 audio options from Fionah Music clips.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
   }
   $('mRemove').onclick = () => { clearSong(); renderSongs(); };
@@ -1241,7 +1241,7 @@
     $('trialNote').style.display = n > 0 ? '' : 'none';
     const a = $('rmMark'); if (a) a.onclick = openCredits;
     const f1 = $('icFree'), f2 = $('icNo'); if (f1) f1.onclick = () => setIcon(false); if (f2) f2.onclick = () => setIcon(true);
-    if (typeof renderSongs === 'function') renderSongs();   // free samples or all 14 clips
+    if (typeof renderSongs === 'function') renderSongs();   // free samples or all 15 clips
   }
   function openCredits() {
     const n = credits();
@@ -1254,7 +1254,7 @@
     openModal(`
       <h3>Credits</h3>
       <div class="credbal">You have ${n} credit${n === 1 ? '' : 's'}</div>
-      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make new videos without the icon.</p><p>No Icon Credit Videos: Choose from 14 audio options from Fionah Music clips.</p>'}
+      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make new videos without the icon.</p><p>No Icon Credit Videos: Choose from 15 audio options from Fionah Music clips.</p>'}
       ${packs}
       <p class="tip nzline">NZ customers see the NZD price at checkout.</p>
       <button class="b1 restore" id="restoreBtn">Restore My Credits</button>
