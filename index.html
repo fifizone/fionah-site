@@ -403,7 +403,7 @@
   #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
   .wbl .t{margin-bottom:1.6cqw}
   .wbl.shown .ln span{clip-path:inset(-20% 0 -20% 0)}
-  .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(-30% -6% -30% 100%)}
+  .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(-30% 100% -30% 0)}   /* 4 Dec (Fi): wipe from the right, so a half-wiped line never changes meaning */
   .wb-tray{display:none;position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
   .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
   .wb-tray i.p{left:70%;background:#4B33C4}
@@ -426,7 +426,7 @@
     .wbl{left:6%;right:6%;top:18%}
     #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
-    .wbt-wrap{height:90%}
+    .wbt-wrap{height:56%}   /* 4 Dec (Fi): smaller on phones so she follows the words and does not cover them */
   }
   @media (prefers-reduced-motion:reduce){.wbl .ln span{clip-path:none !important}.wbt .hand{animation:none !important}}
   .wb-more{margin-top:14px;color:#111014}
@@ -783,12 +783,16 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
   let k = 0, seen = false, paused = false, timer = 0, raf = 0, cur = { x: 0, y: 0 }, phase = 'idle';
   const pose = p => Object.entries(P).forEach(([n, el]) => el.classList.toggle('on', n === p));
   const tipAt = (x, y) => {   // move the teacher so her marker tip sits at (x, y) inside the board area
-    if (small()) { wrap.style.transform = 'translate(2%, 36%)'; return; }
     const r = wrap.getBoundingClientRect();
     cur = { x, y }; wrap.style.transform = `translate(${x - TIP.x * r.width}px, ${y - TIP.y * r.height}px)`;
   };
   const lineBox = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), pad = parseFloat(getComputedStyle(el).paddingRight) || 0; return { x: r.left - s.left, y: r.top - s.top + r.height * 0.62, w: r.width - pad }; };
-  const restPoint = () => { const b = lineBox(ls[k].querySelector('.ln span')); return { x: b.x - 4, y: b.y }; };
+  const restPoint = () => {
+    if (small()) {   // phones: she steps down to the bottom right corner to face the class, clear of the words
+      const s = stage.getBoundingClientRect(), r = wrap.getBoundingClientRect();
+      return { x: s.width - r.width * 1.02 + TIP.x * r.width, y: s.height - r.height + TIP.y * r.height };
+    }
+    const b = lineBox(ls[k].querySelector('.ln span')); return { x: b.x - 4, y: b.y }; };
   const glide = (to, ms, done) => { const from = { ...cur }, t0 = performance.now();
     const f = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       tipAt(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e); if (p < 1) raf = requestAnimationFrame(f); else done && done(); };
@@ -804,13 +808,13 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
       raf = requestAnimationFrame(f);
     });
   };
-  const wipeBoard = done => {   // she wipes along the words she wrote, from left to right
+  const wipeBoard = done => {   // she wipes along the words she wrote, from right to left (4 Dec, Fi: a half-wiped line never changes meaning)
     const spans = [...ls[k].querySelectorAll('.ln span')], s = stage.getBoundingClientRect();
     const rs = spans.map(sp => sp.getBoundingClientRect()), left = Math.min(...rs.map(r => r.left)) - s.left, right = Math.max(...rs.map(r => r.right)) - s.left;
     const mid = (Math.min(...rs.map(r => r.top)) + Math.max(...rs.map(r => r.bottom))) / 2 - s.top;
     const lift = (0.13 - TIP.y) * wrap.getBoundingClientRect().height;   // the eraser sits a little lower in her hand than the marker
     pose('wipe'); ls[k].classList.add('wipe');
-    glide({ x: left, y: mid - lift }, 300, () => glide({ x: right, y: mid - lift }, 1300, () => timer = setTimeout(done, 200)));
+    glide({ x: right, y: mid - lift }, 300, () => glide({ x: left, y: mid - lift }, 1300, () => timer = setTimeout(done, 200)));
   };
   const next = () => {
     if (!seen || paused) { phase = 'idle'; return; }
