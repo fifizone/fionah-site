@@ -238,6 +238,11 @@
   .warntile[open] summary{background:var(--chrome);color:#111014;box-shadow:4px 4px 0 #A9B0BC}
   /* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices (shape, size) stay as they are */
   .pickbtn,#previewBtn,#makeBtn,.closeapp{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto}
+  /* 4 Dec (Fi): "I agree to the Terms" tick box before Make Video (same as the Send form) */
+  .bar .agree{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 12px;font-size:16px;cursor:pointer;color:var(--text)}
+  .bar .agree input{width:22px;height:22px;margin:0;accent-color:#1E8C7E;flex:none;cursor:pointer}
+  .bar .agree a{color:inherit;text-decoration:underline}
+  [data-look="purple"] .bar .agree input{accent-color:#4B33C4}
   #songPick button{position:relative;overflow:hidden}
   #songPick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}   /* 3 Dec (Fi): small time line in the playing song's button, shrinks as the music plays */
   #musicRule{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:var(--r);background:var(--field);color:var(--text);border:1.5px solid var(--line,#E4E2EC);line-height:1.5;text-align:left}
@@ -477,6 +482,7 @@
 
 <div class="bar">
   <div class="trialnote" id="trialNote"></div>
+  <label class="agree"><input type="checkbox" id="msAgree"> I agree to the <a href="../policies.html#terms" target="_blank">Terms</a></label>
   <div class="barrow">
     <button class="b1" id="previewBtn">▶ Preview</button>
     <button class="b2" id="makeBtn">Make Video</button>
@@ -1418,6 +1424,7 @@
 
   $('makeBtn').onclick = () => {
     if (videoStopped) return toast(STOP_MSG);
+    if (!$('msAgree').checked) { $('msAgree').focus(); return toast('Please tick to agree to the Terms.'); }   // 4 Dec (Fi): everyone agrees to the Terms before making a video, same as the Send form
     if (!S.slides.length) return toast('Add your images first 📷');
     if (!allWordsOk()) return toast(WORDS_MSG);
     if (S.slides.length > photoMax()) return toast(photoLimitMsg() + ' Please remove ' + (S.slides.length - photoMax()) + ' image' + (S.slides.length - photoMax() === 1 ? '' : 's') + ' first.');
