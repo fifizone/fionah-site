@@ -854,9 +854,8 @@
     box.innerHTML = `<button type="button" data-i="-1" class="${songNow ? '' : 'on'}">No Music</button>` +
       list.map((x, i) => `<button type="button" data-i="${i}" class="${songNow && songNow.src === x.src ? 'on' : ''}">${x.name}</button>`).join('');
     box.querySelectorAll('button').forEach(b => b.onclick = () => { const i = Number(b.dataset.i); if (i < 0) { clearSong(); renderSongs(); } else pickSong(list[i]); });
-    $('songNote').innerHTML = paidOk ? 'You can choose from all 14 Fionah Music clips.'
-      : n > 0 ? 'Choose No Icon (1 Credit) to choose from all 14 Fionah Music clips.'
-      : '<a class="rm" id="songBuy" role="button" tabindex="0">Buy Credits</a> to choose from all 14 Fionah Music clips.';
+    $('songNote').innerHTML = paidOk ? 'No Icon Credit Videos: Choose from 14 audio options from Fionah Music clips.'
+      : 'Free Videos: Choose from 5 audio options from Fionah Music samples.<br>No Icon Credit Videos: Choose from 14 audio options from Fionah Music clips.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
   }
   $('mRemove').onclick = () => { clearSong(); renderSongs(); };
@@ -1255,7 +1254,7 @@
     openModal(`
       <h3>Credits</h3>
       <div class="credbal">You have ${n} credit${n === 1 ? '' : 's'}</div>
-      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make new videos without the icon, with all 14 Fionah Music clips.</p>'}
+      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make new videos without the icon.</p><p>No Icon Credit Videos: Choose from 14 audio options from Fionah Music clips.</p>'}
       ${packs}
       <p class="tip nzline">NZ customers see the NZD price at checkout.</p>
       <button class="b1 restore" id="restoreBtn">Restore My Credits</button>
