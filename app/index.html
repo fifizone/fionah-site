@@ -238,6 +238,7 @@
   .warntile[open] summary{background:var(--chrome);color:#111014;box-shadow:4px 4px 0 #A9B0BC}
   /* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices (shape, size) stay as they are */
   .pickbtn,#previewBtn,#makeBtn,.closeapp{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto}
+  #musicRule{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:var(--r);background:var(--field);color:var(--text);border:1.5px solid var(--line,#E4E2EC);line-height:1.5;text-align:left}
   #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
   .closeapp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none !important}
   .warntile summary{width:240px;max-width:100%;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
@@ -422,12 +423,18 @@
     <label class="f">Thank you:</label>
     <input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80">
     <div class="cnt" id="closingCnt" data-lim="40"></div>
-    <div class="drop" id="musicDrop" style="padding:14px;margin-top:16px">
-      <b id="musicName">Tap To Add Music</b>
-      <input type="file" id="music" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg">
+    <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
+         The song engine below stays ready for the Fionah Music clips (No Icon (1 Credit) videos only), once Fi sends her MP3s. -->
+    <div id="musicRule" role="note">
+      <b>Music:</b> Only Fionah Music can be added to videos made inside the Motion Studio.<br>
+      Fionah Music clips are coming soon for No Icon (1 Credit) videos.<br>
+      We cannot be held responsible for music added outside fionah.com.
     </div>
+    <div hidden><b id="musicName"></b><input type="file" id="music" disabled tabindex="-1" aria-hidden="true"></div>
+    <div id="musicVol" hidden>
     <label class="f">Volume <small>(0 = no sound · 10 = loudest)</small>:</label>
     <div class="slider"><input type="range" id="mVol" min="0" max="10" step="1" value="10"><output id="mVolOut">10</output></div>
+    </div>
     <div id="musicPanel" style="display:none;margin-top:12px">
       <label class="f">Start the song at:</label>
       <div class="slider"><input type="range" id="mStart" min="0" max="10" step="0.1" value="0"><output id="mStartOut">0:00</output></div>
@@ -587,14 +594,14 @@
       return;
     }
     openModal(`
-      <h3>Allow Access to Your Selected Music</h3>
-      <p><b style="color:var(--text)">Note:</b> You must use music or sounds you certifiably own. Spotify and Apple Music cannot be used.</p>
+      <h3>Music</h3>
+      <p>Only Fionah Music can be added to videos made inside the Motion Studio.</p>
       <div class="acts"><button class="b1" id="nox">Back</button><button class="b2" id="yesx">Allow</button></div>`);
     $('nox').onclick = closeModal;
     $('yesx').onclick = () => { mark(key); closeModal(); input.click(); };
   }
   document.querySelectorAll('.pickbtn[data-for]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); askAccess(b.dataset.for === 'files' ? 'photos' : 'files', $(b.dataset.for)); }));
-  $('musicDrop').addEventListener('click', e => { if (e.target.id !== 'music') askAccess('music', $('music')); });
+  // 3 Dec (Fi): no own-song upload any more (music rule), so there is no music button to tap
   const drop = $('drop');
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('hot'); }));
   ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('hot'); }));
@@ -802,7 +809,7 @@
   };
   $('mRemove').onclick = () => {
     stopClip(); if (music) { music.pause(); music.removeAttribute('src'); music.load(); }
-    M.on = false; $('musicPanel').style.display = 'none'; $('musicName').textContent = 'Tap To Add Music';
+    M.on = false; $('musicPanel').style.display = 'none'; $('musicName').textContent = '';
   };
 
   // ---------- Google Drive picker ----------
