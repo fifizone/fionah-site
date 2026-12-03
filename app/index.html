@@ -238,6 +238,8 @@
   .warntile[open] summary{background:var(--chrome);color:#111014;box-shadow:4px 4px 0 #A9B0BC}
   /* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices (shape, size) stay as they are */
   .pickbtn,#previewBtn,#makeBtn,.closeapp{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto}
+  #songPick button{position:relative;overflow:hidden}
+  #songPick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}   /* 3 Dec (Fi): small time line in the playing song's button, shrinks as the music plays */
   #musicRule{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:var(--r);background:var(--field);color:var(--text);border:1.5px solid var(--line,#E4E2EC);line-height:1.5;text-align:left}
   #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
   .closeapp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none !important}
@@ -430,6 +432,7 @@
       We are not liable for music added outside fionah.com.
     </div>
     <label class="f">Choose Fionah Music:</label>
+    <p class="tip" style="margin:0 0 8px">Tap a song to hear it. Tap it again to stop.</p>
     <div class="seg two" id="songPick" role="group" aria-label="Choose Fionah Music"></div>
     <p class="tip" id="songNote" style="margin-top:8px"></p>
     <div hidden><b id="musicName"></b><input type="file" id="music" disabled tabindex="-1" aria-hidden="true"></div>
@@ -451,7 +454,7 @@
       <div class="mrow"><label><input type="checkbox" id="mLoop" checked> Repeat the clip if the video is longer</label></div>
       </div>
       <div class="rowtools">
-        <button class="tiny" id="mPlay">▶ Hear My Clip</button>
+        <button class="tiny" id="mPlay" hidden>▶ Hear My Clip</button>
         <button class="tiny" id="mRemove" hidden>✕ No Music</button>
       </div>
     </div>
@@ -798,19 +801,24 @@
   $('mFi').oninput = e => { M.fi = Number(e.target.value); $('mFiOut').textContent = M.fi + 's'; };
   $('mFo').oninput = e => { M.fo = Number(e.target.value); $('mFoOut').textContent = M.fo + 's'; };
   let clipRaf = 0;
-  function stopClip() { cancelAnimationFrame(clipRaf); clipRaf = 0; $('mPlay').textContent = '▶ Hear My Clip'; if (music && !S.playing && !S.recording) music.pause(); }
-  $('mPlay').onclick = () => {
-    if (clipRaf) return stopClip();
+  function stopClip() { cancelAnimationFrame(clipRaf); clipRaf = 0; $('mPlay').textContent = '▶ Hear My Clip'; if (music && !S.playing && !S.recording) music.pause(); if (typeof renderSongs === 'function') renderSongs(); }
+  // 3 Dec (Fi): one tap on a song picks it AND plays it; tap the same song again to stop
+  function startClip() {
+    if (clipRaf) cancelAnimationFrame(clipRaf);
     if (S.playing) pause();
     ensureAudio(); $('mPlay').textContent = '■ Stop';
     const st = performance.now(), len = clipLen();
     const loop = now => {
       const t = (now - st) / 1000;
       if (t >= len) return stopClip();
-      syncMusic(t, len, false); clipRaf = requestAnimationFrame(loop);
+      syncMusic(t, len, false);
+      const bar = document.querySelector('#songPick .songbar'); if (bar) bar.style.width = (Math.max(0, 1 - t / len) * 100).toFixed(2) + '%';   // time line: how much music is left
+      clipRaf = requestAnimationFrame(loop);
     };
     clipRaf = requestAnimationFrame(loop);
-  };
+    if (typeof renderSongs === 'function') renderSongs();
+  }
+  $('mPlay').onclick = () => { if (clipRaf) stopClip(); else startClip(); };
   $('mRemove').onclick = () => {
     stopClip(); if (music) { music.pause(); music.removeAttribute('src'); music.load(); }
     M.on = false; $('musicPanel').style.display = 'none'; $('musicName').textContent = '';
@@ -831,10 +839,15 @@
     M.on = false; songNow = null; $('musicName').textContent = '';
     $('musicPanel').style.display = 'none'; $('musicVol').hidden = true;
   }
-  function pickSong(song) {
-    if (clipRaf) stopClip();
+  function pickSong(song, play) {
+    if (clipRaf) { cancelAnimationFrame(clipRaf); clipRaf = 0; }
     if (!music) { music = new Audio(); music.preload = 'auto'; music.loop = false; } else music.pause();
     songNow = song; M.on = false; music.src = song.src; $('musicName').textContent = song.name;
+    if (play) {
+      music._unlocked = true; ensureAudio(); setGain(0);
+      try { music.currentTime = 0; } catch (e) {}
+      music.play().catch(() => {});   // started inside the tap, so phones allow the sound
+    }
     music.onloadedmetadata = () => {
       if (songNow !== song) return;
       M.dur = music.duration || 0; M.start = 0; M.end = M.dur;
@@ -842,6 +855,7 @@
       ['mStart', 'mEnd'].forEach(id => { $(id).max = M.dur.toFixed(1); });
       $('mStart').value = 0; $('mEnd').value = M.dur.toFixed(1);
       $('musicPanel').style.display = 'block'; $('musicVol').hidden = false; musicInfo();
+      if (play) startClip();
     };
     renderSongs();
   }
@@ -852,8 +866,14 @@
     const list = paidOk ? FM.paid : FM.free;
     if (songNow && !list.some(x => x.src === songNow.src)) clearSong();   // a credit slice cannot stay on a free video
     box.innerHTML = `<button type="button" data-i="-1" class="${songNow ? '' : 'on'}">No Music</button>` +
-      list.map((x, i) => `<button type="button" data-i="${i}" class="${songNow && songNow.src === x.src ? 'on' : ''}">${x.name}</button>`).join('');
-    box.querySelectorAll('button').forEach(b => b.onclick = () => { const i = Number(b.dataset.i); if (i < 0) { clearSong(); renderSongs(); } else pickSong(list[i]); });
+      list.map((x, i) => { const here = songNow && songNow.src === x.src; return `<button type="button" data-i="${i}" class="${here ? 'on' : ''}" aria-pressed="${here}">${here && clipRaf ? '■ ' : ''}${x.name}${here && clipRaf ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.i);
+      if (i < 0) { clearSong(); renderSongs(); return; }
+      const x = list[i];
+      if (songNow && songNow.src === x.src) { if (clipRaf) stopClip(); else startClip(); }   // same song: stop, or play again
+      else pickSong(x, true);
+    });
     $('songNote').innerHTML = paidOk ? 'No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.'
       : 'Free Videos: Choose from 5 audio options from Fionah Music samples.<br>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
