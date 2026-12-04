@@ -395,27 +395,23 @@
   .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:16/9;background:#B9BFC9;border-radius:10px;overflow:hidden;container-type:inline-size}
   .wb-board{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
   #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
-  .wbl{position:absolute;left:26%;right:3%;top:20%;font-family:'Permanent Marker',Arial,sans-serif;line-height:1.15;clip-path:inset(-30% -6% -30% 0);text-align:left}
+  .wbl{position:absolute;left:40%;right:3%;top:22%;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;line-height:1.15;text-align:left}   /* 4 Dec (Fi): messages in Arial, she stands on the left */
   .wbl .ln{white-space:nowrap}
-  .wbl .ln span{display:inline-block;padding:0 .35em .08em 0;clip-path:inset(0 100% 0 0)}
+  .wbl .ln span{display:inline-block;padding:0 .35em .08em 0}
   #wbLesson .wbl .t span{font-size:calc(5.6cqw * var(--fit,1)) !important;color:#4B33C4}
   #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
   #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
   .wbl .t{margin-bottom:1.6cqw}
-  .wbl.shown .ln span{clip-path:inset(-20% 0 -20% 0)}
-  .wbl.wipe{transition:clip-path 1.3s ease-in-out .3s;clip-path:inset(-30% 100% -30% 0)}   /* 4 Dec (Fi): wipe from the right, so a half-wiped line never changes meaning */
-  .wb-tray{display:none;position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
+      .wb-tray{display:none;position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
   .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
   .wb-tray i.p{left:70%;background:#4B33C4}
   .wb-tray i.e{left:80%;width:7cqw;height:1.6cqw;background:#8A93A3;border-radius:.3cqw}
-  .wbt-wrap{position:absolute;left:0;top:0;height:125%;aspect-ratio:9/16;pointer-events:none;will-change:transform}
+  .wbt-wrap{position:absolute;left:-3%;top:-6%;height:118%;aspect-ratio:9/16;pointer-events:none}   /* 4 Dec (Fi): she stands still on the left, facing the class */
   .wbt{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;filter:drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.18))}
   .wbt img{position:absolute;inset:0;width:100%;height:100%}
   .wbt.on{opacity:1}
-  .wbt-write.busy .hand{animation:wbscribble .22s ease-in-out infinite alternate}   /* only her hand moves while she writes */
-  .wbt-wipe.on .hand{animation:wbwipe .4s ease-in-out infinite alternate}           /* only her hand moves while she wipes */
-  @keyframes wbscribble{0%{transform:translate(0,0)}50%{transform:translate(.25cqw,-.3cqw)}100%{transform:translate(.1cqw,.2cqw)}}
-  @keyframes wbwipe{from{transform:translate(-.6cqw,.2cqw)}to{transform:translate(.6cqw,-.2cqw)}}
+  .wbt-tap .hand{transform-origin:56% 59.1%;transition:transform .35s ease-in-out}   /* she taps the board with her marker, then lowers her hand */
+  .wbt-tap.up .hand{transform:rotate(28deg)}
   .wb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
   .wb-dots{display:flex;gap:6px;flex-wrap:wrap}
   .wb-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--wb-accent);display:block}
@@ -423,12 +419,12 @@
   .wb-play{font:inherit;font-weight:700;background:#FFFFFF;color:#111014;border:1.5px solid #111014;border-radius:8px;padding:6px 14px;cursor:pointer}
   @media (max-width:560px){
     .wb-stage{aspect-ratio:4/5}
-    .wbl{left:6%;right:6%;top:18%}
+    .wbl{left:6%;right:6%;top:15%}
     #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
-    .wbt-wrap{height:56%}   /* 4 Dec (Fi): smaller on phones so she follows the words and does not cover them */
+    .wbt-wrap{height:66%;top:auto;bottom:-6%;left:-6%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
   }
-  @media (prefers-reduced-motion:reduce){.wbl .ln span{clip-path:none !important}.wbt .hand{animation:none !important}}
+  @media (prefers-reduced-motion:reduce){.wbt .hand{transition:none !important}}
   .wb-more{margin-top:14px;color:#111014}
   .wb-more summary{cursor:pointer;font-weight:700;color:var(--wb-accent);text-align:center}
   .wb-more p,.wb-more li{color:#111014}
@@ -548,9 +544,7 @@
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
         <div class="wbt-wrap">
-          <div class="wbt wbt-write"><img src="img/teacher/write-body.webp" alt="" width="720" height="1280" loading="eager"><img class="hand" src="img/teacher/write-hand.webp" alt="" width="720" height="1280" loading="eager"></div>
-          <div class="wbt wbt-wipe"><img src="img/teacher/wipe-body.webp" alt="" width="720" height="1280" loading="eager"><img class="hand" src="img/teacher/wipe-hand.webp" alt="" width="720" height="1280" loading="eager"></div>
-          <div class="wbt wbt-face"><img src="img/teacher/face.webp" alt="" width="720" height="1280" loading="eager"></div>
+          <div class="wbt wbt-tap on"><img src="img/teacher/tap-body.webp" alt="" width="720" height="1280" loading="eager"><img class="hand" src="img/teacher/tap-hand.webp" alt="" width="720" height="1280" loading="eager"></div>
         </div>
       </div>
       <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
@@ -770,83 +764,35 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
 });
 </script>
 <script>
-// whiteboard lesson (Fi, 3 Dec): she writes each line with her marker touching the letters (she steps along the board,
-// only her hand scribbles), steps back and turns to the class for 8 seconds, turns back, wipes, then writes the next one
+// whiteboard lesson (Fi, 4 Dec): she stands on the left facing the class, taps the board with her marker, the message
+// appears, her hand lowers, the message stays for 5 seconds, then she taps again and the next message appears
 (() => {
   const wb = document.querySelector('.wb'); if (!wb) return;
-  const stage = wb.querySelector('.wb-stage'), wrap = wb.querySelector('.wbt-wrap');
   const ls = [...wb.querySelectorAll('.wbl')], dots = wb.querySelector('.wb-dots'), btn = wb.querySelector('.wb-play');
-  const P = { write: wb.querySelector('.wbt-write'), wipe: wb.querySelector('.wbt-wipe'), face: wb.querySelector('.wbt-face') };
-  const TIP = { x: 0.828, y: 0.074 };   // where the marker tip is inside the teacher picture (fractions of its width / height)
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = () => matchMedia('(max-width:560px)').matches;
+  const t = wb.querySelector('.wbt-tap'), imgs = [...wb.querySelectorAll('.wbt-wrap img')];
   ls.forEach(() => dots.appendChild(document.createElement('i')));
-  let k = 0, seen = false, paused = false, timer = 0, raf = 0, cur = { x: 0, y: 0 }, phase = 'idle';
-  const pose = p => Object.entries(P).forEach(([n, el]) => el.classList.toggle('on', n === p));
-  const tipAt = (x, y) => {   // move the teacher so her marker tip sits at (x, y) inside the board area
-    const r = wrap.getBoundingClientRect();
-    cur = { x, y }; wrap.style.transform = `translate(${x - TIP.x * r.width}px, ${y - TIP.y * r.height}px)`;
+  let k = -1, seen = false, paused = false, ready = false, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const show = j => { ls.forEach((l, i) => l.style.display = i === j ? '' : 'none'); [...dots.children].forEach((d, i) => d.classList.toggle('on', i === j)); };
+  const tap = () => {
+    if (!seen || paused || !ready) return;
+    t.classList.add('up');                                   // hand rises, marker touches the board
+    later(() => { k = (k + 1) % ls.length; show(k);          // the message appears
+      later(() => { t.classList.remove('up');                // hand and marker lower
+        later(tap, 5350); }, 250); }, 350);                   // message reads for 5 seconds, then the next tap
   };
-  const lineBox = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), pad = parseFloat(getComputedStyle(el).paddingRight) || 0; return { x: r.left - s.left, y: r.top - s.top + r.height * 0.62, w: r.width - pad }; };
-  const restPoint = () => {
-    if (small()) {   // phones: she steps down to the bottom right corner to face the class, clear of the words
-      const s = stage.getBoundingClientRect(), r = wrap.getBoundingClientRect();
-      return { x: s.width - r.width * 1.02 + TIP.x * r.width, y: s.height - r.height + TIP.y * r.height };
-    }
-    const b = lineBox(ls[k].querySelector('.ln span')); return { x: b.x - 4, y: b.y }; };
-  const glide = (to, ms, done) => { const from = { ...cur }, t0 = performance.now();
-    const f = now => { const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      tipAt(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e); if (p < 1) raf = requestAnimationFrame(f); else done && done(); };
-    raf = requestAnimationFrame(f); };
-  const writeLines = (spans, i, done) => {
-    if (i >= spans.length) return done();
-    const sp = spans[i], box = lineBox(sp), ms = calm ? 0 : Math.max(900, sp.textContent.length * 75);
-    glide({ x: box.x, y: box.y }, i ? 350 : 250, () => {
-      P.write.classList.add('busy'); const t0 = performance.now();
-      const f = now => { const p = ms ? Math.min(1, (now - t0) / ms) : 1;
-        sp.style.clipPath = `inset(-20% ${(1 - p) * 100}% -20% 0)`; tipAt(box.x + box.w * p, box.y);
-        if (p < 1) raf = requestAnimationFrame(f); else { P.write.classList.remove('busy'); writeLines(spans, i + 1, done); } };
-      raf = requestAnimationFrame(f);
-    });
-  };
-  const wipeBoard = done => {   // she wipes along the words she wrote, from right to left (4 Dec, Fi: a half-wiped line never changes meaning)
-    const spans = [...ls[k].querySelectorAll('.ln span')], s = stage.getBoundingClientRect();
-    const rs = spans.map(sp => sp.getBoundingClientRect()), left = Math.min(...rs.map(r => r.left)) - s.left, right = Math.max(...rs.map(r => r.right)) - s.left;
-    const mid = (Math.min(...rs.map(r => r.top)) + Math.max(...rs.map(r => r.bottom))) / 2 - s.top;
-    const lift = (0.13 - TIP.y) * wrap.getBoundingClientRect().height;   // the eraser sits a little lower in her hand than the marker
-    pose('wipe'); ls[k].classList.add('wipe');
-    glide({ x: right, y: mid - lift }, 300, () => glide({ x: left, y: mid - lift }, 1300, () => timer = setTimeout(done, 200)));
-  };
-  const next = () => {
-    if (!seen || paused) { phase = 'idle'; return; }
-    ls.forEach((l, j) => { l.className = 'wbl'; l.style.display = j === k ? '' : 'none'; l.querySelectorAll('.ln span').forEach(sp => sp.style.clipPath = ''); });
-    [...dots.children].forEach((d, j) => d.classList.toggle('on', j === k));
-    pose('write'); phase = 'busy';
-    timer = setTimeout(() => writeLines([...ls[k].querySelectorAll('.ln span')], 0, () => {
-      ls[k].classList.add('shown'); ls[k].querySelectorAll('.ln span').forEach(sp => sp.style.clipPath = '');
-      glide(restPoint(), 600, () => {                              // step back to the start of the board
-        pose('face');                                               // turn to the class
-        timer = setTimeout(() => { pose('write');                   // turn back to the board
-          timer = setTimeout(() => { wipeBoard(() => { k = (k + 1) % ls.length; next(); }); }, 600); }, 5500);   // faces the class for 5.5 seconds, then wipes it clean
-      });
-    }), 450);   // give her time to finish turning to the board before the marker moves
-  };
-  let ready = false;
-  const imgs = [...wrap.querySelectorAll('img')];
-  Promise.all([document.fonts ? document.fonts.load("1em 'Permanent Marker'") : 0, ...imgs.map(i => i.decode ? i.decode().catch(() => 0) : 0)])
-    .then(() => { ready = true; settle(); play(); });   // start only when the marker writing style and her pictures are loaded
-  const play = () => { if (!ready || phase === 'busy' || paused || !seen) return; next(); };
-  const stop = () => { clearTimeout(timer); cancelAnimationFrame(raf); timer = 0; phase = 'idle'; };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; t.classList.remove('up'); };
+  const play = () => { stop(); tap(); };
   btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent); paused ? stop() : play(); });
-  const fit = () => ls.forEach(l => {   // every word must fit on the board: shrink a lesson's writing if a line is too long
-    const show = l.style.display; l.style.display = ''; l.style.setProperty('--fit', 1);
+  const fit = () => ls.forEach(l => {   // every word must fit on the board: shrink a message if a line is too long
+    const was = l.style.display; l.style.display = ''; l.style.setProperty('--fit', 1);
     const room = l.getBoundingClientRect().width, widest = Math.max(...[...l.querySelectorAll('.ln span')].map(sp => sp.getBoundingClientRect().width));
     if (widest > room) l.style.setProperty('--fit', (room / widest * 0.97).toFixed(3));
-    l.style.display = show;
+    l.style.display = was;
   });
-  const settle = () => { fit(); const r = restPoint(); tipAt(r.x, r.y); };
-  addEventListener('resize', settle); (document.fonts ? document.fonts.ready : Promise.resolve()).then(settle);
-  pose('face'); settle();
-  if (!('IntersectionObserver' in window)) { seen = true; return play(); }
+  show(-1); fit(); addEventListener('resize', fit);
+  Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => 0) : 0)).then(() => { ready = true; if (seen) play(); });
+  if (!('IntersectionObserver' in window)) { seen = true; return; }
   new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); seen ? play() : stop(); }, { threshold: 0.3 }).observe(wb);
 })();
 </script>
