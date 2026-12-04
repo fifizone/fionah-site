@@ -1347,7 +1347,7 @@
       } else if (d.used && d.card) {                // already added: this phone simply joins the card (nothing is doubled)
         try { history.replaceState(null, '', location.pathname); } catch (e) {}
         addCard(d);
-        openModal(`<h3>Your Credits Are Ready</h3><div class="credbal">You have ${credits()} credit${credits() === 1 ? '' : 's'}</div><p>The credits for this payment are saved with your Emailed Stripe Receipt Number.</p><div class="acts"><button class="b2" id="okx">OK</button></div>`);
+        openModal(`<h3>Your Credits Are Ready</h3><div class="credbal">You have ${credits()} credit${credits() === 1 ? '' : 's'}</div><p>Thank you for purchasing credits. Please check your email for your Stripe Receipt Number.</p><div class="acts"><button class="b2" id="okx">OK</button></div>`);
       } else if (d.used) {
         try { history.replaceState(null, '', location.pathname); } catch (e) {}
         openModal('<h3>Already added</h3><p>The credits for this payment have already been added.</p><p class="tip">Payment questions? Message us at <a class="mail" href="mailto:accounts@fionah.com">accounts@fionah.com</a> with your receipt.</p><div class="acts"><button class="b2" id="okx">OK</button></div>');
