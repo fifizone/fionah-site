@@ -395,9 +395,9 @@
   .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:2/1;background:#B9BFC9;border-radius:10px;overflow:hidden;container-type:inline-size}
   .wb-board{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
   #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
-  .wbl{position:absolute;left:40%;right:3%;top:18%;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;line-height:1.15;text-align:left}   /* 4 Dec (Fi): messages in Arial, she stands on the left */
-  .wbl .ln{white-space:nowrap}
-  .wbl .ln span{display:inline-block;padding:0 .35em .08em 0}
+  .wbl{position:absolute;left:38%;right:4%;top:13%;bottom:30.5%;display:flex;flex-direction:column;justify-content:center;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;line-height:1.15;text-align:center}   /* 4 Dec (Fi): message in the middle of the board, ending at her open hand level; long lines go onto new lines */   /* 4 Dec (Fi): messages in Arial, she stands on the left */
+  .wbl .ln{white-space:normal;text-wrap:balance}
+  .wbl .ln span{display:inline;padding:0}
   #wbLesson .wbl .t span{font-size:calc(5.6cqw * var(--fit,1)) !important;color:#4B33C4}
   #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
   #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
@@ -419,7 +419,7 @@
   .wb-play{font:inherit;font-weight:700;background:#FFFFFF;color:#111014;border:1.5px solid #111014;border-radius:8px;padding:6px 14px;cursor:pointer}
   @media (max-width:560px){
     .wb-stage{aspect-ratio:1/1}   /* 4 Dec (Fi): less white space */
-    .wbl{left:6%;right:6%;top:13%}
+    .wbl{left:19%;right:4%;top:11%;bottom:15.6%}   /* beside her head, never over it */
     #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
     .wbt-wrap{height:60%;top:auto;bottom:-6%;left:-5%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
@@ -784,12 +784,15 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
   const stop = () => { timers.forEach(clearTimeout); timers = []; t.classList.remove('up'); };
   const play = () => { stop(); tap(); };
   btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent); paused ? stop() : play(); });
-  const fit = () => {   // 4 Dec (Fi): every heading the same size and every message line the same size, on every board
-    let f = 1;
-    ls.forEach(l => { const was = l.style.display; l.style.display = ''; l.style.setProperty('--fit', 1);
-      const room = l.getBoundingClientRect().width, widest = Math.max(...[...l.querySelectorAll('.ln span')].map(sp => sp.getBoundingClientRect().width));
-      f = Math.min(f, room / widest * 0.97); l.style.display = was; });
-    ls.forEach(l => l.style.setProperty('--fit', f.toFixed(3)));
+  const fit = () => {   // 4 Dec (Fi): every heading the same size and every message line the same size, on every board;
+    let f = 1;            // long lines go onto new lines; if a message is too tall for the board, all messages shrink together
+    for (let n = 0; n < 12; n++) {
+      ls.forEach(l => l.style.setProperty('--fit', f.toFixed(3)));
+      const over = ls.some(l => { const was = l.style.display; l.style.display = '';
+        const r = l.getBoundingClientRect(), h = [...l.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + (parseFloat(getComputedStyle(l.querySelector('.t')).marginBottom) || 0);
+        l.style.display = was; return h > r.height; });
+      if (!over) break; f *= 0.94;
+    }
   };
   show(-1); fit(); addEventListener('resize', fit);
   Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => 0) : 0)).then(() => { ready = true; if (seen) play(); });
