@@ -1296,11 +1296,12 @@
     openModal(`
       <h3>Restore My Credits</h3>
       <p>Enter your Emailed Stripe Receipt Number, for example <span class="nw">#1234-5678</span>.</p>
-      <input type="text" id="rcIn" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="#1234-5678" aria-label="Emailed Stripe Receipt Number">
+      <input type="text" id="rcIn" inputmode="numeric" autocomplete="off" maxlength="20" aria-label="Emailed Stripe Receipt Number" data-boxes="receipt">
       <div class="msg" id="rcMsg">${typeof msg === 'string' ? msg : ''}</div>
       <div class="acts"><button class="b1" id="nox">Back</button><button class="b2" id="rcGo">Check My Credits</button></div>`);
     box.classList.add('credbox');
     $('nox').onclick = openCredits;
+    if (window.fionahBoxes) window.fionahBoxes(box);   // one box per number, # and - filled in (Fi, 4 Dec)
     $('rcGo').onclick = () => checkRestore($('rcIn').value);
     $('rcIn').addEventListener('keydown', e => { if (e.key === 'Enter') checkRestore($('rcIn').value); });
   }

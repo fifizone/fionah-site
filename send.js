@@ -253,9 +253,9 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
             }
           } catch (err) { /* cannot ask — the helper still holds back anything it blocked */ }
         }
-        $('.done .onum').textContent = '#' + order.number;
-        $('.done .code').textContent = code;
-        box.querySelectorAll('.onum2').forEach(x => { x.textContent = '#' + order.number; });
+        if (window.fionahMark) window.fionahMark($('.done .onum'), '#', String(order.number)); else $('.done .onum').textContent = '#' + order.number;
+        if (window.fionahMark && /^FN-/.test(code)) window.fionahMark($('.done .code'), 'FN-', code.slice(3)); else $('.done .code').textContent = code;
+        box.querySelectorAll('.onum2').forEach(x => { if (window.fionahMark) window.fionahMark(x, '#', String(order.number)); else x.textContent = '#' + order.number; });
         box.querySelectorAll('.done a[href="get.html"]').forEach(a => { a.href = 'get.html?n=' + order.number; });
         pack.left -= 1;
         const vn = box.querySelector('.vidnote');
@@ -373,10 +373,10 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         const d = await (await fetch(SEND_URL + '?pay=' + encodeURIComponent(sid))).json();
         if (!d.ok) throw new Error('not paid');
         $id('payHead').textContent = 'Payment accepted ✓';
-        $id('payNum').textContent = '#' + d.number;
+        if (window.fionahMark) window.fionahMark($id('payNum'), '#', String(d.number)); else $id('payNum').textContent = '#' + d.number;
         $id('payRow').hidden = false;
         if (d.receipt) {
-          $id('payReceipt').textContent = '#' + d.receipt; $id('payWait').hidden = true;
+          if (window.fionahMark) window.fionahMark($id('payReceipt'), '#', String(d.receipt)); else $id('payReceipt').textContent = '#' + d.receipt; $id('payWait').hidden = true;
           if (sb && sb.fillPack) sb.fillPack(d.receipt, sid);
           try { localStorage.setItem('fionah-receipt', d.receipt); } catch (e) {}
           return;

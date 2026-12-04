@@ -1,3 +1,147 @@
+// Number boxes (Fi, 4 Dec 2026): Order Number, Private Code and Emailed Stripe Receipt Number are typed into
+// one box per character, with the start already filled in and highlighted (# for the Order Number,
+// FN- for the Private Code, # and - for the receipt), so customers know exactly what to type and how much.
+// The real input stays in the page (hidden) and keeps the full value, so every check that reads it still works.
+// Used on Collect My Video, the Send forms, Motion Studio (Restore My Credits) and the Contact Us form.
+(function () {
+  var KINDS = {
+    order:   { pre: '#',   groups: [4],    digits: true,
+               hint: 'Your Order Number is the 4 numbers after the # (for example #1001).',
+               warn: 'This looks like your Emailed Stripe Receipt Number. Your Order Number is the 4 numbers after the # (for example #1001).' },
+    code:    { pre: 'FN-', groups: [6],    digits: false,
+               hint: 'Your Private Code is the 6 letters and numbers after FN- (for example FN-A1B2C3). It is not your Emailed Stripe Receipt Number.',
+               warn: 'This looks like your Emailed Stripe Receipt Number. Your Private Code starts with FN-, for example FN-A1B2C3.' },
+    receipt: { pre: '#',   groups: [4, 4], digits: true,
+               hint: 'Your Emailed Stripe Receipt Number is the 8 numbers in your receipt email from Stripe (for example #1234-5678).' }
+  };
+  var css =
+    '.fbx{display:flex;align-items:stretch;gap:6px;margin:4px 0 2px;max-width:420px}' +
+    '.fbx .fbxp,.fpre{background:#1E8C7E;color:#fff;border-radius:4px}' +
+    '[data-look="purple"] .fbx .fbxp,[data-look="purple"] .fpre{background:#4B33C4}' +
+    '.fbx .fbxp{display:flex;align-items:center;justify-content:center;padding:0 10px;font:700 22px/1 Arial,Arimo,Helvetica,sans-serif !important;flex:0 0 auto}' +
+    '.fbx .fbxs{display:flex;align-items:center;font:700 22px/1 Arial,Arimo,Helvetica,sans-serif !important;flex:0 0 auto;color:inherit}' +
+    '.fbx input.fbxc{flex:1 1 0;min-width:0;max-width:48px;height:52px;padding:0 !important;margin:0 !important;text-align:center;text-transform:uppercase;' +
+      'font:700 22px/1 Arial,Arimo,Helvetica,sans-serif !important;border:1.5px solid #B9BFC9;border-radius:4px;background:var(--sb-field,#F4FAF9);color:var(--sb-ink,#111014);box-sizing:border-box}' +
+    '.fbx input.fbxc:focus{outline:2px solid #1E8C7E;outline-offset:-1px}[data-look="purple"] .fbx input.fbxc:focus{outline-color:#4B33C4}' +
+    '.fbxh{margin:4px 0 2px;font-size:14px !important;line-height:1.4;opacity:.85}' +
+    '.fbxw{margin:6px 0 2px;padding:10px 12px;border-radius:4px;font-size:15px !important;line-height:1.45;border:1.5px solid #1E8C7E;background:rgba(30,140,126,.07)}' +
+    '[data-look="purple"] .fbxw{border-color:#4B33C4;background:rgba(75,51,196,.06)}.fbxw[hidden]{display:none}' +
+    '.fpre{display:inline-block;padding:0 .18em;margin-right:.06em;line-height:1.15}' +
+    '.sendbox .done .pair span.fpre,.packcard .paypair span.fpre{display:inline-block !important;font-size:inherit !important}' +
+    '[data-look="classic"] .sendbox .done .fpre,[data-look="night"] .sendbox .done .fpre{background:#fff;color:#111014}';
+  var RCPT = /\d{3,}\s*-\s*\d/;
+
+  function clean(kind, s) {
+    var k = KINDS[kind]; s = String(s || '').toUpperCase();
+    if (k.digits) return s.replace(/\D/g, '');
+    s = s.replace(/[^A-Z0-9]/g, '');
+    return s.indexOf('FN') === 0 ? s.slice(2) : s;
+  }
+  function whole(kind, chars) {           // the full value kept in the real input
+    if (!chars) return '';
+    if (kind === 'code') return 'FN-' + chars;
+    if (kind === 'receipt') return chars.length > 4 ? chars.slice(0, 4) + '-' + chars.slice(4) : chars;
+    return chars;
+  }
+
+  function upgrade(input) {
+    var kind = input.dataset.boxes, k = KINDS[kind];
+    if (!k || input.dataset.boxed) return;
+    input.dataset.boxed = '1';
+    if (!document.getElementById('fbxStyle')) { var st = document.createElement('style'); st.id = 'fbxStyle'; st.textContent = css; document.head.appendChild(st); }
+    var total = k.groups.reduce(function (a, b) { return a + b; }, 0);
+    var row = document.createElement('div'); row.className = 'fbx'; row.setAttribute('role', 'group');
+    var label = input.id && document.querySelector('label[for="' + input.id + '"]');
+    row.setAttribute('aria-label', input.getAttribute('aria-label') || (label ? label.textContent.replace(/:$/, '') : kind));
+    var pre = document.createElement('span'); pre.className = 'fbxp'; pre.textContent = k.pre; pre.setAttribute('aria-hidden', 'true'); row.appendChild(pre);
+    var cells = [];
+    k.groups.forEach(function (g, gi) {
+      if (gi) { var dash = document.createElement('span'); dash.className = 'fbxs'; dash.textContent = '-'; dash.setAttribute('aria-hidden', 'true'); row.appendChild(dash); }
+      for (var i = 0; i < g; i++) {
+        var c = document.createElement('input');
+        c.type = 'text'; c.className = 'fbxc'; c.autocomplete = 'off'; c.spellcheck = false;
+        c.setAttribute('inputmode', k.digits ? 'numeric' : 'text');
+        if (!k.digits) c.setAttribute('autocapitalize', 'characters');
+        c.setAttribute('aria-label', (k.digits ? 'Number ' : 'Letter or number ') + (cells.length + 1) + ' of ' + total);
+        row.appendChild(c); cells.push(c);
+      }
+    });
+    if (input.id) { cells[0].id = input.id + 'Box1'; if (label) label.htmlFor = cells[0].id; }
+    var hint = document.createElement('p'); hint.className = 'fbxh'; hint.textContent = k.hint;
+    var warn = null;
+    if (k.warn && !input.hasAttribute('data-own-note')) { warn = document.createElement('p'); warn.className = 'fbxw'; warn.hidden = true; warn.textContent = k.warn; }
+
+    var proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    function setReal(v) { proto.set.call(input, v); }
+    function chars() { return cells.map(function (c) { return c.value; }).join(''); }
+    function fill(s) { for (var i = 0; i < total; i++) cells[i].value = s.charAt(i) || ''; }
+    function changed() { setReal(whole(kind, chars())); input.dispatchEvent(new Event('input', { bubbles: true })); }
+    function showWarn(on) { if (warn) warn.hidden = !on; }
+    function looksLikeReceipt(raw) {
+      if (kind === 'receipt' || !RCPT.test(raw)) return false;
+      showWarn(true); fill('');
+      if (kind === 'order') { setReal(raw); input.dispatchEvent(new Event('input', { bubbles: true })); }   // the page can show its own note too
+      else changed();
+      return true;
+    }
+    // a value set by the page (for example the receipt filled in after paying, or ?n=1001) shows in the boxes
+    Object.defineProperty(input, 'value', { configurable: true,
+      get: function () { return proto.get.call(input); },
+      set: function (v) { setReal(v); fill(clean(kind, v).slice(0, total)); } });
+
+    cells.forEach(function (c, i) {
+      c.addEventListener('input', function () {
+        var raw = c.value;
+        if (raw.length > 1 && looksLikeReceipt(raw)) return;
+        showWarn(false);
+        var s = clean(kind, raw);
+        if (!s) { c.value = ''; changed(); return; }
+        if (s.length === 1) { c.value = s; if (i < total - 1) cells[i + 1].focus(); changed(); return; }
+        var cur = chars().slice(0, i) + s;     // typed or autofilled several at once: carry them forward
+        fill(cur.slice(0, total)); cells[Math.min(cur.length, total - 1)].focus(); changed();
+      });
+      c.addEventListener('paste', function (e) {
+        var raw = (e.clipboardData || window.clipboardData).getData('text');
+        e.preventDefault();
+        if (looksLikeReceipt(raw)) return;
+        showWarn(false);
+        var s = clean(kind, raw).slice(0, total);
+        fill(s); cells[Math.min(s.length, total - 1)].focus(); changed();
+      });
+      c.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && !c.value && i > 0) { e.preventDefault(); cells[i - 1].value = ''; cells[i - 1].focus(); changed(); }
+        else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); cells[i - 1].focus(); }
+        else if (e.key === 'ArrowRight' && i < total - 1) { e.preventDefault(); cells[i + 1].focus(); }
+        else if (e.key === 'Enter') {
+          e.preventDefault();
+          var f = input.form;
+          if (f) { if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); }
+          else input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        }
+      });
+      c.addEventListener('focus', function () { c.select(); });
+    });
+
+    input.hidden = true; input.setAttribute('aria-hidden', 'true'); input.tabIndex = -1;
+    input.parentNode.insertBefore(row, input);
+    row.parentNode.insertBefore(hint, input);
+    if (warn) row.parentNode.insertBefore(warn, input);
+    fill(clean(kind, proto.get.call(input)).slice(0, total));
+  }
+
+  function upgradeAll(root) { (root || document).querySelectorAll('input[data-boxes]').forEach(upgrade); }
+  // "#1001" and "FN-A1B2C3" shown to customers, with the start highlighted the same way as in the boxes
+  function mark(el, pre, rest) {
+    el.textContent = '';
+    var s = document.createElement('span'); s.className = 'fpre'; s.textContent = pre;
+    el.appendChild(s); el.appendChild(document.createTextNode(rest));
+    if (!document.getElementById('fbxStyle')) { var st = document.createElement('style'); st.id = 'fbxStyle'; st.textContent = css; document.head.appendChild(st); }
+  }
+  window.fionahBoxes = upgradeAll;
+  window.fionahMark = mark;
+  upgradeAll();
+})();
+
 // Contact Us (Fi, 28 Nov 2026): tapping an email address opens a message form instead of an email app.
 // Orders or Payments: the customer uses their Order Number + Private Code, or their Emailed Stripe Receipt Number.
 // No email address is asked for or kept. Fi's reply shows here (Check For A Reply) and on Collect My Video.
@@ -35,9 +179,9 @@
       '<a class="cuLink" href="' + BASE + 'qa.html">Go To Questions And Answers</a></div>' +
       '<div id="cuForm"><label>How shall we find your order?</label>' +
       '<div class="cuRow" id="cuBy"><button type="button" data-v="order">Order Number And Private Code</button><button type="button" data-v="receipt">Emailed Stripe Receipt Number</button></div>' +
-      '<div id="cuOrder"><label for="cuN">Order Number:</label><input id="cuN" inputmode="numeric" maxlength="8" placeholder="e.g. 1001" autocomplete="off">' +
-      '<label for="cuC">Private Code:</label><input id="cuC" maxlength="12" placeholder="FN-XXXXXX" autocomplete="off" autocapitalize="characters"></div>' +
-      '<div id="cuRcpt" hidden><label for="cuR">Emailed Stripe Receipt Number:</label><input id="cuR" maxlength="20" placeholder="e.g. #1234-5678" autocomplete="off"></div>' +
+      '<div id="cuOrder"><label for="cuN">Order Number:</label><input id="cuN" inputmode="numeric" maxlength="8" autocomplete="off" data-boxes="order">' +
+      '<label for="cuC">Private Code:</label><input id="cuC" maxlength="12" autocomplete="off" autocapitalize="characters" data-boxes="code"></div>' +
+      '<div id="cuRcpt" hidden><label for="cuR">Emailed Stripe Receipt Number:</label><input id="cuR" maxlength="20" autocomplete="off" data-boxes="receipt"></div>' +
       '<label for="cuT">Your message (500 characters):</label><textarea id="cuT" maxlength="500" placeholder="Please tell us what happened."></textarea>' +
       '<div class="cuCount"><span id="cuLen">0</span> / 500</div>' +
       '<p class="cuNote">Please do not send your credit card number or password. We do not need your personal information.</p>' +
@@ -45,6 +189,7 @@
       '<div class="cuMsg" id="cuOut" role="status"></div><div id="cuList"></div></div>' +
       '</div></div>');
     document.body.appendChild(back);
+    if (window.fionahBoxes) window.fionahBoxes(back);
     var $ = function (q) { return back.querySelector(q); };
     function seg(id, key) {
       back.querySelectorAll('#' + id + ' button').forEach(function (b) {
