@@ -5,14 +5,9 @@
 // Used on Collect My Video, the Send forms, Motion Studio (Restore My Credits) and the Contact Us form.
 (function () {
   var KINDS = {
-    order:   { pre: '#',   groups: [4],    digits: true,
-               hint: 'Your Order Number is the 4 numbers after the # (for example #1001).',
-               warn: 'This looks like your Emailed Stripe Receipt Number. Your Order Number is the 4 numbers after the # (for example #1001).' },
-    code:    { pre: 'FN-', groups: [6],    digits: false,
-               hint: 'Your Private Code is the 6 letters and numbers after FN- (for example FN-A1B2C3). It is not your Emailed Stripe Receipt Number.',
-               warn: 'This looks like your Emailed Stripe Receipt Number. Your Private Code starts with FN-, for example FN-A1B2C3.' },
-    receipt: { pre: '#',   groups: [4, 4], digits: true,
-               hint: 'Your Emailed Stripe Receipt Number is the 8 numbers in your receipt email from Stripe (for example #1234-5678).' }
+    order:   { pre: '#',   groups: [4],    digits: true },
+    code:    { pre: 'FN-', groups: [6],    digits: false },
+    receipt: { pre: '#',   groups: [4, 4], digits: true }
   };
   var css =
     '.fbx{display:flex;align-items:stretch;gap:6px;margin:4px 0 2px;max-width:420px}' +
@@ -23,9 +18,6 @@
     '.fbx input.fbxc{flex:1 1 0;min-width:0;max-width:48px;height:52px;padding:0 !important;margin:0 !important;text-align:center;text-transform:uppercase;' +
       'font:700 22px/1 Arial,Arimo,Helvetica,sans-serif !important;border:1.5px solid #B9BFC9;border-radius:4px;background:var(--sb-field,#F4FAF9);color:var(--sb-ink,#111014);box-sizing:border-box}' +
     '.fbx input.fbxc:focus{outline:2px solid #1E8C7E;outline-offset:-1px}[data-look="purple"] .fbx input.fbxc:focus{outline-color:#4B33C4}' +
-    '.fbxh{margin:4px 0 2px;font-size:14px !important;line-height:1.4;opacity:.85}' +
-    '.fbxw{margin:6px 0 2px;padding:10px 12px;border-radius:4px;font-size:15px !important;line-height:1.45;border:1.5px solid #1E8C7E;background:rgba(30,140,126,.07)}' +
-    '[data-look="purple"] .fbxw{border-color:#4B33C4;background:rgba(75,51,196,.06)}.fbxw[hidden]{display:none}' +
     '.fpre{display:inline-block;padding:0 .18em;margin-right:.06em;line-height:1.15}' +
     '.sendbox .done .pair span.fpre,.packcard .paypair span.fpre{display:inline-block !important;font-size:inherit !important}' +
     '[data-look="classic"] .sendbox .done .fpre,[data-look="night"] .sendbox .done .fpre{background:#fff;color:#111014}';
@@ -67,21 +59,15 @@
       }
     });
     if (input.id) { cells[0].id = input.id + 'Box1'; if (label) label.htmlFor = cells[0].id; }
-    var hint = document.createElement('p'); hint.className = 'fbxh'; hint.textContent = k.hint;
-    var warn = null;
-    if (k.warn && !input.hasAttribute('data-own-note')) { warn = document.createElement('p'); warn.className = 'fbxw'; warn.hidden = true; warn.textContent = k.warn; }
 
     var proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
     function setReal(v) { proto.set.call(input, v); }
     function chars() { return cells.map(function (c) { return c.value; }).join(''); }
     function fill(s) { for (var i = 0; i < total; i++) cells[i].value = s.charAt(i) || ''; }
     function changed() { setReal(whole(kind, chars())); input.dispatchEvent(new Event('input', { bubbles: true })); }
-    function showWarn(on) { if (warn) warn.hidden = !on; }
-    function looksLikeReceipt(raw) {
-      if (kind === 'receipt' || !RCPT.test(raw)) return false;
-      showWarn(true); fill('');
-      if (kind === 'order') { setReal(raw); input.dispatchEvent(new Event('input', { bubbles: true })); }   // the page can show its own note too
-      else changed();
+    function looksLikeReceipt(raw) {      // a receipt number pasted in the Order Number boxes: Collect My Video shows its usual note
+      if (kind !== 'order' || !RCPT.test(raw)) return false;
+      fill(''); setReal(raw); input.dispatchEvent(new Event('input', { bubbles: true }));
       return true;
     }
     // a value set by the page (for example the receipt filled in after paying, or ?n=1001) shows in the boxes
@@ -93,7 +79,6 @@
       c.addEventListener('input', function () {
         var raw = c.value;
         if (raw.length > 1 && looksLikeReceipt(raw)) return;
-        showWarn(false);
         var s = clean(kind, raw);
         if (!s) { c.value = ''; changed(); return; }
         if (s.length === 1) { c.value = s; if (i < total - 1) cells[i + 1].focus(); changed(); return; }
@@ -104,7 +89,6 @@
         var raw = (e.clipboardData || window.clipboardData).getData('text');
         e.preventDefault();
         if (looksLikeReceipt(raw)) return;
-        showWarn(false);
         var s = clean(kind, raw).slice(0, total);
         fill(s); cells[Math.min(s.length, total - 1)].focus(); changed();
       });
@@ -124,8 +108,6 @@
 
     input.hidden = true; input.setAttribute('aria-hidden', 'true'); input.tabIndex = -1;
     input.parentNode.insertBefore(row, input);
-    row.parentNode.insertBefore(hint, input);
-    if (warn) row.parentNode.insertBefore(warn, input);
     fill(clean(kind, proto.get.call(input)).slice(0, total));
   }
 
