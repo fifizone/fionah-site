@@ -524,9 +524,9 @@
       <div class="finalp" id="finalP">Final price is shown at checkout</div>
     </div>
     <div class="prices" id="prices">
-      <div class="price"><h3>Starter</h3><div class="amt">$29.95<small>AUD</small></div><ul><li>1 video</li><li>Up to 10 images</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/9B6eVe8MCdV67hy5uB4AU00">Buy Starter</a></div>
-      <div class="price"><h3>Standard</h3><div class="amt">$79<small>AUD</small></div><ul><li>3 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01">Buy Standard</a></div>
-      <div class="price"><h3>Agent Pack</h3><div class="amt">$199<small>AUD</small></div><ul><li>8 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/6oUbJ20g62co31i1el4AU02">Buy Agent Pack</a></div>
+      <div class="price"><h3>Starter</h3><div class="amt">$29.95<small>AUD</small></div><ul><li>1 video</li><li>Up to 10 images</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/9B6eVe8MCdV67hy5uB4AU00" target="_blank" rel="noopener">Buy Starter</a></div>
+      <div class="price"><h3>Standard</h3><div class="amt">$79<small>AUD</small></div><ul><li>3 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01" target="_blank" rel="noopener">Buy Standard</a></div>
+      <div class="price"><h3>Agent Pack</h3><div class="amt">$199<small>AUD</small></div><ul><li>8 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/6oUbJ20g62co31i1el4AU02" target="_blank" rel="noopener">Buy Agent Pack</a></div>
     </div>
     <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
       <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Monday to Friday, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number, for example #1234-5678; collect with your Order Number, for example 1001, and Private Code, for example FN-A1B2C3; downloaded videos are yours; unused videos and credits do not expire; keep your Receipt Number, Order Number and Private Code safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
@@ -716,7 +716,7 @@ const CONFIG = {
         <h3>${p.name}</h3>
         <div class="amt">${amt ? `${amt}<small>${cur}</small>` : '<span class="nzwait">See NZD at checkout</span>'}</div>
         <ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
-        <a class="btn btn-main" ${live ? `href="${p.stripe}"` : 'aria-disabled="true" href="#pricing"'}>Buy ${p.name}</a>
+        <a class="btn btn-main" ${live ? `href="${p.stripe}" target="_blank" rel="noopener"` : 'aria-disabled="true" href="#pricing"'}>Buy ${p.name}</a>
         <div class="soon">${live ? 'Secure checkout · Card, Apple Pay, Google Pay' : 'Online checkout coming soon'}</div>
       </div>`;
     }).join('');
