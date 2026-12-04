@@ -78,6 +78,7 @@
 .sendbox .lensnote{text-align:center;margin:10px 0 0}
 /* email lines (22 Nov) */
 .mailnote{text-align:center;margin:14px 0 0;font-size:16px}
+[data-look="night"] .mailnote{color:#F4F2EE}   /* 4 Dec: light words on the dark Night card */
 .mailnote a.mail,a.mail{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 /* safety guard */
