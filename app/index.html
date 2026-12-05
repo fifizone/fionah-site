@@ -1458,7 +1458,7 @@
   // and the music is made ahead of time with the same fades. Otherwise the old live recorder is used, with an honest note.
   const FPS = 30;
   const AUDIO_CODEC = (window.fionahTest && window.fionahTest.audioCodec) || 'aac';   // test hook only (desktop test browsers have no AAC)
-  let MB = null, fastWay = false, fastMusic = false, fastBroken = false;
+  let MB = null, fastWay = false, fastMusic = false, fastBroken = false, rateMode = 'variable';
   const loadMB = () => MB || (MB = import('./lib/mediabunny.min.js'));
   async function checkFastWay() {   // what can this phone do? (asked again before each video, as the size can change)
     fastWay = false; fastMusic = false;
@@ -1467,6 +1467,12 @@
       const mb = await loadMB(), [w, h] = dims();
       fastWay = !!(await mb.canEncodeVideo('avc', { width: w, height: h, bitrate: bitrate() }));
       fastMusic = fastWay && !!window.AudioEncoder && !!(await mb.canEncodeAudio(AUDIO_CODEC, { numberOfChannels: 2, sampleRate: 48000, bitrate: 128000 }));
+      // 5 Dec (Fi: "a little more detail"): iPhones undershoot the asked detail in 'variable' mode (2.6 of 4 Mbps),
+      // so ask for steady ('constant') detail where the phone says it can
+      rateMode = 'variable';
+      if (fastWay) for (const codec of ['avc1.640028', 'avc1.4D0028', 'avc1.42E028']) {
+        try { const r = await VideoEncoder.isConfigSupported({ codec, width: w, height: h, bitrate: bitrate(), framerate: FPS, bitrateMode: 'constant' }); if (r && r.supported) { rateMode = 'constant'; break; } } catch (e) {}
+      }
     } catch (e) { fastWay = false; fastMusic = false; }
   }
   checkFastWay();
@@ -1507,7 +1513,10 @@
     return ac.startRendering();
   }
 
+  function buildVariable(withMusic) { fixedMode = true; return build(withMusic); }
+  let fixedMode = false;   // after a failed 'constant' try, stay with 'variable' for this visit
   async function build(withMusic) {
+    if (fixedMode) rateMode = 'variable';
     S.recording = true;
     S.usingCredit = noIcon();
     if (music) { try { if (clipRaf) stopClip(); music.pause(); } catch (e) {} }
@@ -1529,7 +1538,7 @@
       const mb = await loadMB();
       sizeCanvas(); draw(0);
       output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
-      const video = new mb.CanvasSource(cv, { codec: 'avc', bitrate: bitrate(), keyFrameInterval: 2 });
+      const video = new mb.CanvasSource(cv, { codec: 'avc', bitrate: bitrate(), keyFrameInterval: 2, bitrateMode: rateMode });
       output.addVideoTrack(video, { frameRate: FPS });
       let audio = null, baked = null;
       if (withMusic) {
@@ -1566,6 +1575,7 @@
       console.log('full HD way failed', e);
       finish();
       if (cancelled) { closeModal(); return; }
+      if (rateMode === 'constant') { rateMode = 'variable'; closeModal(); return buildVariable(withMusic); }
       fastBroken = true;   // use the old way for the rest of this visit
       closeModal();
       toast('Sorry — something went wrong making your video. No credit was used. Please tap Make Video again.');
