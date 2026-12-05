@@ -208,6 +208,12 @@
   .box .acts.stack button{padding:15px}
   .presets button.on{border:none;background:var(--chrome);color:#111014}
   .cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:4px;min-height:15px}
+  /* 5 Dec (Fi): word boxes can be wiped clean with one tap; the font preview only shows once there are words */
+  .wbox{position:relative}
+  .wbox input[type=text]{padding-right:48px}
+  .wclr{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;line-height:1;display:grid;place-items:center}
+  .wclr:hover,.wclr:focus-visible{color:var(--text);outline:2px solid var(--gold);outline-offset:-4px}
+  .wclr[hidden],#fontPeek[hidden]{display:none}
   .cnt.ok{color:var(--ok)} .cnt.warn{color:var(--warn)} .cnt.bad{color:var(--bad)}
   .msg{font-size:13px;margin-top:8px;min-height:18px}
   .msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
@@ -419,16 +425,16 @@
     <label class="f" for="wordFont">Font <small>(for Intro and Thank you)</small>:</label>
     <div class="fontrow">
       <select id="wordFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
-      <div id="fontPeek">12 Sample Street</div>
+      <div id="fontPeek" hidden></div>
     </div>
     <label class="f">Intro:</label>
-    <input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80">
+    <div class="wbox"><input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
     <div class="cnt" id="headlineCnt" data-lim="25"></div>
     <label class="f">Details:</label>
-    <input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80">
+    <div class="wbox"><input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
     <div class="cnt" id="sublineCnt" data-lim="40"></div>
     <label class="f">Thank you:</label>
-    <input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80">
+    <div class="wbox"><input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
     <div class="cnt" id="closingCnt" data-lim="40"></div>
     <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
          Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 16 slices (see renderSongs). -->
@@ -727,7 +733,13 @@
     else { c.textContent = `${n} / ${lim} · too long — letters will shrink`; c.className = 'cnt bad'; }
   }
   ['headline', 'subline', 'closing'].forEach(id => { countFor(id); $(id).addEventListener('input', () => { countFor(id); draw(S.t); }); });
-  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
+  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); $('closing').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
+  // ✕ in each word box: one tap wipes it clean (5 Dec, Fi)
+  document.querySelectorAll('.wclr').forEach(b => {
+    const el = $(b.dataset.for), show = () => { b.hidden = !el.value.trim(); };
+    el.addEventListener('input', show); show();
+    b.addEventListener('click', () => { el.value = ''; el.dispatchEvent(new Event('input')); el.focus(); });
+  });
 
   // ---------- music: choose part, fades ----------
   const M = { start: 0, end: 0, dur: 0, fi: 2, fo: 3, fadeIn: true, fadeOut: true, loop: true, on: false, vol: 10 };
@@ -1012,7 +1024,7 @@
   function fontChanged() {
     const cf = curlyFont(), pk = $('fontPeek');
     if (pk) { pk.style.fontFamily = cf ? `'${cf}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif'; pk.style.fontWeight = cf ? '400' : '700';
-      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); pk.textContent = ($('headline').value.trim() || '12 Sample Street'); }
+      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); const words = $('headline').value.trim() || $('closing').value.trim(); pk.textContent = words; pk.hidden = !words; }
     try { if (cf) document.fonts.load(`48px '${cf}'`).then(() => draw(S.t)); } catch (e) {}
     draw(S.t);
   }
@@ -1423,32 +1435,197 @@
     return list.find(m => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || '';
   }
 
-  $('makeBtn').onclick = () => {
+  $('makeBtn').onclick = async () => {
+    if (S.recording) return;
     if (videoStopped) return toast(STOP_MSG);
     if (!$('msAgree').checked) { $('msAgree').focus(); return toast('Please tick to agree to the Terms.'); }   // 4 Dec (Fi): everyone agrees to the Terms before making a video, same as the Send form
     if (!S.slides.length) return toast('Add your images first 📷');
     if (!allWordsOk()) return toast(WORDS_MSG);
     if (S.slides.length > photoMax()) return toast(photoLimitMsg() + ' Please remove ' + (S.slides.length - photoMax()) + ' image' + (S.slides.length - photoMax() === 1 ? '' : 's') + ' first.');
     if (tooLong()) return showOver();
-    if (!cv.captureStream || pickMime() === null) return toast('Sorry — this device\'s browser cannot record video. Try Chrome on Android or Safari on a recent iPhone.');
+    await checkFastWay();   // what can this phone do, for this size? (the helper is only loaded now, on the first Make tap)
+    if (!fastWay && (!cv.captureStream || pickMime() === null)) return toast('Sorry — this device\'s browser cannot record video. Try Chrome on Android or Safari on a recent iPhone.');
     pause();
     const T = total();
     openModal(`
       <h3>Ready to make your video?</h3>
       <p><b style="color:var(--text)">${S.slides.length} images · ${fmt(T)} long</b></p>
       <p>${noIcon() ? 'This video uses 1 credit and has no icon.' : 'This video is free and has the small icon.'}</p>
-      <p>Your video is recorded live, so it takes the same time as the video — about <b style="color:var(--text)">${fmt(T)}</b>.</p>
+      ${fastWay
+        ? `<p>Your video is made picture by picture in ${sizeName()}. It usually takes less time than the video itself.</p>`
+        : `<p>Your video is recorded live, so it takes the same time as the video — about <b style="color:var(--text)">${fmt(T)}</b>.</p>`}
       <p>📱 Keep this screen open and switched on until it finishes.</p>
       <div class="acts"><button class="b1" id="nox">Not Yet</button><button class="b2" id="go">Start 🎬</button></div>`);
     $('nox').onclick = closeModal;
     $('go').onclick = async () => {
+      const go = $('go'); if (go.disabled) return;
+      go.disabled = true;   // one tap = one video (a quick double tap cannot start two, or use two credits)
       if (noIcon()) {
-        $('go').disabled = true; $('go').textContent = 'Checking…';
-        if (!(await creditReady())) { S.noIcon = credits() > 0; updTrial(); return toast('We could not confirm your credit. Please check your internet connection, or choose With Icon (Free).'); }
+        go.textContent = 'Checking…';
+        if (!(await creditReady())) { S.noIcon = credits() > 0; updTrial(); go.disabled = false; go.textContent = 'Start 🎬'; return toast('We could not confirm your credit. Please check your internet connection, or choose With Icon (Free).'); }
       }
-      record();
+      make();
     };
   };
+
+  // ---------- 5 Dec (Fi): true full HD (1080) — the "flip-book" way ----------
+  // iPhones (Safari and Chrome both use Apple's WebKit) quietly shrink a live-recorded canvas to 576 × 1024.
+  // So where the phone can, each picture is drawn and packed one at a time at the exact size (WebCodecs + Mediabunny),
+  // and the music is made ahead of time with the same fades. Otherwise the old live recorder is used, with an honest note.
+  // Muse reviewed this on 5 Dec (issue #1); his fixes are marked "Muse".
+  const FPS = 30;
+  const onTestPC = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const AUDIO_CODEC = (onTestPC && window.fionahTest && window.fionahTest.audioCodec) || 'aac';   // test hook works on a test computer only, never on fionah.com
+  const CODECS = ['avc1.640028', 'avc1.4D0028', 'avc1.42E028'];   // H.264 High / Main / Baseline, level 4.0
+  let MB = null, fastWay = false, fastMusic = false, fastBroken = false, fixedMode = false;
+  let rateMode = 'variable', codecStr = '', checking = null;
+  const loadMB = () => MB || (MB = import('./lib/mediabunny.min.js').catch(e => { MB = null; throw e; }));
+  const sizeName = () => S.quality >= 1080 ? 'full HD (1080)' : 'HD (' + S.quality + ')';   // Muse: Small (720) is not called 1080
+  const shortSize = () => S.quality >= 1080 ? 'Full HD' : 'HD (' + S.quality + ')';
+  function checkFastWay() {   // asked before each video (the size can change); one check at a time (Muse)
+    if (checking) return checking;
+    return checking = (async () => {
+      fastWay = false; fastMusic = false; rateMode = 'variable'; codecStr = '';
+      if (fastBroken || !window.VideoEncoder || !window.VideoFrame) return;
+      try {
+        const mb = await loadMB(), [w, h] = dims();
+        fastWay = !!(await mb.canEncodeVideo('avc', { width: w, height: h, bitrate: bitrate() }));
+        fastMusic = fastWay && !!window.AudioEncoder && !!(await mb.canEncodeAudio(AUDIO_CODEC, { numberOfChannels: 2, sampleRate: 48000, bitrate: 128000 }));
+        // 5 Dec (Fi: "a little more detail"): iPhones undershoot in 'variable' mode (2.6 of 4 Mbps), so ask for steady
+        // ('constant') detail where the phone says it can — and give the encoder the exact codec that was checked (Muse)
+        if (fastWay) for (const mode of fixedMode ? ['variable'] : ['constant', 'variable']) {
+          for (const codec of CODECS) {
+            try { const r = await VideoEncoder.isConfigSupported({ codec, width: w, height: h, bitrate: bitrate(), framerate: FPS, bitrateMode: mode }); if (r && r.supported) { rateMode = mode; codecStr = codec; break; } } catch (e) {}
+          }
+          if (codecStr) break;
+        }
+      } catch (e) { fastWay = false; fastMusic = false; }
+    })().finally(() => { checking = null; });
+  }
+
+  async function make() {
+    if (S.recording) return;   // Muse: never two videos at once
+    await checkFastWay();
+    const wantMusic = !!(music && M.on && music.src);
+    if (!fastWay) return record();
+    if (wantMusic && !fastMusic) {
+      // honest choice: this phone can make the full size, but cannot add music to it this way
+      openModal(`
+        <h3>Music or ${shortSize()}?</h3>
+        <p>This phone can make your video in ${sizeName()}, but it cannot add music to a ${shortSize()} video.</p>
+        <p>Make it in ${shortSize()} without music, or with music in a size that may be smaller?</p>
+        <div class="acts stack"><button class="b2" id="mHD">${shortSize()}, No Music</button><button class="b1" id="mSmall">With Music (May Be Smaller)</button><button class="b1" id="mNo">Not Yet</button></div>`);
+      const pick = fn => () => { box.querySelectorAll('button').forEach(b => b.disabled = true); fn(); };
+      $('mSmall').onclick = pick(() => record());
+      $('mHD').onclick = pick(() => build(false));
+      $('mNo').onclick = closeModal;
+      return;
+    }
+    build(wantMusic);
+  }
+
+  // the chosen song, made ahead of time: same start point, length, fades and volume as the live preview
+  async function bakeMusic(T) {
+    const rate = 48000, frames = Math.max(1, Math.ceil(T * rate));
+    const res = await fetch((songNow && songNow.src) || music.src);
+    if (!res.ok) throw new Error('music file ' + res.status);
+    const data = await res.arrayBuffer();
+    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const ac = new Off(2, frames, rate);
+    const buf = await new Promise((ok, no) => { const p = ac.decodeAudioData(data, ok, no); if (p && p.then) p.then(ok, no); });
+    const src = ac.createBufferSource(), gn = ac.createGain();
+    src.buffer = buf; src.connect(gn); gn.connect(ac.destination);
+    const start = clamp(M.start, 0, Math.max(0, buf.duration - 0.5)), end = Math.min(M.end || buf.duration, buf.duration);
+    const loop = M.loop && end - start > 0.5, len = clipLen();   // Muse: never a loop that ends before it starts
+    if (loop) { src.loop = true; src.loopStart = start; src.loopEnd = end; src.start(0, start); }
+    else src.start(0, start, Math.min(T, len));
+    const steps = Math.max(2, Math.ceil(T * 100)), curve = new Float32Array(steps);
+    for (let i = 0; i < steps; i++) curve[i] = clamp(musicGain(i / 100, T, M.loop)) * (M.vol / 10) * 0.6;
+    gn.gain.setValueCurveAtTime(curve, 0, (steps - 1) / 100);
+    return ac.startRendering();
+  }
+
+  function musicTrouble() {   // Muse: a music problem is not a video problem — offer the video without music
+    openModal(`
+      <h3>Sorry — the music could not be loaded</h3>
+      <p>No credit was used. You can make your video without music, or try again later.</p>
+      <div class="acts"><button class="b1" id="mtNo">Not Yet</button><button class="b2" id="mtGo">Make Without Music</button></div>`);
+    $('mtNo').onclick = closeModal;
+    $('mtGo').onclick = () => { $('mtGo').disabled = true; build(false); };
+  }
+
+  async function build(withMusic) {
+    if (S.recording) return;
+    S.recording = true;
+    S.usingCredit = noIcon();
+    if (music) { try { if (clipRaf) stopClip(); music.pause(); } catch (e) {} }
+    try { await document.fonts.ready; } catch (e) {}
+    const T = total(), frames = Math.max(1, Math.ceil(T * FPS));
+    let wake = null;
+    try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {}
+    let cancelled = false, output = null, stage = 'helper';
+    openModal(`
+      <h3>Making your video…</h3>
+      <p>Image <b id="pn" style="color:var(--text)">1</b> of ${S.slides.length}</p>
+      <div class="prog"><i id="pb"></i></div>
+      <p id="pt">Getting ready…</p>
+      <p class="tip">Keep this screen open and switched on 🙂</p>
+      <div class="acts"><button class="b1" id="cancel">Cancel</button></div>`);
+    $('cancel').onclick = () => { cancelled = true; closeModal(); try { output && output.cancel(); } catch (e) {} };   // closes at once (Muse)
+    const finish = () => { S.recording = false; try { wake && wake.release(); } catch (e) {} draw(S.t); };
+    try {
+      const mb = await loadMB();
+      let baked = null;
+      if (withMusic) {
+        stage = 'music';
+        baked = await bakeMusic(T);
+      }
+      if (cancelled) { finish(); return; }
+      stage = 'video';
+      sizeCanvas(); draw(0);
+      output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+      const vcfg = { codec: 'avc', bitrate: bitrate(), keyFrameInterval: 2, bitrateMode: rateMode };
+      if (codecStr) vcfg.fullCodecString = codecStr;   // the exact codec the phone said yes to (Muse)
+      const video = new mb.CanvasSource(cv, vcfg);
+      output.addVideoTrack(video, { frameRate: FPS });
+      let audio = null;
+      if (baked) { audio = new mb.AudioBufferSource({ codec: AUDIO_CODEC, bitrate: 128000 }); output.addAudioTrack(audio); }
+      await output.start();
+      if (audio) await audio.add(baked);
+      for (let f = 0; f < frames; f++) {
+        if (cancelled) { finish(); return; }
+        const t = Math.min(f / FPS, T);
+        draw(t);
+        await video.add(f / FPS, 1 / FPS);
+        if (f % 6 === 0) {
+          const pb = $('pb'); if (pb) {
+            pb.style.width = (f / frames * 100).toFixed(1) + '%';
+            $('pt').textContent = Math.round(f / frames * 100) + '% made';
+            $('pn').textContent = Math.min(S.slides.length, Math.floor(t / step()) + 1);
+          }
+          await new Promise(r => setTimeout(r));   // let the screen update
+        }
+      }
+      await output.finalize();
+      if (cancelled) { finish(); return; }
+      const blob = new Blob([output.target.buffer], { type: 'video/mp4' });
+      console.log('full HD way:', vcfg.fullCodecString || 'helper chose', rateMode);
+      let poster = '';
+      try { draw(Math.min(2, T / 2)); poster = cv.toDataURL('image/jpeg', 0.8); } catch (e) {}
+      finish();
+      if (S.usingCredit) useCredit();   // a credit is only used once the video is really made
+      showResult(blob, 'mp4', poster, true);   // Muse: check the real size here too, and be honest if it is smaller
+    } catch (e) {
+      console.log('full HD way failed at', stage, e);
+      finish();
+      if (cancelled) return;
+      closeModal();
+      if (stage === 'music') return musicTrouble();
+      if (stage === 'video' && !fixedMode) { fixedMode = true; await checkFastWay(); if (fastWay) return build(withMusic); }   // try once more with the plainest settings
+      if (stage !== 'music') fastBroken = true;   // only a helper or video problem moves the rest of this visit to the old way (Muse)
+      toast('Sorry — something went wrong making your video. No credit was used. Please tap Make Video again.');
+    }
+  }
 
   async function record() {
     S.recording = true;
@@ -1524,10 +1701,10 @@
     let poster = '';
     try { draw(Math.min(2, T / 2)); poster = cv.toDataURL('image/jpeg', 0.8); draw(S.t); } catch (e) {}
     if (S.usingCredit) useCredit();
-    showResult(blob, ext, poster);
+    showResult(blob, ext, poster, true);   // old way: check the real size and be honest if the phone shrank it
   }
 
-  async function showResult(blob, ext, poster) {
+  async function showResult(blob, ext, poster, checkSize) {
     const url = URL.createObjectURL(blob);
     const name = ($('headline').value.trim() || 'listing-video').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60) + '.' + ext;
     const mb = (blob.size / 1048576).toFixed(1);
@@ -1537,10 +1714,15 @@
       <p>${name} · ${mb} MB</p>
       <div class="acts"><button class="b1" id="closeR">Close</button><button class="b2" id="saveR">⬇ Save Video</button></div>
       <div class="msg" id="saveMsg"></div>
+      <p class="tip" id="sizeNote" hidden></p>
       ${ext === 'webm' ? '<p class="tip">This phone made a .webm file. It plays on YouTube, Facebook and Android. For Instagram on iPhone you may need a free converter app to .mp4.</p>' : ''}`);
     box.classList.add('credbox');          // the box scrolls on small screens, so Save Video is always reachable
     const rv = box.querySelector('video'); if (rv && poster) rv.addEventListener('ended', () => { try { rv.load(); } catch (e) {} });   // back to the picture when it finishes
     $('closeR').onclick = () => { closeModal(); };
+    if (checkSize && rv) rv.addEventListener('loadedmetadata', () => {   // 5 Dec (Fi): honest note if this phone made it smaller than full HD
+      const [w, h] = dims(), vw = rv.videoWidth, vh = rv.videoHeight, n = $('sizeNote');
+      if (n && vw && vh && Math.max(vw, vh) < Math.max(w, h) - 8) { n.textContent = `This phone made your video smaller than full HD (${vw} × ${vh}). For full HD (1080), please try a newer phone or a computer.`; n.hidden = false; }
+    }, { once: true });
     let dl = null;
     try { dl = await window.claude?.use?.('downloads'); } catch (e) {}
     const btn = $('saveR'), msg = $('saveMsg');
