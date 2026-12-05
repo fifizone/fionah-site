@@ -519,14 +519,14 @@
 <section id="pricing">
   <div class="wrap">
     <div class="center"><h2>Video Packages</h2>
-      <p class="sub" style="margin-bottom:18px">We make your videos for you. Prices in AUD and NZD.</p>
+      <p class="sub" style="margin-bottom:18px">We make your videos for you. Launch prices in AUD and NZD.</p>
       <div class="cur" role="group" aria-label="Choose currency"><button data-c="AUD" class="on">AUD</button><button data-c="NZD">NZD</button></div>
       <div class="finalp" id="finalP">Final price is shown at checkout</div>
     </div>
     <div class="prices" id="prices">
-      <div class="price"><h3>Starter</h3><div class="amt">$29.95<small>AUD</small></div><ul><li>1 video</li><li>Up to 10 images</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/9B6eVe8MCdV67hy5uB4AU00" target="_blank" rel="noopener">Buy Starter</a></div>
-      <div class="price"><h3>Standard</h3><div class="amt">$79<small>AUD</small></div><ul><li>3 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01" target="_blank" rel="noopener">Buy Standard</a></div>
-      <div class="price"><h3>Agent Pack</h3><div class="amt">$199<small>AUD</small></div><ul><li>8 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/6oUbJ20g62co31i1el4AU02" target="_blank" rel="noopener">Buy Agent Pack</a></div>
+      <div class="price"><h3>Starter</h3><div class="amt">$15<small>AUD</small></div><ul><li>1 video</li><li>Up to 10 images</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/9B6eVe8MCdV67hy5uB4AU00" target="_blank" rel="noopener">Buy Starter</a></div>
+      <div class="price"><h3>Standard</h3><div class="amt">$41<small>AUD</small></div><ul><li>3 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01" target="_blank" rel="noopener">Buy Standard</a></div>
+      <div class="price"><h3>Agent Pack</h3><div class="amt">$75<small>AUD</small></div><ul><li>6 videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/6oUbJ20g62co31i1el4AU02" target="_blank" rel="noopener">Buy Agent Pack</a></div>
     </div>
     <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
       <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Monday to Friday, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number, for example #1234-5678; collect with your Order Number, for example 1001, and Private Code, for example FN-A1B2C3; downloaded videos are yours; unused videos and credits do not expire; keep your Receipt Number, Order Number and Private Code safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
@@ -560,7 +560,7 @@
         <li>Please keep your Emailed Stripe Receipt Number, Order Number and Private Code safe. We are not responsible if they are lost.</li>
       </ul>
       <p>No GST is added. The price you see at checkout is the full price.</p>
-      <p>Do It Yourself, Motion Studio credits: 3 for $9.95 or 10 for $24.95 AUD. Credits do not expire.</p>
+      <p>Do It Yourself, Motion Studio credits: 3 for $7.95 or 10 for $19.95 AUD (3 for $9.50 or 10 for $23.95 NZD). Credits do not expire.</p>
       </details>
     </div>
     <div class="secure">Payments are handled securely by Stripe. We never see your card details.</div>
@@ -577,7 +577,7 @@
     <div class="faq whobox" id="whoFor" hidden>
         <p>For busy people who want a beautiful property video, with no video skills needed and no software to learn.</p>
         <ul>
-          <li><b>Real estate agents:</b> A video for every listing. The Agent Pack gives you 8 videos, each one for a different property, in Wide for listing websites and Phone for Reels.</li>
+          <li><b>Real estate agents:</b> A video for every listing. The Agent Pack gives you 6 videos, each one for a different property, in Wide for listing websites and Phone for Reels.</li>
           <li><b>Private sellers and landlords:</b> Help your home stand out when you sell or rent it. The Starter Pack gives you 1 video.</li>
           <li><b>Holiday rental hosts:</b> Show guests your place to stay before they book.</li>
           <li><b>Property managers and builders:</b> Show rentals, new builds and renovations.</li>
@@ -687,15 +687,15 @@ document.querySelectorAll('.pnum').forEach(el => {
    ========================================================= */
 const CONFIG = {
   email: "orders@fionah.com",
-  // Prices are set in AUD. NZ customers: Stripe shows the exact NZD price at checkout
-  // (Stripe "Adaptive Pricing"), so each package needs just ONE Stripe link.
+  // Launch prices (Fi, 5 Dec 2026): set once in AUD and NZD — they do not change with the exchange rate.
+  // Each Stripe price has both currencies, so NZ customers pay the exact NZD price below at checkout.
   packages: [
-    { name: "Starter", aud: 29.95, stripe: "https://buy.stripe.com/9B6eVe8MCdV67hy5uB4AU00",
+    { name: "Starter", aud: 15, nzd: 18, stripe: "https://buy.stripe.com/9B6eVe8MCdV67hy5uB4AU00",
       points: ["1 video", "Up to 10 images", "Optional music", "Wide and Phone versions", "Ready within 24 hours, Monday to Friday"] },
-    { name: "Standard", aud: 79, stripe: "https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01",
+    { name: "Standard", aud: 41, nzd: 49, stripe: "https://buy.stripe.com/14A8wQ5Aq7wIbxO3mt4AU01",
       points: ["3 videos", "Up to 15 images per video", "Optional music", "Wide and Phone versions", "Ready within 24 hours, Monday to Friday"] },
-    { name: "Agent Pack", aud: 199, stripe: "https://buy.stripe.com/6oUbJ20g62co31i1el4AU02",
-      points: ["8 videos", "Up to 15 images per video", "Optional music", "Wide and Phone versions", "Ready within 24 hours, Monday to Friday"] }
+    { name: "Agent Pack", aud: 75, nzd: 90, stripe: "https://buy.stripe.com/6oUbJ20g62co31i1el4AU02",
+      points: ["6 videos", "Up to 15 images per video", "Optional music", "Wide and Phone versions", "Ready within 24 hours, Monday to Friday"] }
   ]
 };
 /* ========================================================= */
@@ -704,13 +704,12 @@ const CONFIG = {
   const box = document.getElementById('prices');
   const money = v => '$' + (Number.isInteger(v) ? v : v.toFixed(2));
   let cur = 'AUD'; try { cur = localStorage.getItem('fionah-cur') || 'AUD'; } catch (e) {}
-  let rate = 1.12;   // AUD -> NZD guide rate; replaced by today's live rate below when it loads
   function render() {
     document.querySelectorAll('.cur button').forEach(b => b.classList.toggle('on', b.dataset.c === cur));
     const nz = cur === 'NZD';
     box.innerHTML = CONFIG.packages.map(p => {
       const live = /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.stripe);
-      const amt = nz ? (rate ? '≈' + money(Math.round(p.aud * rate * 100) / 100) : '') : money(p.aud);
+      const amt = money(nz ? p.nzd : p.aud);
       return `<div class="price${p.best ? ' best' : ''}">
         ${p.best ? '<span class="tag">Most popular</span>' : ''}
         <h3>${p.name}</h3>
@@ -721,17 +720,11 @@ const CONFIG = {
       </div>`;
     }).join('');
     box.querySelectorAll('a[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-    document.getElementById('finalP').style.display = nz ? 'block' : 'none';
-    document.querySelector('.cur').style.marginBottom = nz ? '12px' : '40px';
+    document.getElementById('finalP').style.display = 'none';   // exact NZD prices now, so no "final price at checkout" note
+    document.querySelector('.cur').style.marginBottom = '40px';
   }
   document.querySelectorAll('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; try { localStorage.setItem('fionah-cur', cur); } catch (e) {} render(); }));
   render();
-  // today's AUD -> NZD rate, so the NZD guide price is up to date
-  (async () => {
-    for (const u of ['https://api.frankfurter.dev/v1/latest?base=AUD&symbols=NZD', 'https://api.frankfurter.app/latest?from=AUD&to=NZD']) {
-      try { const r = await fetch(u); const j = await r.json(); if (j && j.rates && j.rates.NZD) { rate = j.rates.NZD; render(); return; } } catch (e) {}
-    }
-  })();
 
   // sample video: if the phone will not autoplay it, remove it so the moving photo slideshow shows instead
   { const v = document.querySelector('.demovid');

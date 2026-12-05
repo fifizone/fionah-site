@@ -1191,8 +1191,8 @@
   // ---------- credits: 1 credit = 1 video without the watermark (saved on this phone) ----------
   // Stripe links go here once Stripe is set up (empty = "Coming soon").
   const CREDIT_PACKS = [
-    { credits: 3, aud: 9.95, stripe: "https://buy.stripe.com/fZuaEY9QGaIUdFW8GN4AU03" },
-    { credits: 10, aud: 24.95, stripe: "https://buy.stripe.com/8x25kE5Aq04g6du4qx4AU04", best: true }
+    { credits: 3, aud: 7.95, nzd: 9.50, stripe: "https://buy.stripe.com/fZuaEY9QGaIUdFW8GN4AU03" },
+    { credits: 10, aud: 19.95, nzd: 23.95, stripe: "https://buy.stripe.com/8x25kE5Aq04g6du4qx4AU04", best: true }
   ];
   // The fionah helper (Google script) checks each payment with Stripe before credits are added,
   // so copying the thank-you web address cannot give free credits.
@@ -1285,7 +1285,7 @@
     const n = credits();
     const packs = CREDIT_PACKS.map(p => `
       <div class="pack">
-        <div class="pk">${p.credits} credits · $${p.aud.toFixed(2)} AUD</div>
+        <div class="pk">${p.credits} credits · $${p.aud.toFixed(2)} AUD · $${p.nzd.toFixed(2)} NZD</div>
         ${p.best ? '<div class="best">Best value</div>' : ''}
         <div class="acts">${p.stripe ? `<a class="b2 lnk" style="flex:1" href="${p.stripe}" target="_blank" rel="noopener">Buy</a>` : '<button class="b2" disabled>Buy (Coming Soon)</button>'}</div>
       </div>`).join('');
@@ -1294,7 +1294,7 @@
       <div class="credbal">You have ${n} credit${n === 1 ? '' : 's'}</div>
       ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make new videos without the icon.</p><p>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.</p>'}
       ${packs}
-      <p class="tip nzline">NZ customers see the NZD price at checkout.</p>
+      <p class="tip nzline">NZ customers pay the NZD price at checkout.</p>
       <button class="b1 restore" id="restoreBtn">Restore My Credits</button>
       <p class="tip">Use your Emailed Stripe Receipt Number to restore credits on any device.</p>
       <p class="tip">Payment questions? Message us at <a class="mail" href="mailto:accounts@fionah.com">accounts@fionah.com</a></p>
