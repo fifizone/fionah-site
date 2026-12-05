@@ -160,4 +160,5 @@
 :root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .fontrow #sbFont{box-shadow:inset 0 0 0 1.5px #4B33C4,3px 3px 0 #A9B0BC}
 [data-look="classic"] .sendbox .fontrow #sbFont,[data-look="night"] .sendbox .fontrow #sbFont{background:var(--sb-btn);color:#FFFFFF;box-shadow:3px 3px 0 #A9B0BC}
 .sendbox .fontrow .fontpeek{flex:1 1 220px;min-width:0;margin:0;background:var(--bg,#8FD8C9);color:#111014;display:block}
+.sendbox .fontpeek[hidden]{display:none !important}
 :root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .fontrow .fontpeek,[data-look="night"] .sendbox .fontrow .fontpeek{color:#FFFFFF}

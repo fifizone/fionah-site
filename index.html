@@ -276,7 +276,6 @@
   .flinks a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   /* currency: chosen = solid with a tick, other = outline */
   .cur{gap:8px;border:none;overflow:visible;margin-bottom:12px}
-  .finalp{display:none;width:max-content;margin:0 auto 34px;background:var(--chrome);color:#111014;border-radius:var(--r);padding:5px 12px;font-size:13px !important}
   .cur button{position:relative;z-index:0;border:none;border-radius:var(--r);background:transparent;color:var(--accent-ink);padding:14px 24px;margin:0 5px 5px 0;opacity:1}
   .cur button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--accent);z-index:-1}
   .cur button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--chrome);transform:translate(5px,5px);z-index:-2}
@@ -521,7 +520,6 @@
     <div class="center"><h2>Video Packages</h2>
       <p class="sub" style="margin-bottom:18px">We make your videos for you. Launch prices in AUD and NZD.</p>
       <div class="cur" role="group" aria-label="Choose currency"><button data-c="AUD" class="on">AUD</button><button data-c="NZD">NZD</button></div>
-      <div class="finalp" id="finalP">Final price is shown at checkout</div>
     </div>
     <div class="prices" id="prices">
       <div class="price"><h3>Starter</h3><div class="amt">$15<small>AUD</small></div><ul><li>1 video</li><li>Up to 10 images</li><li>Optional music</li><li>Wide and Phone versions</li><li>Ready within 24 hours, Monday to Friday</li></ul><a class="btn btn-main" href="https://buy.stripe.com/5kQcN63si18kgS86yF4AU05" target="_blank" rel="noopener">Buy Starter</a></div>
@@ -647,7 +645,7 @@
             <li>Order Number, for example 1001: On screen after you pay, and after you send your images. You use it to collect your video.</li>
             <li>Private Code: On screen after you send your first images. You use it with your Order Number to collect your video. Please keep it safe.</li>
           </ul></details>
-        <details><summary>When will my video be ready?</summary><p>Packages: Each video is ready to collect within 24 hours of sending its images, Monday to Friday (Perth time, AWST), not including public holidays. Images sent on a weekend or public holiday are made on the next working day. If you need a video sooner, you can make it yourself in Motion Studio, at any time. Motion Studio: Your video is made on your device straight away.</p></details>
+        <details><summary>When will my video be ready?</summary><p>Packages: Each video is ready to collect within 24 hours of sending its images, Monday to Friday (Perth time, AWST), not including public holidays. Images sent on a weekend or public holiday are made on the next working day. If you need a video sooner, you can make it yourself in Motion Studio, at any time. Motion Studio: Your video is made on your device, with no waiting for us.</p></details>
         <details><summary>How do I use my credits on another device?</summary><ul><li>Open Motion Studio on the new device.</li><li>Tap Restore My Credits, just under the top tile.</li><li>Enter your Emailed Stripe Receipt Number, for example #1234-5678.</li><li>Your credits are ready to use.</li></ul></details>
         <details><summary>Is the music OK to use?</summary><p>Yes. Fionah Music is made with a paid music licence that allows commercial use, so you can use your video in your property listings and social media posts.</p><p>In Motion Studio:</p><ul><li>Free Videos: Choose from 5 audio options from Fionah Music samples.</li><li>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.</li></ul><p>Music: Only Fionah Music can be added to videos made inside the Motion Studio. We are not liable for music added outside fionah.com.</p></details>
         <details><summary>I bought credits. Does the icon come off my old videos?</summary><ul><li>No. The icon is part of a video once it is made.</li><li>To get a video without the icon, make it again and choose No Icon (1 Credit) before you tap Make Video.</li><li>Saving the same finished video again does not use another credit.</li></ul></details>
@@ -720,7 +718,6 @@ const CONFIG = {
       </div>`;
     }).join('');
     box.querySelectorAll('a[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-    document.getElementById('finalP').style.display = 'none';   // exact NZD prices now, so no "final price at checkout" note
     document.querySelector('.cur').style.marginBottom = '40px';
   }
   document.querySelectorAll('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; try { localStorage.setItem('fionah-cur', cur); } catch (e) {} render(); }));

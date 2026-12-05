@@ -18,7 +18,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     const $ = s => box.querySelector(s);
     let PACK_MAX = 15;                 // photos per send: Starter 10, Standard + Agent Pack 15 (set from the receipt number)
     // The Kitchen (27 Nov): images allowed by video length (Fi: 10 images in 30 seconds flicks by too fast)
-    const LEN_MAX = { '30 sec': 6, '60 sec': 12, '1 min 30 sec': 18 };
+    const LEN_MAX = { '30 sec': 6, '60 sec': 12, '1 min 30 sec': 15 };   // 5 Dec: 15 is the real package limit (Starter 10)
     const STYLE_NOTES = {
       'Bright and Lively': 'Quicker, livelier movement with soft fades.',
       'Classic Glide': 'Slow, smooth curved glides with soft fades.',
@@ -60,7 +60,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       pk.style.fontFamily = f ? `'${f}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif';
       pk.style.fontWeight = f ? '400' : '700';
       pk.style.setProperty('font-size', Math.round(22 * k) + 'px', 'important');
-      pk.textContent = $('#sbAddr').value.trim() || '12 Sample Street';
+      const words = $('#sbAddr').value.trim(); pk.textContent = words; pk.hidden = !words;   // 5 Dec: show only the customer's own words, like Motion Studio
     };
     $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); fontUpd();
 

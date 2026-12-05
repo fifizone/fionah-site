@@ -1512,7 +1512,7 @@
       // honest choice: this phone can make the full size, but cannot add music to it this way
       openModal(`
         <h3>Music or ${shortSize()}?</h3>
-        <p>This phone can make your video in ${sizeName()}, but it cannot add music to a ${shortSize()} video.</p>
+        <p>This device can make your video in ${sizeName()}, but it cannot add music to a ${shortSize()} video.</p>
         <p>Make it in ${shortSize()} without music, or with music in a size that may be smaller?</p>
         <div class="acts stack"><button class="b2" id="mHD">${shortSize()}, No Music</button><button class="b1" id="mSmall">With Music (May Be Smaller)</button><button class="b1" id="mNo">Not Yet</button></div>`);
       const pick = fn => () => { box.querySelectorAll('button').forEach(b => b.disabled = true); fn(); };
@@ -1715,13 +1715,13 @@
       <div class="acts"><button class="b1" id="closeR">Close</button><button class="b2" id="saveR">⬇ Save Video</button></div>
       <div class="msg" id="saveMsg"></div>
       <p class="tip" id="sizeNote" hidden></p>
-      ${ext === 'webm' ? '<p class="tip">This phone made a .webm file. It plays on YouTube, Facebook and Android. For Instagram on iPhone you may need a free converter app to .mp4.</p>' : ''}`);
+      ${ext === 'webm' ? '<p class="tip">This device made a .webm file. It plays on YouTube, Facebook and Android. For Instagram on iPhone you may need a free converter app to .mp4.</p>' : ''}`);
     box.classList.add('credbox');          // the box scrolls on small screens, so Save Video is always reachable
     const rv = box.querySelector('video'); if (rv && poster) rv.addEventListener('ended', () => { try { rv.load(); } catch (e) {} });   // back to the picture when it finishes
     $('closeR').onclick = () => { closeModal(); };
     if (checkSize && rv) rv.addEventListener('loadedmetadata', () => {   // 5 Dec (Fi): honest note if this phone made it smaller than full HD
       const [w, h] = dims(), vw = rv.videoWidth, vh = rv.videoHeight, n = $('sizeNote');
-      if (n && vw && vh && Math.max(vw, vh) < Math.max(w, h) - 8) { n.textContent = `This phone made your video smaller than full HD (${vw} × ${vh}). For full HD (1080), please try a newer phone or a computer.`; n.hidden = false; }
+      if (n && vw && vh && Math.max(vw, vh) < Math.max(w, h) - 8) { n.textContent = `This device made your video smaller than full HD (${vw} × ${vh}). For full HD (1080), please try a newer device or a computer.`; n.hidden = false; }
     }, { once: true });
     let dl = null;
     try { dl = await window.claude?.use?.('downloads'); } catch (e) {}
