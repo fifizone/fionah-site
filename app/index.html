@@ -543,9 +543,9 @@
   // ---------- loading photos ----------
   const BLOCKED = { blocked: true };
   const BLOCK_MSG = "One or more of your images has been red flagged and cannot be used.";
-  // Terms (Fi, 2 Dec): if three images cannot be accepted, the video is stopped. Credits will not be refunded.
+  // Terms (Fi, 2 Dec; wording 5 Dec): if three images cannot be accepted, the video is stopped. A credit is only used after a video is made, so none is used.
   const MAX_REFUSED = 3;
-  const STOP_MSG = "Three images could not be accepted, so this video has been stopped. Credits will not be refunded.";
+  const STOP_MSG = "Three images could not be accepted, so this video has been stopped. No credit has been used.";
   let refused = 0, videoStopped = false;
   function refuseOne() {   // count a refused image; the third one stops the video
     refused++;
