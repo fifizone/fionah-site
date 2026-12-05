@@ -1430,14 +1430,16 @@
     if (!allWordsOk()) return toast(WORDS_MSG);
     if (S.slides.length > photoMax()) return toast(photoLimitMsg() + ' Please remove ' + (S.slides.length - photoMax()) + ' image' + (S.slides.length - photoMax() === 1 ? '' : 's') + ' first.');
     if (tooLong()) return showOver();
-    if (!cv.captureStream || pickMime() === null) return toast('Sorry — this device\'s browser cannot record video. Try Chrome on Android or Safari on a recent iPhone.');
+    if (!fastWay && (!cv.captureStream || pickMime() === null)) return toast('Sorry — this device\'s browser cannot record video. Try Chrome on Android or Safari on a recent iPhone.');
     pause();
     const T = total();
     openModal(`
       <h3>Ready to make your video?</h3>
       <p><b style="color:var(--text)">${S.slides.length} images · ${fmt(T)} long</b></p>
       <p>${noIcon() ? 'This video uses 1 credit and has no icon.' : 'This video is free and has the small icon.'}</p>
-      <p>Your video is recorded live, so it takes the same time as the video — about <b style="color:var(--text)">${fmt(T)}</b>.</p>
+      ${fastWay
+        ? '<p>Your video is made picture by picture in full HD (1080). It usually takes less time than the video itself.</p>'
+        : `<p>Your video is recorded live, so it takes the same time as the video — about <b style="color:var(--text)">${fmt(T)}</b>.</p>`}
       <p>📱 Keep this screen open and switched on until it finishes.</p>
       <div class="acts"><button class="b1" id="nox">Not Yet</button><button class="b2" id="go">Start 🎬</button></div>`);
     $('nox').onclick = closeModal;
@@ -1446,9 +1448,129 @@
         $('go').disabled = true; $('go').textContent = 'Checking…';
         if (!(await creditReady())) { S.noIcon = credits() > 0; updTrial(); return toast('We could not confirm your credit. Please check your internet connection, or choose With Icon (Free).'); }
       }
-      record();
+      make();
     };
   };
+
+  // ---------- 5 Dec (Fi): true full HD (1080) — the "flip-book" way ----------
+  // iPhones (Safari and Chrome both use Apple's WebKit) quietly shrink a live-recorded canvas to 576 × 1024.
+  // So where the phone can, each picture is drawn and packed one at a time at the exact size (WebCodecs + Mediabunny),
+  // and the music is made ahead of time with the same fades. Otherwise the old live recorder is used, with an honest note.
+  const FPS = 30;
+  const AUDIO_CODEC = (window.fionahTest && window.fionahTest.audioCodec) || 'aac';   // test hook only (desktop test browsers have no AAC)
+  let MB = null, fastWay = false, fastMusic = false, fastBroken = false;
+  const loadMB = () => MB || (MB = import('./lib/mediabunny.min.js'));
+  async function checkFastWay() {   // what can this phone do? (asked again before each video, as the size can change)
+    fastWay = false; fastMusic = false;
+    if (fastBroken || !window.VideoEncoder || !window.VideoFrame) return;
+    try {
+      const mb = await loadMB(), [w, h] = dims();
+      fastWay = !!(await mb.canEncodeVideo('avc', { width: w, height: h, bitrate: bitrate() }));
+      fastMusic = fastWay && !!window.AudioEncoder && !!(await mb.canEncodeAudio(AUDIO_CODEC, { numberOfChannels: 2, sampleRate: 48000, bitrate: 128000 }));
+    } catch (e) { fastWay = false; fastMusic = false; }
+  }
+  checkFastWay();
+
+  async function make() {
+    await checkFastWay();
+    const wantMusic = !!(music && M.on && music.src);
+    if (!fastWay) return record();
+    if (wantMusic && !fastMusic) {
+      // honest choice: this phone can make full HD, but cannot add music to a full HD video
+      openModal(`
+        <h3>Music or full HD?</h3>
+        <p>This phone can make your video in full HD (1080), but it cannot add music to a full HD video.</p>
+        <p>Make it in full HD without music, or with music in a smaller size?</p>
+        <div class="acts"><button class="b1" id="mSmall">With Music (Smaller)</button><button class="b2" id="mHD">Full HD, No Music</button></div>`);
+      $('mSmall').onclick = () => record();
+      $('mHD').onclick = () => build(false);
+      return;
+    }
+    build(wantMusic);
+  }
+
+  // the chosen song, made ahead of time: same start point, length, fades and volume as the live preview
+  async function bakeMusic(T) {
+    const rate = 48000, frames = Math.max(1, Math.ceil(T * rate));
+    const data = await (await fetch((songNow && songNow.src) || music.src)).arrayBuffer();
+    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const ac = new Off(2, frames, rate);
+    const buf = await new Promise((res, rej) => { const p = ac.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); });
+    const src = ac.createBufferSource(), gn = ac.createGain();
+    src.buffer = buf; src.connect(gn); gn.connect(ac.destination);
+    const loop = M.loop, len = clipLen();
+    if (loop) { src.loop = true; src.loopStart = M.start; src.loopEnd = Math.min(M.end, buf.duration); src.start(0, M.start); }
+    else src.start(0, M.start, Math.min(T, len));
+    const steps = Math.max(2, Math.ceil(T * 100)), curve = new Float32Array(steps);
+    for (let i = 0; i < steps; i++) curve[i] = clamp(musicGain(i / 100, T, loop)) * (M.vol / 10) * 0.6;
+    gn.gain.setValueCurveAtTime(curve, 0, (steps - 1) / 100);
+    return ac.startRendering();
+  }
+
+  async function build(withMusic) {
+    S.recording = true;
+    S.usingCredit = noIcon();
+    if (music) { try { if (clipRaf) stopClip(); music.pause(); } catch (e) {} }
+    try { await document.fonts.ready; } catch (e) {}
+    const T = total(), frames = Math.max(1, Math.ceil(T * FPS));
+    let wake = null;
+    try { wake = await navigator.wakeLock?.request('screen'); } catch (e) {}
+    let cancelled = false, output = null;
+    openModal(`
+      <h3>Making your video…</h3>
+      <p>Image <b id="pn" style="color:var(--text)">1</b> of ${S.slides.length}</p>
+      <div class="prog"><i id="pb"></i></div>
+      <p id="pt">Getting ready…</p>
+      <p class="tip">Keep this screen open and switched on 🙂</p>
+      <div class="acts"><button class="b1" id="cancel">Cancel</button></div>`);
+    $('cancel').onclick = () => { cancelled = true; try { output && output.cancel(); } catch (e) {} };
+    const finish = () => { S.recording = false; try { wake && wake.release(); } catch (e) {} draw(S.t); };
+    try {
+      const mb = await loadMB();
+      sizeCanvas(); draw(0);
+      output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+      const video = new mb.CanvasSource(cv, { codec: 'avc', bitrate: bitrate(), keyFrameInterval: 2 });
+      output.addVideoTrack(video, { frameRate: FPS });
+      let audio = null, baked = null;
+      if (withMusic) {
+        baked = await bakeMusic(T);
+        audio = new mb.AudioBufferSource({ codec: AUDIO_CODEC, bitrate: 128000 });
+        output.addAudioTrack(audio);
+      }
+      if (cancelled) { finish(); closeModal(); return; }
+      await output.start();
+      if (audio) await audio.add(baked);
+      for (let f = 0; f < frames; f++) {
+        if (cancelled) { finish(); closeModal(); return; }
+        const t = Math.min(f / FPS, T);
+        draw(t);
+        await video.add(f / FPS, 1 / FPS);
+        if (f % 6 === 0) {
+          const pb = $('pb'); if (pb) {
+            pb.style.width = (f / frames * 100).toFixed(1) + '%';
+            $('pt').textContent = Math.round(f / frames * 100) + '% made';
+            $('pn').textContent = Math.min(S.slides.length, Math.floor(t / step()) + 1);
+          }
+          await new Promise(r => setTimeout(r));   // let the screen update
+        }
+      }
+      await output.finalize();
+      if (cancelled) { finish(); closeModal(); return; }
+      const blob = new Blob([output.target.buffer], { type: 'video/mp4' });
+      let poster = '';
+      try { draw(Math.min(2, T / 2)); poster = cv.toDataURL('image/jpeg', 0.8); } catch (e) {}
+      finish();
+      if (S.usingCredit) useCredit();   // a credit is only used once the video is really made
+      showResult(blob, 'mp4', poster);
+    } catch (e) {
+      console.log('full HD way failed', e);
+      finish();
+      if (cancelled) { closeModal(); return; }
+      fastBroken = true;   // use the old way for the rest of this visit
+      closeModal();
+      toast('Sorry — something went wrong making your video. No credit was used. Please tap Make Video again.');
+    }
+  }
 
   async function record() {
     S.recording = true;
@@ -1524,10 +1646,10 @@
     let poster = '';
     try { draw(Math.min(2, T / 2)); poster = cv.toDataURL('image/jpeg', 0.8); draw(S.t); } catch (e) {}
     if (S.usingCredit) useCredit();
-    showResult(blob, ext, poster);
+    showResult(blob, ext, poster, true);   // old way: check the real size and be honest if the phone shrank it
   }
 
-  async function showResult(blob, ext, poster) {
+  async function showResult(blob, ext, poster, checkSize) {
     const url = URL.createObjectURL(blob);
     const name = ($('headline').value.trim() || 'listing-video').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60) + '.' + ext;
     const mb = (blob.size / 1048576).toFixed(1);
@@ -1537,10 +1659,15 @@
       <p>${name} · ${mb} MB</p>
       <div class="acts"><button class="b1" id="closeR">Close</button><button class="b2" id="saveR">⬇ Save Video</button></div>
       <div class="msg" id="saveMsg"></div>
+      <p class="tip" id="sizeNote" hidden></p>
       ${ext === 'webm' ? '<p class="tip">This phone made a .webm file. It plays on YouTube, Facebook and Android. For Instagram on iPhone you may need a free converter app to .mp4.</p>' : ''}`);
     box.classList.add('credbox');          // the box scrolls on small screens, so Save Video is always reachable
     const rv = box.querySelector('video'); if (rv && poster) rv.addEventListener('ended', () => { try { rv.load(); } catch (e) {} });   // back to the picture when it finishes
     $('closeR').onclick = () => { closeModal(); };
+    if (checkSize && rv) rv.addEventListener('loadedmetadata', () => {   // 5 Dec (Fi): honest note if this phone made it smaller than full HD
+      const [w, h] = dims(), vw = rv.videoWidth, vh = rv.videoHeight, n = $('sizeNote');
+      if (n && vw && vh && Math.max(vw, vh) < Math.max(w, h) - 8) { n.textContent = `This phone made your video smaller than full HD (${vw} × ${vh}). For full HD (1080), please try a newer phone or a computer.`; n.hidden = false; }
+    }, { once: true });
     let dl = null;
     try { dl = await window.claude?.use?.('downloads'); } catch (e) {}
     const btn = $('saveR'), msg = $('saveMsg');
