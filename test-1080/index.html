@@ -209,6 +209,12 @@
   .box .acts.stack button{padding:15px}
   .presets button.on{border:none;background:var(--chrome);color:#111014}
   .cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:4px;min-height:15px}
+  /* 5 Dec (Fi): word boxes can be wiped clean with one tap; the font preview only shows once there are words */
+  .wbox{position:relative}
+  .wbox input[type=text]{padding-right:48px}
+  .wclr{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;line-height:1;display:grid;place-items:center}
+  .wclr:hover,.wclr:focus-visible{color:var(--text);outline:2px solid var(--gold);outline-offset:-4px}
+  .wclr[hidden],#fontPeek[hidden]{display:none}
   .cnt.ok{color:var(--ok)} .cnt.warn{color:var(--warn)} .cnt.bad{color:var(--bad)}
   .msg{font-size:13px;margin-top:8px;min-height:18px}
   .msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
@@ -420,16 +426,16 @@
     <label class="f" for="wordFont">Font <small>(for Intro and Thank you)</small>:</label>
     <div class="fontrow">
       <select id="wordFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
-      <div id="fontPeek">12 Sample Street</div>
+      <div id="fontPeek" hidden></div>
     </div>
     <label class="f">Intro:</label>
-    <input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80">
+    <div class="wbox"><input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
     <div class="cnt" id="headlineCnt" data-lim="25"></div>
     <label class="f">Details:</label>
-    <input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80">
+    <div class="wbox"><input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
     <div class="cnt" id="sublineCnt" data-lim="40"></div>
     <label class="f">Thank you:</label>
-    <input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80">
+    <div class="wbox"><input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
     <div class="cnt" id="closingCnt" data-lim="40"></div>
     <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
          Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 16 slices (see renderSongs). -->
@@ -728,7 +734,13 @@
     else { c.textContent = `${n} / ${lim} · too long — letters will shrink`; c.className = 'cnt bad'; }
   }
   ['headline', 'subline', 'closing'].forEach(id => { countFor(id); $(id).addEventListener('input', () => { countFor(id); draw(S.t); }); });
-  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
+  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); $('closing').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
+  // ✕ in each word box: one tap wipes it clean (5 Dec, Fi)
+  document.querySelectorAll('.wclr').forEach(b => {
+    const el = $(b.dataset.for), show = () => { b.hidden = !el.value; };
+    el.addEventListener('input', show); show();
+    b.addEventListener('click', () => { el.value = ''; el.dispatchEvent(new Event('input')); el.focus(); });
+  });
 
   // ---------- music: choose part, fades ----------
   const M = { start: 0, end: 0, dur: 0, fi: 2, fo: 3, fadeIn: true, fadeOut: true, loop: true, on: false, vol: 10 };
@@ -1013,7 +1025,7 @@
   function fontChanged() {
     const cf = curlyFont(), pk = $('fontPeek');
     if (pk) { pk.style.fontFamily = cf ? `'${cf}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif'; pk.style.fontWeight = cf ? '400' : '700';
-      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); pk.textContent = ($('headline').value.trim() || '12 Sample Street'); }
+      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); const words = $('headline').value.trim() || $('closing').value.trim(); pk.textContent = words; pk.hidden = !words; }
     try { if (cf) document.fonts.load(`48px '${cf}'`).then(() => draw(S.t)); } catch (e) {}
     draw(S.t);
   }
