@@ -435,6 +435,16 @@
   :focus:not(:focus-visible){outline:none}
   summary:focus:not(:focus-visible){outline:none}
   input,textarea{-webkit-user-select:text;user-select:text;caret-color:auto}
+  /* phones: Collect My Video takes the place of Free Video in the top bar (Fi, 6 Dec) */
+  .navlinks .btn.ph{display:none}
+  @media (max-width:640px){.navlinks .btn.dk{display:none}.navlinks .btn.ph{display:inline-block}
+    nav .wrap{padding:0 12px}nav .logo img{width:34px;height:34px}
+    nav .navlinks{gap:6px}nav .navlinks a.l.sp{padding:6px 0;font-size:14px !important}
+    nav .navlinks .btn.ph{padding:8px 9px;font-size:14px !important}}
+  @media (max-width:400px){nav .wrap{padding:0 8px}nav .logo img{width:28px;height:28px}
+    nav .navlinks{gap:4px}nav .navlinks a.l.sp{font-size:13px !important}nav .navlinks .btn.ph{padding:7px 7px;font-size:13px !important}
+    .themer{gap:2px;padding:3px}.themer button{width:18px;height:18px}}
+  @media (max-width:340px){nav .logo{display:none}}
 </style>
 </head>
 <body>
@@ -446,7 +456,8 @@
       <a class="l" href="#pricing">Video Packages</a>
       <a class="l" href="get.html">Collect My Video</a>
       <a class="l sp" href="send.html">Send Images</a>
-      <a class="btn btn-main" href="app/"><span class="lg">Make Your Own</span> Free Video</a>
+      <a class="btn btn-main dk" href="app/"><span class="lg">Make Your Own</span> Free Video</a>
+      <a class="btn btn-main ph" href="get.html">Collect My Video</a>
       <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
         <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
         <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
