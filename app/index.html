@@ -896,7 +896,7 @@
     // wording (Fi, 8 Dec): free videos see "Unlimited Videos ~ See Audio Options Below." and "Prefer No Icon: Tap Buy Credits…"
     const sh = $('songHead'); if (sh) sh.textContent = paidOk ? 'No Icon Videos ~ See Audio Options Below.' : 'Unlimited Videos ~ See Audio Options Below.';
     $('songNote').innerHTML = paidOk ? ''
-      : 'Prefer No Icon: Tap Buy Credits to see your audio options.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
+      : 'Prefer No Icon: Tap Buy Credits to see your audio options.';
     $('songNote').style.display = paidOk ? 'none' : '';
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
   }
