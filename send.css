@@ -162,3 +162,7 @@
 .sendbox .fontrow .fontpeek{flex:1 1 220px;min-width:0;margin:0;background:var(--bg,#8FD8C9);color:#111014;display:block}
 .sendbox .fontpeek[hidden]{display:none !important}
 :root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .fontrow .fontpeek,[data-look="night"] .sendbox .fontrow .fontpeek{color:#FFFFFF}
+
+/* Fionah Music song buttons on the Send form (Fi, 8 Dec): same one-tap play and time line as Motion Studio */
+.sendbox .songpick button{position:relative;overflow:hidden}
+.sendbox .songpick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}

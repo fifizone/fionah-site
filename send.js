@@ -32,16 +32,47 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     const SMALL_MSG = n => `Image ${n} is small and may not appear clearly on all screens. For the best result, please send the original image.`;
     const SMALL_PX = 1600;             // longest side under this = small (Full HD video is 1920 wide)
     let photos = [];                   // { file, url, small }
-    const pick = { len: '', music: 'Yes', style: 'Bright and Lively', shape: 'Both' };   // every package video comes in both shapes
+    const pick = { len: '', music: 'No', song: '', style: 'Bright and Lively', shape: 'Both' };   // every package video comes in both shapes
     let MAX = PACK_MAX;
     const setMax = () => { MAX = pick.len ? Math.min(PACK_MAX, LEN_MAX[pick.len] || PACK_MAX) : PACK_MAX; };
     const notes = () => { const a = box.querySelector('#sbStyleNote'), b = box.querySelector('#sbShapeNote'); if (a) a.textContent = STYLE_NOTES[pick.style] || ''; };
-    const segs = [['#sbLen', 'len'], ['#sbMusic', 'music'], ['#sbStyle', 'style']];
+    const segs = [['#sbLen', 'len'], ['#sbStyle', 'style']];   // music has its own song buttons (below)
     segs.forEach(([sel, key]) => box.querySelectorAll(sel + ' button').forEach(b => {
       b.classList.toggle('on', b.dataset.v === pick[key]);
       b.addEventListener('click', () => { pick[key] = b.dataset.v; box.querySelectorAll(sel + ' button').forEach(x => x.classList.toggle('on', x === b)); setMax(); notes(); draw(); });
     }));
     notes();
+    // ---------- Fionah Music for package videos (Fi, 8 Dec): the same 16 clips as No Icon Credit videos ----------
+    // One tap picks a song AND plays it; tap it again to stop. "No Music" is the first button.
+    const FM_CLIPS = [["Midnight Lounge Groove 1", "midnight-lounge-groove-1"], ["Midnight Lounge Groove 2", "midnight-lounge-groove-2"], ["Midnight Lounge Groove 3", "midnight-lounge-groove-3"], ["Midnight Lounge Groove 4", "midnight-lounge-groove-4"], ["The Emperor 1", "the-emperor-1"], ["The Emperor 2", "the-emperor-2"], ["The Emperor 3", "the-emperor-3"], ["Pull Those Strings 1", "pull-those-strings-1"], ["Pull Those Strings 2", "pull-those-strings-2"], ["Organic Vibes 1", "organic-vibes-1"], ["Organic Vibes 2", "organic-vibes-2"], ["Organic Vibes 3", "organic-vibes-3"], ["Sleepy Slumber 1", "sleepy-slumber-1"], ["Sleepy Slumber 2", "sleepy-slumber-2"], ["Smooth Groove 1", "smooth-groove-1"], ["Smooth Groove 2", "smooth-groove-2"]];
+    const songBox = box.querySelector('#sbMusic');
+    let player = null, playing = '', barRaf = 0;
+    const stopSong = () => { if (player) player.pause(); playing = ''; cancelAnimationFrame(barRaf); barRaf = 0; drawSongs(); };
+    const tickBar = () => {
+      const bar = songBox.querySelector('.songbar');
+      if (bar && player && player.duration) bar.style.width = (Math.max(0, 1 - player.currentTime / player.duration) * 100).toFixed(2) + '%';
+      if (playing) barRaf = requestAnimationFrame(tickBar);
+    };
+    const playSong = f => {
+      if (!player) { player = new Audio(); player.preload = 'auto'; player.onended = stopSong; }
+      player.pause(); player.src = 'music/clips/' + f + '.mp3';
+      try { player.currentTime = 0; } catch (e) {}
+      player.play().catch(() => {});   // started inside the tap, so phones allow the sound
+      playing = f; cancelAnimationFrame(barRaf); drawSongs(); barRaf = requestAnimationFrame(tickBar);
+    };
+    function drawSongs() {
+      if (!songBox) return;
+      songBox.innerHTML = `<button type="button" data-f="" class="${pick.song ? '' : 'on'}" aria-pressed="${!pick.song}">No Music</button>` +
+        FM_CLIPS.map(([name, f]) => { const here = pick.song === f, now = here && playing === f;
+          return `<button type="button" data-f="${f}" class="${here ? 'on' : ''}" aria-pressed="${here}">${now ? '■ ' : ''}${name}${now ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
+      songBox.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const f = b.dataset.f;
+        if (!f) { pick.song = ''; pick.music = 'No'; stopSong(); return; }
+        if (pick.song === f) { if (playing === f) stopSong(); else playSong(f); return; }   // same song: stop, or play again
+        pick.song = f; pick.music = 'Yes'; playSong(f);
+      });
+    }
+    drawSongs();
     // is an image small? (the longest side, in pixels)
     const sizeOf = f => new Promise(res => { const im = new Image(), u = URL.createObjectURL(f); im.onload = () => { res(Math.max(im.naturalWidth, im.naturalHeight)); URL.revokeObjectURL(u); }; im.onerror = () => { res(0); URL.revokeObjectURL(u); }; im.src = u; });
     function showSmall() {
@@ -221,7 +252,8 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      if (playing) stopSong();
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)
