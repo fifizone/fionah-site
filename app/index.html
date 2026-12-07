@@ -360,7 +360,7 @@
 <main>
   <!-- first choice: free videos, or buy credits for videos without the icon -->
   <div class="trialtile pictile" id="trialTile">
-    <span class="pt-half pt-free"><span class="pt-lab">Continue to create unlimited videos</span></span>
+    <span class="pt-half pt-free"><span class="pt-lab">Create unlimited videos with icon</span></span>
     <span class="pt-line"></span>
     <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Buy credits: 1 credit equals 1 video without the icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab">Buy Credits<br>1 Credit = 1 Video Without Icon</span></button>
   </div>
@@ -1292,7 +1292,7 @@
     openModal(`
       <h3>Credits</h3>
       <div class="credbal">You have ${n} credit${n === 1 ? '' : 's'}</div>
-      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make new videos without the icon.</p><p>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.</p>'}
+      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make videos without the icon.</p><p>Choose audio options from Fionah Music.</p>'}
       ${packs}
       <p class="tip nzline">NZ customers pay the NZD price at checkout.</p>
       <button class="b1 restore" id="restoreBtn">Restore My Credits</button>
