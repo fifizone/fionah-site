@@ -360,7 +360,7 @@
 <main>
   <!-- first choice: free videos, or buy credits for videos without the icon -->
   <div class="trialtile pictile" id="trialTile">
-    <span class="pt-half pt-free"><span class="pt-lab">Create unlimited videos with icon</span></span>
+    <span class="pt-half pt-free"><span class="pt-lab">Create Unlimited Videos With Icon</span></span>
     <span class="pt-line"></span>
     <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Buy credits: 1 credit equals 1 video without the icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab">Buy Credits<br>1 Credit = 1 Video Without Icon</span></button>
   </div>
@@ -443,7 +443,8 @@
       We are not liable for music added outside fionah.com.
     </div>
     <label class="f">Choose Fionah Music:</label>
-    <p class="tip" style="margin:0 0 8px">Tap a song to hear it. Tap it again to stop.</p>
+    <p class="tip" id="songHead" style="margin:0 0 4px">Unlimited Videos ~ See Audio Options Below.</p>
+    <p class="tip" style="margin:0 0 8px">Tap music to hear it. Tap it again to stop.</p>
     <div class="seg two" id="songPick" role="group" aria-label="Choose Fionah Music"></div>
     <p class="tip" id="songNote" style="margin-top:8px"></p>
     <div hidden><b id="musicName"></b><input type="file" id="music" disabled tabindex="-1" aria-hidden="true"></div>
@@ -892,8 +893,11 @@
       if (songNow && songNow.src === x.src) { if (clipRaf) stopClip(); else startClip(); }   // same song: stop, or play again
       else pickSong(x, true);
     });
-    $('songNote').innerHTML = paidOk ? 'No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.'
-      : 'Free Videos: Choose from 5 audio options from Fionah Music samples.<br>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
+    // wording (Fi, 8 Dec): free videos see "Unlimited Videos ~ See Audio Options Below." and "Prefer No Icon: Tap Buy Credits…"
+    const sh = $('songHead'); if (sh) sh.textContent = paidOk ? 'No Icon Videos ~ See Audio Options Below.' : 'Unlimited Videos ~ See Audio Options Below.';
+    $('songNote').innerHTML = paidOk ? ''
+      : 'Prefer No Icon: Tap Buy Credits to see your audio options.' + (n > 0 ? '' : '<br><button type="button" class="tiny" id="songBuy" style="margin-top:8px">Buy Credits</button>');
+    $('songNote').style.display = paidOk ? 'none' : '';
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
   }
   $('mRemove').onclick = () => { clearSong(); renderSongs(); };
