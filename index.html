@@ -303,6 +303,10 @@
   /* 27 Nov review fixes */
   .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1}
   .hero p.lead{margin:20px 0 0;color:var(--ink)}
+  /* top hook (Fi, 8 Dec): every package video comes in two versions */
+  .hero p.lead.lead2{margin:12px 0 4px}
+  .hero ul.leadlist{color:var(--ink);margin:0;padding-left:22px;max-width:500px}
+  .hero ul.leadlist li{margin:2px 0}
   .hero .ctas.ctas-stack{margin-top:34px}
   .hero .ctas.ctas-stack .btn{white-space:normal;flex:1 1 0;max-width:240px}
   .hero .promise{margin-top:22px}
@@ -461,7 +465,9 @@
   <div class="wrap grid">
     <div>
       <h1>Turn Your Property Images Into Ready&#8209;To&#8209;Share Videos</h1>
-      <p class="lead">A smooth 1080p video with gentle movement and soft fades, in the shape that suits your listing or social post.</p>
+      <p class="lead">A smooth 1080p video with gentle movement and soft fades.</p>
+      <p class="lead lead2">All Package Videos include two versions:</p>
+      <ul class="leadlist"><li>Wide for property listings.</li><li>Phone for social media.</li></ul>
       <div class="ctas ctas-stack">
         <a class="btn btn-main" href="app/">Make Your Own Free Video</a>
         <a class="btn btn-main" href="#pricing">View Video Packages</a>
