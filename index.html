@@ -82,6 +82,8 @@
   .logo.sm .wm{font-size:22px}
   [data-look="night"] .logo .f{background-image:linear-gradient(160deg,#A8E3D8 0%,#3FB5A3 100%)}
   .navlinks{display:flex;gap:10px;align-items:center}
+  /* homepage top bar (Fi, 8 Dec): no logo (the icon is the browser tab icon), links sit on the right */
+  nav .wrap{justify-content:flex-end}
   .navlinks a.l{padding:8px 12px;text-decoration:none;font-size:14px;color:var(--muted)}
   .navlinks a.l:hover{color:var(--ink)}
   @media (max-width:640px){.navlinks a.l{display:none}}
@@ -445,12 +447,10 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo md" href="./" aria-label="fionah home"><img src="logo.svg" alt="fionah" width="40" height="40"></a>
     <div class="navlinks">
       <a class="l" href="#pricing">Video Packages</a>
-      <a class="l" href="get.html">Collect My Video</a>
       <a class="l sp" href="send.html">Send Images</a>
-      <a class="btn btn-main" href="app/"><span class="lg">Make Your Own</span> Free Video</a>
+      <a class="btn btn-main" href="get.html">Collect My Video</a>
       <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
         <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
         <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
