@@ -83,7 +83,8 @@
   [data-look="night"] .logo .f{background-image:linear-gradient(160deg,#A8E3D8 0%,#3FB5A3 100%)}
   .navlinks{display:flex;gap:10px;align-items:center}
   /* homepage top bar (Fi, 8 Dec): no logo (the icon is the browser tab icon), links sit on the right */
-  nav .wrap{justify-content:flex-end}
+  nav .wrap{justify-content:center}
+  nav .navlinks{width:100%;justify-content:space-evenly}
   .navlinks a.l{padding:8px 12px;text-decoration:none;font-size:14px;color:var(--muted)}
   .navlinks a.l:hover{color:var(--ink)}
   @media (max-width:640px){.navlinks a.l{display:none}}
@@ -97,7 +98,8 @@
     nav .wrap{padding-left:12px;padding-right:12px}
     nav .logo.md img{width:34px;height:34px}
     .navlinks{gap:5px}
-    .navlinks a.l.sp{font-size:13px}
+    .navlinks a.l.sp{font-size:13px;padding:6px 0}
+    nav .navlinks{width:auto;gap:8px}
     .navlinks .btn{padding:8px 10px;font-size:13px}
     .themer{gap:3px;padding:4px}
     .themer button{width:20px;height:20px}
@@ -450,7 +452,7 @@
     <div class="navlinks">
       <a class="l" href="#pricing">Video Packages</a>
       <a class="l sp" href="send.html">Send Images</a>
-      <a class="btn btn-main" href="get.html">Collect My Video</a>
+      <a class="l sp" href="get.html">Collect My Video</a>
       <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
         <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
         <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
