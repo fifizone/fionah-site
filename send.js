@@ -64,7 +64,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     };
     $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); fontUpd();
 
-    // letter counters (same limits as the app: address 25, notes 40)
+    // letter counters (address 25)
     box.querySelectorAll('input[data-lim]').forEach(inp => {
       const out = inp.parentElement.querySelector('.cnt[data-for="' + inp.id + '"]');
       const upd = () => { out.textContent = inp.value.length + ' / ' + inp.dataset.lim; };
@@ -185,7 +185,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     box.fillPack = (receipt, sid) => { if (sid) hiddenRef = sid; if (receipt) $('#sbPack').value = receipt; checkPack(); };   // used by the thank-you page
     try { const saved = localStorage.getItem('fionah-receipt'); if (saved && !/^cs_/.test(saved) && !new URLSearchParams(location.search).get('session_id')) setTimeout(() => box.fillPack(saved), 0); } catch (e) {}
 
-    const wordsOk = () => !guard || guard.checkWords($('#sbAddr').value + ' ' + $('#sbNotes').value).ok;
+    const wordsOk = () => !guard || guard.checkWords($('#sbAddr').value).ok;
     function check() {
       if (stopped) { $('.send').disabled = true; $('.note').textContent = ''; return; }
       if (checking) { $('.send').disabled = true; return; }
@@ -221,7 +221,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: $('#sbNotes').value.trim(), length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)
