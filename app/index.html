@@ -736,10 +736,13 @@
   ['headline', 'subline', 'closing'].forEach(id => { countFor(id); $(id).addEventListener('input', () => { countFor(id); draw(S.t); }); });
   $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); $('closing').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
   // ✕ in each word box: one tap wipes it clean (5 Dec, Fi)
+  // 8 Dec (Fi, option B): the ✕ shows from the start, even on the grey sample words, so people who want
+  // a video with NO words (e.g. a montage with music for a loved one) can tap it and see the box is clear.
+  // One tap removes the words AND the grey sample words; no keyboard pops up. Typing again brings the ✕ back.
   document.querySelectorAll('.wclr').forEach(b => {
-    const el = $(b.dataset.for), show = () => { b.hidden = !el.value.trim(); };
+    const el = $(b.dataset.for), show = () => { b.hidden = !el.value.trim() && !el.placeholder; };
     el.addEventListener('input', show); show();
-    b.addEventListener('click', () => { el.value = ''; el.dispatchEvent(new Event('input')); el.focus(); });
+    b.addEventListener('click', () => { el.value = ''; el.placeholder = ''; el.dispatchEvent(new Event('input')); show(); el.blur(); });
   });
 
   // ---------- music: choose part, fades ----------
