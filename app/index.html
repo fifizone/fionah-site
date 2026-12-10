@@ -145,6 +145,8 @@
   .row{display:flex;align-items:center;gap:7px;background:var(--field);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px}
   .row img{width:56px;height:42px;object-fit:cover;border-radius:var(--r);flex:none}
   .row .num{width:22px;text-align:center;color:var(--muted);font-size:12px;flex:none}
+  .row{position:relative}
+  .row .sm{position:absolute;left:39px;bottom:10px;background:#C99A3B;color:#111014;border-radius:4px;padding:0 5px;font-size:11px;pointer-events:none}   /* small image tag (Fi, 10 Dec) */
   .row select{flex:1;min-width:0;padding:8px 6px;font-size:13px}
   .row .btns{display:flex;gap:4px;flex:none}
   .ib{width:30px;height:32px;border-radius:var(--r);border:none;background:var(--btn);color:#fff;font-size:15px;display:grid;place-items:center;padding:0}
@@ -556,6 +558,11 @@
     toast(STOP_MSG); return true;
   }
   const WORDS_MSG = "Please change these words. Motion Studio does not accept rude, sexual or violent words.";
+  // small image check (Fi, 10 Dec): same limit and wording as the Send form on fionah.com
+  const SMALL_PX = 1600;   // longest side under this = small (Full HD video is 1920 wide)
+  const smallMsg = list => list.length === 1
+    ? `Image ${list[0]} is small and may not appear clearly on all screens. For the best result, please use the original image.`
+    : `Images ${list.join(', ')} are small and may not appear clearly on all screens. For the best result, please use the original images.`;
   async function loadFile(file) {
     const url = URL.createObjectURL(file);
     try {
@@ -574,7 +581,8 @@
       t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
       // safety guard: sexual, violent or cruel pictures cannot be used
       if (window.fionahSafety && !(await window.fionahSafety.checkPhoto(c)).ok) return BLOCKED;
-      return { src: c, thumb: t.toDataURL('image/jpeg', 0.7), motion: 'auto', name: file.name };
+      const px = Math.max(img.naturalWidth, img.naturalHeight);
+      return { src: c, thumb: t.toDataURL('image/jpeg', 0.7), motion: 'auto', name: file.name, small: px > 0 && px < SMALL_PX };
     } catch (e) { return null; }
     finally { URL.revokeObjectURL(url); }
   }
@@ -586,7 +594,7 @@
     const max = photoMax();
     if (S.slides.length >= max) return toast(photoLimitMsg());
     const tooMany = S.slides.length + files.length > max;
-    let bad = 0, blocked = 0;
+    let bad = 0, blocked = 0; const before = S.slides.length;
     $('stats').innerHTML = `<span class="pill">Loading and checking ${files.length} images…</span>`;
     for (const f of files) {
       if (S.slides.length >= max) break;
@@ -595,8 +603,10 @@
       renderStats(bad);
     }
     renderList(); renderStats(bad); if (S.preset) applyPreset(S.preset); draw(S.t);
+    const smallNew = S.slides.map((x, i) => x.small && i >= before ? i + 1 : 0).filter(Boolean);
     if (blocked) toast(BLOCK_MSG);
     else if (tooMany) toast(photoLimitMsg());
+    else if (smallNew.length) toast(smallMsg(smallNew));
   }
   ['files', 'files2'].forEach(id => $(id).addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; }));
 
@@ -649,7 +659,7 @@
     S.slides.forEach((s, i) => {
       const r = document.createElement('div'); r.className = 'row';
       const opts = MOTIONS.map(([v, l]) => `<option value="${v}" ${s.motion === v ? 'selected' : ''}>${l}</option>`).join('');
-      r.innerHTML = `<span class="num">${i + 1}</span><img src="${s.thumb}" alt="">
+      r.innerHTML = `<span class="num">${i + 1}</span><img src="${s.thumb}" alt="">${s.small ? '<span class="sm" title="This image is small and may look soft">Small</span>' : ''}
         <select aria-label="Movement">${opts}</select>
         <div class="btns">
           <button class="ib" data-a="up" aria-label="Move up">↑</button>
