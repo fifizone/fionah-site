@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Motion Studio">
 <meta name="description" content="Turn your images into a smooth, gliding video on your device.">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <script>try{document.documentElement.dataset.look=localStorage.getItem("fionah-theme")||"pastel"}catch(e){}</script>
 <style>
@@ -272,7 +272,7 @@
   .pictile .pt-line{width:1.5px;background:currentColor;opacity:.3}
   .pictile .pv{position:relative;width:34px;height:25px;border-radius:3px;background:linear-gradient(135deg,#2A9E8E,#125E55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
   .pictile .pv::before{content:"";position:absolute;left:13px;top:7px;border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
-  .pictile .pv.ic::after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;background:url(../logo.svg) center/contain no-repeat}
+  .pictile .pv.ic::after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;background:url(../logo.png) center/contain no-repeat}
   .pictile .pinf{font-size:24px;font-weight:700;line-height:25px}
   .pictile .peq{font-size:20px;font-weight:700}
   .pictile .pcoin{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7E2A0,#D9A93E 55%,#9C6B1F);color:#3A2600;font-weight:700;font-size:13px;line-height:25px;text-align:center}
@@ -347,7 +347,7 @@
 <body>
 <header>
   <div class="top">
-    <h1 class="brand"><a class="logo md" href="../" aria-label="fionah home"><img src="../logo.svg" alt="fionah" width="40" height="40"></a><span class="title"><span>Motion</span> Studio</span></h1>
+    <h1 class="brand"><a class="logo md" href="../" aria-label="fionah home"><img src="../logo.png" alt="fionah" width="40" height="40"></a><span class="title"><span>Motion</span> Studio</span></h1>
     <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
       <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
         <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
@@ -1166,7 +1166,7 @@
   }
 
   // ---------- free videos: lens mark + 'fionah.com', small in the bottom-right corner (unlimited free videos) ----------
-  const lensImg = new Image(); lensImg.src = '../logo.svg';
+  const lensImg = new Image(); lensImg.src = '../logo.png';
   try { document.fonts.load('48px Italianno').then(() => { try { draw(S.t); } catch (e) {} }); } catch (e) {}   // script font for the fionah.com mark
   setTimeout(updTrial, 0);
   function drawMark(W, H) {
