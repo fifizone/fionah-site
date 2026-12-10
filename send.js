@@ -42,6 +42,44 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       b.addEventListener('click', () => { pick[key] = b.dataset.v; box.querySelectorAll(sel + ' button').forEach(x => x.classList.toggle('on', x === b)); setMax(); notes(); draw(); });
     }));
     notes();
+    // Agent Pack tunes (Fi, 10 Dec): Agent Pack customers may choose their own Fionah Music tune.
+    // One tap picks the tune and plays it; another tap on the same tune stops it.
+    // No tune chosen = The Cook chooses one, and Fi is told by email.
+    // Each tune is 1 min 35 sec. Songs 3 min 10 sec or longer give two tunes: "Name" and "Name-CL2".
+    const TUNES = [];                  // { name: 'Song Name', file: 'music/tunes/song-name.mp3' } (filled when the tunes are made)
+    const AGENT_TOTAL = 6;             // the Agent Pack holds 6 videos (Starter 1, Standard 3)
+    let isAgent = false, tuneAudio = null, playing = '';
+    pick.tune = '';
+    const tuneNote = () => {
+      const n = box.querySelector('#sbTuneNote'); if (!n) return;
+      n.textContent = playing ? `Playing ${playing}. Tap it again to stop.`
+        : pick.tune ? `Your tune: ${pick.tune}. Tap it again to hear it.`
+        : 'Tap a tune to choose it and hear it. Tap it again to stop. If you do not choose a tune, we will choose one for you.';
+    };
+    const stopTune = () => { if (tuneAudio) { tuneAudio.pause(); tuneAudio = null; } playing = ''; };
+    const showTunes = () => {
+      const w = box.querySelector('#sbTuneWrap'); if (!w) return;
+      const show = isAgent && pick.music === 'Yes' && TUNES.length > 0;
+      w.hidden = !show;
+      if (!show) { stopTune(); pick.tune = ''; box.querySelectorAll('#sbTunes button').forEach(x => x.classList.remove('on')); }
+      tuneNote();
+    };
+    const tuneBox = box.querySelector('#sbTunes');
+    if (tuneBox) {
+      tuneBox.innerHTML = TUNES.map(t => `<button type="button" data-v="${t.name.replace(/"/g, '&quot;')}">${t.name.replace(/</g, '&lt;')}</button>`).join('');
+      tuneBox.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const t = TUNES.find(x => x.name === b.dataset.v); if (!t) return;
+        if (playing === t.name) { stopTune(); tuneNote(); return; }          // second tap stops the sound
+        stopTune();
+        pick.tune = t.name;
+        tuneBox.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        tuneAudio = new Audio(t.file); playing = t.name;
+        tuneAudio.addEventListener('ended', () => { if (playing === t.name) { playing = ''; tuneAudio = null; tuneNote(); } });
+        tuneAudio.play().catch(() => { playing = ''; tuneAudio = null; tuneNote(); });
+        tuneNote();
+      }));
+    }
+    box.querySelectorAll('#sbMusic button').forEach(b => b.addEventListener('click', showTunes));
     // is an image small? (the longest side, in pixels)
     const sizeOf = f => new Promise(res => { const im = new Image(), u = URL.createObjectURL(f); im.onload = () => { res(Math.max(im.naturalWidth, im.naturalHeight)); URL.revokeObjectURL(u); }; im.onerror = () => { res(0); URL.revokeObjectURL(u); }; im.src = u; });
     function showSmall() {
@@ -163,7 +201,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     async function checkPack() {
       const typed = $('#sbPack').value.trim();
       const v = normRef(typed) || (!typed ? hiddenRef : '');
-      pack = { ref: '', left: 0, number: '' };
+      pack = { ref: '', left: 0, number: '' }; isAgent = false; showTunes();
       if (!v) { packNote(typed ? 'Emailed Stripe Receipt Numbers look like #1234-5678.' : ''); check(); return; }
       if (!SEND_URL) { check(); return; }
       packNote('Checking your Emailed Stripe Receipt Number…');
@@ -172,7 +210,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         if (!d.ok) packNote("That Emailed Stripe Receipt Number was not found. Please check it and try again.");
         else if (d.left < 1) packNote(`Order #${d.number} has no videos left to send. You can buy another pack on the home page.`);
         else {
-          pack = { ref: v, left: d.left, number: d.number }; PACK_MAX = d.images || 15; setMax(); draw();
+          pack = { ref: v, left: d.left, number: d.number }; PACK_MAX = d.images || 15; setMax(); draw(); isAgent = (d.total || 0) >= AGENT_TOTAL; showTunes();
           packNote(`Order #${d.number} · ${d.left} of ${d.total} video${d.total === 1 ? '' : 's'} left to send`, true);
           if (d.receipt && !typed) $('#sbPack').value = d.receipt;
           try { localStorage.setItem('fionah-receipt', d.receipt || v); } catch (e) {}
@@ -221,7 +259,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, tune: pick.music === 'Yes' && isAgent ? pick.tune : '', style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)
