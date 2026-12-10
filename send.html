@@ -317,14 +317,21 @@
     <label for="sbPack">Enter your Emailed Stripe Receipt Number:</label>
     <input type="text" id="sbPack" autocomplete="off" inputmode="numeric" maxlength="20" data-boxes="receipt">
     <div class="packnote"></div>
-    <label for="sbFont">Font for the address on your video:</label>
-    <div class="fontrow">
-      <select id="sbFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
-      <div id="sbFontPeek" class="fontpeek" aria-hidden="true" hidden></div>
+    <div class="row2">
+      <button type="button" class="sbtn" id="sbTake">Take Photos</button>
+      <button type="button" class="sbtn" id="sbPick">Choose Images</button>
     </div>
-    <label for="sbAddr">Property address (25 characters):</label>
-    <input type="text" id="sbAddr" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street, 1234">
-    <div class="cnt" data-for="sbAddr"></div>
+    <input type="file" id="sbCam" accept="image/*" capture="environment">
+    <input type="file" id="sbFiles" accept="image/*" multiple>
+    <div class="thumbs"></div>
+    <div class="ordnote">Your images show in this order. Use the arrows to move them.</div>
+    <div class="count"></div>
+    <details class="warntile"><summary>Warning</summary><p>As a friendly reminder, our safety check automatically flags profanity, insults, or terms like &#39;sex&#39;, &#39;kill&#39; (and similar words). Images that are sexual, violent, or show cruel acts will be flagged. Please only use images you own or have permission to use. You are responsible for your video and how you share it. We appreciate your help keeping everything appropriate!</p></details>
+    <ul class="tips">
+      <li>Original images work best.</li>
+      <li>Screenshots and images saved from social media are smaller and may look blurry in your video.</li>
+      <li>Please send your images in the order you would like them to appear.</li>
+    </ul>
     <label>Video length:</label>
     <div class="seg3" id="sbLen" role="group" aria-label="Video length">
       <button type="button" data-v="30 sec">30 Sec</button><button type="button" data-v="60 sec">60 Sec</button><button type="button" data-v="1 min 30 sec">1 Min 30 Sec</button>
@@ -341,21 +348,14 @@
     <div class="seg3 two" id="sbMusic" role="group" aria-label="Music">
       <button type="button" data-v="Yes">Yes</button><button type="button" data-v="No">No</button>
     </div>
-    <details class="warntile"><summary>Warning</summary><p>As a friendly reminder, our safety check automatically flags profanity, insults, or terms like &#39;sex&#39;, &#39;kill&#39; (and similar words). Images that are sexual, violent, or show cruel acts will be flagged. Please only use images you own or have permission to use. You are responsible for your video and how you share it. We appreciate your help keeping everything appropriate!</p></details>
-    <ul class="tips">
-      <li>Original images work best.</li>
-      <li>Screenshots and images saved from social media are smaller and may look blurry in your video.</li>
-      <li>Please send your images in the order you would like them to appear.</li>
-    </ul>
-    <div class="row2">
-      <button type="button" class="sbtn" id="sbTake">Take Photos</button>
-      <button type="button" class="sbtn" id="sbPick">Choose Images</button>
+    <label for="sbFont">Font for the address on your video:</label>
+    <div class="fontrow">
+      <select id="sbFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
+      <div id="sbFontPeek" class="fontpeek" aria-hidden="true" hidden></div>
     </div>
-    <input type="file" id="sbCam" accept="image/*" capture="environment">
-    <input type="file" id="sbFiles" accept="image/*" multiple>
-    <div class="thumbs"></div>
-    <div class="ordnote">Your images show in this order. Use the arrows to move them.</div>
-    <div class="count"></div>
+    <label for="sbAddr">Property address (25 characters):</label>
+    <input type="text" id="sbAddr" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street, 1234">
+    <div class="cnt" data-for="sbAddr"></div>
     <div class="prog"><i></i></div>
     <label class="agree"><input type="checkbox" id="sbAgree"> I agree to the <a href="policies.html#terms" target="_blank">Terms</a></label>
     <button type="submit" class="sbtn send" disabled>Send</button>
