@@ -143,7 +143,7 @@
     '#cuBox .cuClose{position:absolute;top:10px;right:10px;box-shadow:none;border:none;font-size:26px;line-height:1;padding:4px 10px;background:none;color:#111014}' +
     '#cuBox .cuNote{font-size:14px;color:#444}#cuBox .cuCount{text-align:right;font-size:14px;color:#444}' +
     '#cuBox .cuMsg{font-weight:700;margin-top:12px}#cuBox .cuItem{border:1.5px solid #DCE9E6;border-radius:6px;padding:10px 12px;margin:10px 0}' +
-    '#cuBox .cuItem b{display:block}#cuBox .cuReply{background:#EAF8F5;border-radius:4px;padding:8px 10px;margin-top:6px}' +
+    '#cuBox .cuItem b{display:block}#cuBox .cuReply{background:#EAF8F5;border-radius:4px;padding:8px 10px;margin-top:6px}#cuBox .cuRt{display:block;white-space:pre-line}' +
     '#cuBox a.cuLink{display:inline-block;margin-top:8px;font-weight:700;color:#1E8C7E}';
   var st = { to: 'orders', by: 'order' };
   function el(h) { var d = document.createElement('div'); d.innerHTML = h; return d.firstChild; }
@@ -197,7 +197,7 @@
     function show(items) {
       $('#cuList').innerHTML = items.length ? items.map(function (m) {
         return '<div class="cuItem"><b>' + esc(m.id) + ' · ' + esc(m.when) + ' · ' + esc(m.to) + '</b>' + esc(m.text) +
-          '<div class="cuReply">' + (m.reply ? '<b>Our reply:</b>' + esc(m.reply) : 'We have your message. Our reply will show here soon.') + '</div></div>';
+          '<div class="cuReply">' + (m.reply ? '<b>Our reply:</b><span class="cuRt">' + esc(String(m.reply).trim()) + '</span>' : 'We have your message. Our reply will show here soon.') + '</div></div>';
       }).join('') : '';
     }
     function check() {
