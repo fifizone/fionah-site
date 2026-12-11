@@ -194,10 +194,16 @@
       $('#cuSend').disabled = !okNums() || $('#cuT').value.trim().length < 3;
     }
     function q(o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
+    function hello() {   // greeting at the top of every private reply (Fi, 11 Dec): order number, or the receipt number they typed
+      var x = nums();
+      if (x.n) return 'Hello Order #' + x.n + ',';
+      var d = String(x.ref || '').replace(/\D/g, '');
+      return d.length === 8 ? 'Hello Receipt #' + d.slice(0, 4) + '-' + d.slice(4) + ',' : 'Hello,';
+    }
     function show(items) {
       $('#cuList').innerHTML = items.length ? items.map(function (m) {
         return '<div class="cuItem"><b>' + esc(m.id) + ' · ' + esc(m.when) + ' · ' + esc(m.to) + '</b>' + esc(m.text) +
-          '<div class="cuReply">' + (m.reply ? '<b>Our reply:</b><span class="cuRt">' + esc(String(m.reply).trim()) + '</span>' : 'We have your message. Our reply will show here soon.') + '</div></div>';
+          '<div class="cuReply">' + (m.reply ? '<span class="cuRt">' + esc(hello() + '\n\n' + String(m.reply).trim() + '\n\nKind regards,\n' + (/acc|pay|refund/i.test(String(m.to)) ? 'Accounts Team' : 'Orders Team')) + '</span>' : 'We have your message. Our reply will show here soon.') + '</div></div>';
       }).join('') : '';
     }
     function check() {

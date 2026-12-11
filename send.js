@@ -348,7 +348,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
             const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
             const box = document.createElement('div'); box.className = 'gmsgs';
             box.innerHTML = '<p><b>Your messages</b></p>' + m.items.map(x => '<div class="gmsg"><b>' + esc(x.id) + ' · ' + esc(x.when) + '</b><p>' + esc(x.text) + '</p><p class="greply">' +
-              (x.reply ? '<b>Our reply:</b> ' + esc(x.reply) : 'We have your message. Our reply will show here soon.') + '</p></div>').join('');
+              (x.reply ? esc('Hello Order #' + n + ',\n\n' + String(x.reply).trim() + '\n\nKind regards,\n' + (/acc|pay|refund/i.test(String(x.to)) ? 'Accounts Team' : 'Orders Team')) : 'We have your message. Our reply will show here soon.') + '</p></div>').join('');
             out.appendChild(box);
           }).catch(() => {});
         }
