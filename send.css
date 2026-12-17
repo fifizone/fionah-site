@@ -162,3 +162,6 @@
 .sendbox .fontrow .fontpeek{flex:1 1 220px;min-width:0;margin:0;background:var(--bg,#8FD8C9);color:#111014;display:block}
 .sendbox .fontpeek[hidden]{display:none !important}
 :root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .fontrow .fontpeek,[data-look="night"] .sendbox .fontrow .fontpeek{color:#FFFFFF}
+/* 17 Dec (Fi): Send page steps, same headings as Motion Studio; images added straight after the receipt number */
+.sendbox .stephead{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+.sendbox .lenwarn{margin:6px 0 4px;padding:10px 12px;border-radius:4px;background:#FFF6E0;color:#111014;border:1.5px solid #C99A3B}
