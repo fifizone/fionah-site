@@ -454,6 +454,8 @@
       <label class="f">Where should your logo go?</label>
       <div class="seg three" id="logoSpot" role="group" aria-label="Logo position"><button type="button" data-v="Top Left">Top Left</button><button type="button" data-v="Top Middle">Top Middle</button><button type="button" data-v="Top Right">Top Right</button><button type="button" data-v="Middle">Middle</button><button type="button" data-v="Bottom Left">Bottom Left</button><button type="button" data-v="Bottom Middle">Bottom Middle</button></div>
       <p class="tip" id="logoSpotNote"></p>
+      <label class="f">How big?</label>
+      <div class="seg two" id="logoSize" role="group" aria-label="Logo size"><button type="button" data-v="Small">Small</button><button type="button" data-v="Medium">Medium</button></div>
     </div>
     <label class="logook" id="logoOkRow" hidden><input type="checkbox" id="logoOk"> I own this logo or have permission to use it</label>
     <p class="tip">Your logo sits small on every image, in the spot you choose. A PNG with a see-through background looks best.</p>
@@ -532,7 +534,8 @@
     shape: '16:9', quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
     playing: false, t: 0, recording: false,
     logo: null,            // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
-    logoSpot: 'Top Right'  // where it goes (the customer picks; Top Right if they don't)
+    logoSpot: 'Top Right', // where it goes (the customer picks; Top Right if they don't)
+    logoSize: 'Small'      // Small = the same size as the fionah.com mark (the start); Medium is bigger
   };
   const AUTO = ['in', 'right', 'out', 'left'];
   const MOTIONS = [
@@ -1204,7 +1207,8 @@
   // A logo at the bottom sits under the words: the words move up (or the logo is alone if there are no words).
   function logoBox(W, H) {
     const L = S.logo, u = Math.min(W, H), pad = Math.round(u * 0.035), tall = H > W * 1.5;
-    const k = Math.min(u * 0.12 / L.height, u * 0.26 / L.width);
+    const med = S.logoSize === 'Medium';   // Small: as tall as the fionah.com mark (7.5%); Medium: 12%
+    const k = Math.min(u * (med ? 0.12 : 0.075) / L.height, u * (med ? 0.36 : 0.25) / L.width);
     const w = Math.round(L.width * k), h = Math.round(L.height * k), sp = S.logoSpot || 'Top Right';
     const x = /Left/.test(sp) ? Math.round(u * 0.07) : /Right/.test(sp) ? W - pad - w : Math.round((W - w) / 2);
     const y = sp === 'Middle' ? Math.round((H - h) / 2)
@@ -1264,6 +1268,9 @@
   }
   document.querySelectorAll('#logoSpot button').forEach(b => b.addEventListener('click', () => { S.logoSpot = b.dataset.v; spotUpd(); draw(S.t); }));
   spotUpd();
+  function sizeUpd() { document.querySelectorAll('#logoSize button').forEach(x => x.classList.toggle('on', x.dataset.v === S.logoSize)); }
+  document.querySelectorAll('#logoSize button').forEach(b => b.addEventListener('click', () => { S.logoSize = b.dataset.v; sizeUpd(); draw(S.t); }));
+  sizeUpd();
 
   // ---------- free videos: lens mark + 'fionah.com', small in the bottom-right corner (unlimited free videos) ----------
   const lensImg = new Image(); lensImg.src = '../logo.png';

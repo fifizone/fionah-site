@@ -138,6 +138,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     // Checked by the same safety guard as photos. Kept as a PNG (up to 800px) so a see-through background stays see-through.
     let logo = null;                   // { url, data } — data is the PNG (base64) sent to The Kitchen
     let logoSpot = 'Top Right';        // Fi, 18 Dec: the customer picks the spot (Top Right if they don't)
+    let logoSize = 'Small';            // Small = the same size as the fionah.com mark (the start); Medium is bigger
     const SPOT_NOTES = {
       'Bottom Left': 'If you add an address, it moves up so your logo fits underneath.',
       'Bottom Middle': 'If you add an address, it moves up so your logo fits underneath.'
@@ -147,6 +148,9 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       $('#sbLogoSpotNote').textContent = SPOT_NOTES[logoSpot] || '';
     };
     box.querySelectorAll('#sbLogoSpot button').forEach(b => b.addEventListener('click', () => { logoSpot = b.dataset.v; spotUpd(); }));
+    const sizeUpd = () => box.querySelectorAll('#sbLogoSize button').forEach(x => x.classList.toggle('on', x.dataset.v === logoSize));
+    box.querySelectorAll('#sbLogoSize button').forEach(b => b.addEventListener('click', () => { logoSize = b.dataset.v; sizeUpd(); }));
+    sizeUpd();
     spotUpd();
     const LOGO_BAD = 'This logo cannot be accepted. Please choose another logo.';
     const logoPng = f => new Promise((res, rej) => {
@@ -278,7 +282,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked || (logo && !$('#sbLogoOk').checked)) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)
