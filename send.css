@@ -174,3 +174,5 @@
 .sendbox .logobox .rm{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:none;background:#111014;color:#fff;font-size:18px;line-height:28px;padding:0;cursor:pointer}
 .sendbox .agree.logook{justify-content:flex-start;margin:8px 0 6px}
 .sendbox .agree.logook[hidden]{display:none}
+.sendbox .logospot[hidden]{display:none}
+.sendbox #sbLogoSpot button{font-size:15px}

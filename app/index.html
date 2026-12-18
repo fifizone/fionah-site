@@ -119,7 +119,7 @@
   .pick{display:flex;gap:8px;width:100%;margin:6px 0}
   /* 18 Dec (Fi): Add Your Logo */
   .logobox{position:relative;display:inline-block;margin:8px 0 4px;padding:10px;border-radius:var(--r);background:repeating-conic-gradient(#E6E9EE 0% 25%,#FFFFFF 0% 50%) 50%/16px 16px;border:1.5px solid var(--line)}
-  .logobox[hidden],.logook[hidden]{display:none}
+  .logobox[hidden],.logook[hidden],#logoSpotRow[hidden]{display:none}
   .logobox img{display:block;max-width:160px;max-height:80px}
   .logorm{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:none;background:#111014;color:#fff;line-height:28px;padding:0;cursor:pointer}
   .logook{display:flex;align-items:center;gap:10px;margin:8px 0 4px;color:var(--text);cursor:pointer}
@@ -450,8 +450,13 @@
     <div class="pick"><button type="button" class="pickbtn" id="logoBtn">Add Your Logo</button></div>
     <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
     <div class="logobox" id="logoBox" hidden><img id="logoImg" alt="Your logo"><button type="button" class="logorm" id="logoRm" aria-label="Remove your logo">×</button></div>
+    <div id="logoSpotRow" hidden>
+      <label class="f">Where should your logo go?</label>
+      <div class="seg three" id="logoSpot" role="group" aria-label="Logo position"><button type="button" data-v="Top Left">Top Left</button><button type="button" data-v="Top Middle">Top Middle</button><button type="button" data-v="Top Right">Top Right</button><button type="button" data-v="Middle">Middle</button><button type="button" data-v="Bottom Left">Bottom Left</button><button type="button" data-v="Bottom Middle">Bottom Middle</button></div>
+      <p class="tip" id="logoSpotNote"></p>
+    </div>
     <label class="logook" id="logoOkRow" hidden><input type="checkbox" id="logoOk"> I own this logo or have permission to use it</label>
-    <p class="tip">Your logo sits small in the top-right corner of every image. A PNG with a see-through background looks best.</p>
+    <p class="tip">Your logo sits small on every image, in the spot you choose. A PNG with a see-through background looks best.</p>
     <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
          Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 16 slices (see renderSongs). -->
     <div id="musicRule" role="note">
@@ -526,7 +531,8 @@
     slides: [],            // {src: canvas, thumb, motion:'auto'|...}
     shape: '16:9', quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
     playing: false, t: 0, recording: false,
-    logo: null             // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
+    logo: null,            // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
+    logoSpot: 'Top Right'  // where it goes (the customer picks; Top Right if they don't)
   };
   const AUTO = ['in', 'right', 'out', 'left'];
   const MOTIONS = [
@@ -1093,7 +1099,7 @@
     ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.shadowColor = dark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.6)'; ctx.shadowBlur = u * 0.025;
     ctx.fillStyle = dark ? '#16131c' : '#ffffff';
-    let yb = wordsTop != null ? wordsTop : H - pad;   // just above the address (or at the bottom if there is no address)
+    let yb = wordsTop != null ? wordsTop : H - pad - logoLift(W, H);   // just above the address (or at the bottom, above a bottom logo)
     for (let i = f.lines.length - 1; i >= 0; i--) { ctx.fillText(f.lines[i], pad, yb, maxW); yb -= f.size * 1.2; }
     ctx.restore();
   }
@@ -1132,7 +1138,7 @@
     ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(0, H * 0.5, W, H * 0.5);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.shadowColor = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)'; ctx.shadowBlur = u * 0.02;
-    let yb = H - pad;
+    let yb = H - pad - logoLift(W, H);   // a logo at the bottom pushes the words up (Fi, 18 Dec)
     if (sub) {
       const f = fitLines(sub, '400 {s}px Arial, Arimo, Helvetica, sans-serif', u * 0.038, u * 0.03, maxW, 2);
       ctx.fillStyle = dark ? '#3b3226' : '#e9dcc4';
@@ -1192,14 +1198,28 @@
     if (showMark()) drawMark(W, H);
   }
 
-  // ---------- Your logo (Fi, 18 Dec): top-right corner, never bigger than about a quarter of the width ----------
-  // Phone (Reels) videos sit it a little lower, so the app buttons at the top do not cover it (same as The Cook).
+  // ---------- Your logo (Fi, 18 Dec): in the spot the customer picks, never bigger than about a quarter of the width ----------
+  // Spots: Top Left, Top Middle, Top Right (default), Middle, Bottom Left, Bottom Middle (bottom right is the fionah.com mark).
+  // Phone (Reels) videos keep it clear of the app buttons at the top and bottom (same as The Cook).
+  // A logo at the bottom sits under the words: the words move up (or the logo is alone if there are no words).
+  function logoBox(W, H) {
+    const L = S.logo, u = Math.min(W, H), pad = Math.round(u * 0.035), tall = H > W * 1.5;
+    const k = Math.min(u * 0.12 / L.height, u * 0.26 / L.width);
+    const w = Math.round(L.width * k), h = Math.round(L.height * k), sp = S.logoSpot || 'Top Right';
+    const x = /Left/.test(sp) ? Math.round(u * 0.07) : /Right/.test(sp) ? W - pad - w : Math.round((W - w) / 2);
+    const y = sp === 'Middle' ? Math.round((H - h) / 2)
+      : /Bottom/.test(sp) ? H - Math.round(u * 0.05) - h - (tall ? Math.round(H * 0.12) : 0)
+      : pad + (tall ? Math.round(H * 0.07) : 0);
+    return { x, y, w, h };
+  }
+  function logoLift(W, H) {   // how far the words move up for a logo at the bottom
+    if (!S.logo || !/Bottom/.test(S.logoSpot || '')) return 0;
+    const b = logoBox(W, H), u = Math.min(W, H);
+    return Math.max(0, (H - u * 0.07) - b.y + u * 0.03);
+  }
   function drawLogo(W, H, alpha) {
     if (alpha <= 0) return;
-    const L = S.logo, u = Math.min(W, H), pad = Math.round(u * 0.035);
-    const k = Math.min(u * 0.12 / L.height, u * 0.26 / L.width);
-    const w = Math.round(L.width * k), h = Math.round(L.height * k);
-    const x = W - pad - w, y = pad + (H > W * 1.5 ? Math.round(H * 0.07) : 0);
+    const L = S.logo, u = Math.min(W, H), { x, y, w, h } = logoBox(W, H);
     ctx.save();
     ctx.globalAlpha = alpha * 0.95;
     ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = Math.round(u * 0.012);
@@ -1221,7 +1241,7 @@
   }
   function showLogo() {
     const has = !!S.logo;
-    $('logoBox').hidden = !has; $('logoOkRow').hidden = !has;
+    $('logoBox').hidden = !has; $('logoOkRow').hidden = !has; $('logoSpotRow').hidden = !has;
     $('logoBtn').textContent = has ? 'Change Your Logo' : 'Add Your Logo';
     if (has) $('logoImg').src = S.logo.toDataURL('image/png'); else $('logoOk').checked = false;
     draw(S.t);
@@ -1237,6 +1257,13 @@
     S.logo = c; showLogo();
   });
   $('logoRm').addEventListener('click', () => { S.logo = null; showLogo(); });
+  const SPOT_NOTES = { 'Bottom Left': 'If you add Intro or Details words, they move up so your logo fits underneath.', 'Bottom Middle': 'If you add Intro or Details words, they move up so your logo fits underneath.' };
+  function spotUpd() {
+    document.querySelectorAll('#logoSpot button').forEach(x => x.classList.toggle('on', x.dataset.v === S.logoSpot));
+    $('logoSpotNote').textContent = SPOT_NOTES[S.logoSpot] || '';
+  }
+  document.querySelectorAll('#logoSpot button').forEach(b => b.addEventListener('click', () => { S.logoSpot = b.dataset.v; spotUpd(); draw(S.t); }));
+  spotUpd();
 
   // ---------- free videos: lens mark + 'fionah.com', small in the bottom-right corner (unlimited free videos) ----------
   const lensImg = new Image(); lensImg.src = '../logo.png';

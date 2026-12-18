@@ -137,6 +137,17 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     // ---------- Your logo (Fi, 18 Dec): optional and free with every package ----------
     // Checked by the same safety guard as photos. Kept as a PNG (up to 800px) so a see-through background stays see-through.
     let logo = null;                   // { url, data } — data is the PNG (base64) sent to The Kitchen
+    let logoSpot = 'Top Right';        // Fi, 18 Dec: the customer picks the spot (Top Right if they don't)
+    const SPOT_NOTES = {
+      'Bottom Left': 'If you add an address, it moves up so your logo fits underneath.',
+      'Bottom Middle': 'If you add an address, it moves up so your logo fits underneath.'
+    };
+    const spotUpd = () => {
+      box.querySelectorAll('#sbLogoSpot button').forEach(x => x.classList.toggle('on', x.dataset.v === logoSpot));
+      $('#sbLogoSpotNote').textContent = SPOT_NOTES[logoSpot] || '';
+    };
+    box.querySelectorAll('#sbLogoSpot button').forEach(b => b.addEventListener('click', () => { logoSpot = b.dataset.v; spotUpd(); }));
+    spotUpd();
     const LOGO_BAD = 'This logo cannot be accepted. Please choose another logo.';
     const logoPng = f => new Promise((res, rej) => {
       const img = new Image(), u = URL.createObjectURL(f);
@@ -151,7 +162,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     });
     function drawLogo() {
       const has = !!logo;
-      $('.logobox').hidden = !has; $('.logook').hidden = !has;
+      $('.logobox').hidden = !has; $('.logook').hidden = !has; $('.logospot').hidden = !has;
       $('#sbLogoBtn').textContent = has ? 'Change Your Logo' : 'Add Your Logo';
       if (has) $('#sbLogoImg').src = logo.url; else $('#sbLogoOk').checked = false;
       check();
@@ -267,7 +278,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked || (logo && !$('#sbLogoOk').checked)) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)
