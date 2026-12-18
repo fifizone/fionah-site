@@ -312,24 +312,23 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
           vids.sort((a, b) => String(a.name).localeCompare(String(b.name), 'en', { numeric: true }) || (a.shape === first ? -1 : b.shape === first ? 1 : 0));
           const names = new Set(vids.map(v => v.name));
           const many = names.size > 1 || d.waiting > 0 || d.left > 0;
-          const SHAPE_WORDS = { Wide: 'Wide Video (Computers And Listing Websites)', Phone: 'Phone Video (Reels, Stories And TikTok)' };
-          const label = v => 'Download ' + (many ? v.name + ', ' : 'Your ') + (SHAPE_WORDS[v.shape] || (many ? '' : 'Video'));
+          const SHAPE_WORDS = { Wide: 'Wide Screen View.', Phone: 'Mobile Ready View.' };   // Fi's wording, 18 Dec
+          const label = v => (many ? v.name : 'Your Video') + (SHAPE_WORDS[v.shape] ? ': ' + SHAPE_WORDS[v.shape] : '');
           const untils = vids.map(v => Number(v.until)).filter(Boolean);
-          const by = untils.length ? new Date(Math.min.apply(null, untils)).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Australia/Perth' }) : '';
+          const by = untils.length ? new Date(Math.min.apply(null, untils)).toLocaleDateString('en-AU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Australia/Perth' }) : '';
           out.innerHTML = '<p>Order #' + n + ' is ready.</p>' +
-            (by ? '<p>Please download by ' + by + '. After that, your images and videos are deleted for your privacy.</p>' : '') +
-            (vids.some(v => v.shape) ? '<p>Each video comes in two shapes. The one that suits this device is shown first.</p>' : '') +
+            '<ul class="gnotes"><li>You are welcome to download as many copies as you want.</li>' +
+            (by ? '<li>For your privacy, videos will be removed on ' + by + '.</li>' : '') + '</ul>' +
             vids.map((v, i) => {
               const id = (String(v.url).match(/[?&]id=([\w-]+)/) || [])[1];
-              const watch = id ? '<button type="button" class="gwatch" data-i="' + i + '" data-id="' + id + '" data-tall="' + (v.shape === 'Phone' ? 1 : 0) + '">Watch First</button><div class="gview" id="gView' + i + '"></div>' : '';
+              const watch = id ? '<button type="button" class="gwatch" data-i="' + i + '" data-id="' + id + '" data-tall="' + (v.shape === 'Phone' ? 1 : 0) + '">Preview</button><div class="gview" id="gView' + i + '"></div>' : '';
               return '<div class="gvid"><a class="sbtn hl" href="' + v.url + '">' + label(v).replace(/, $/, '') + '</a>' + watch + '</div>';
             }).join('') +
-            (d.waiting > 0 ? `<p>${d.waiting} more video${d.waiting === 1 ? ' is' : 's are'} on the way.</p>` : '') +
             '<button type="button" class="sbtn hl" id="gDone">Delete My Files</button>';
-          // Watch First: plays the video on the page before downloading (tap again to close)
+          // Preview: plays the video on the page before downloading (tap again to close)
           out.querySelectorAll('.gwatch').forEach(b => b.addEventListener('click', () => {
             const box = $('#gView' + b.dataset.i);
-            if (box.innerHTML) { box.innerHTML = ''; b.textContent = 'Watch First'; return; }
+            if (box.innerHTML) { box.innerHTML = ''; b.textContent = 'Preview'; return; }
             box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + b.dataset.id + '/preview" class="' + (b.dataset.tall === '1' ? 'tall' : 'wide') + '" allow="autoplay; fullscreen" allowfullscreen title="Video preview"></iframe>';
             b.textContent = 'Close Preview';
           }));

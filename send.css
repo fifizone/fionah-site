@@ -76,6 +76,11 @@
 .sendbox .sbtn.hl{color:#111014 !important}
 .sendbox .sbtn.hl::after{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%) !important;box-shadow:none !important}
 .sendbox .lensnote{text-align:center;margin:10px 0 0}
+.getbox .lensnote{margin-top:6px;line-height:1.5}
+.getbox .lensnote .homelink{display:inline-block;font-weight:700;color:inherit;text-decoration:underline;padding:4px 8px}
+.getbox .lensnote .lensor{display:block;margin:2px 0}
+.getbox .gnotes{list-style:disc;text-align:left;display:inline-block;margin:6px auto 10px;padding-left:22px;max-width:340px}
+.getbox .gnotes li{margin:4px 0}
 /* email lines (22 Nov) */
 .mailnote{text-align:center;margin:14px 0 0;font-size:16px}
 [data-look="night"] .mailnote{color:#F4F2EE}   /* 4 Dec: light words on the dark Night card */
