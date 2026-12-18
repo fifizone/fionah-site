@@ -170,3 +170,7 @@
 /* 17 Dec (Fi): Send page steps, same headings as Motion Studio; images added straight after the receipt number */
 .sendbox .stephead{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
 .sendbox .lenwarn{margin:6px 0 4px;padding:10px 12px;border-radius:4px;background:#FFF6E0;color:#111014;border:1.5px solid #C99A3B}
+
+/* 18 Dec (Fi): Purple look - Find My Order is purple, to match its purple # and FN- */
+:root[data-look="purple"] .sendbox.getbox .findbtn,:root[data-look="purple"] .sendbox.getbox .findbtn:disabled{color:#FFFFFF !important}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .getbox .findbtn::after,:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .getbox .findbtn:disabled::after{background:#4B33C4;box-shadow:none}
