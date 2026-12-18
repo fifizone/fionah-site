@@ -187,3 +187,7 @@
 .sendbox .songpick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}
 .sendbox .lenfixed{font-size:16px;font-weight:700;margin:6px 0 4px}
 .sendbox .logosmall[hidden]{display:none}
+
+/* 18 Dec (Fi): Purple look - Find My Order is purple, to match its purple # and FN- */
+:root[data-look="purple"] .sendbox.getbox .findbtn,:root[data-look="purple"] .sendbox.getbox .findbtn:disabled{color:#FFFFFF !important}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox.getbox .findbtn::after,:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox.getbox .findbtn:disabled::after{background:#4B33C4;box-shadow:none}

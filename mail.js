@@ -13,6 +13,7 @@
     '.fbx{display:flex;align-items:stretch;gap:6px;margin:4px 0 2px;max-width:420px}' +
     '.fbx .fbxp,.fpre{background:#1E8C7E;color:#fff;border-radius:4px}' +
     '[data-look="purple"] .fbx .fbxp,[data-look="purple"] .fpre{background:#4B33C4}' +
+    ':root:not([data-look="purple"]):not([data-look="classic"]):not([data-look="night"]) .fbx .fbxp{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E}' +   /* Jade look: white # and FN- (Fi, 18 Dec) */
     '.fbx .fbxp{display:flex;align-items:center;justify-content:center;padding:0 10px;font:700 22px/1 Arial,Arimo,Helvetica,sans-serif !important;flex:0 0 auto}' +
     '.fbx .fbxs{display:flex;align-items:center;font:700 22px/1 Arial,Arimo,Helvetica,sans-serif !important;flex:0 0 auto;color:inherit}' +
     '.fbx input.fbxc{flex:1 1 0;min-width:0;max-width:48px;height:52px;padding:0 !important;margin:0 !important;text-align:center;text-transform:uppercase;' +
