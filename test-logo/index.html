@@ -344,11 +344,14 @@
     <label for="sbAddr">Property address (25 characters):</label>
     <input type="text" id="sbAddr" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street, 1234">
     <div class="cnt" data-for="sbAddr"></div>
+    <!-- 18 Dec (Fi): Add Message, shown on the last 2 images just above the address (like Motion Studio's Thank you) -->
+    <label for="sbMsg">Add Message:</label>
+    <input type="text" id="sbMsg" maxlength="40" data-lim="40" placeholder="e.g. Thank you for watching">
+    <div class="cnt" data-for="sbMsg"></div>
     <label>Video length:</label>
     <div class="seg3" id="sbLen" role="group" aria-label="Video length">
       <button type="button" data-v="30 sec">30 Sec</button><button type="button" data-v="60 sec">60 Sec</button><button type="button" data-v="1 min 30 sec">1 Min 30 Sec</button>
     </div>
-    <div class="lennote">Images you can add: 30 Sec up to 6 · 60 Sec up to 12 · 1 Min 30 Sec up to 15 (Starter Pack up to 10).</div>
     <div class="lenwarn" role="status" hidden></div>
     <label>Video style:</label>
     <div class="seg3" id="sbStyle" role="group" aria-label="Video style">
@@ -373,10 +376,9 @@
     </div>
     <label class="agree logook" hidden><input type="checkbox" id="sbLogoOk"> I own this logo or have permission to use it</label>
     <div class="stylenote">Your logo goes small on every image, in the spot you choose. A PNG with a see-through background looks best.</div>
-    <label>Would you like music?</label>
-    <div class="seg3 two" id="sbMusic" role="group" aria-label="Music">
-      <button type="button" data-v="Yes">Yes</button><button type="button" data-v="No">No</button>
-    </div>
+    <label>Choose Fionah Music:</label>
+    <p class="stylenote">Tap a song to hear it. Tap it again to stop.</p>
+    <div class="seg3 two songpick" id="sbMusic" role="group" aria-label="Choose Fionah Music"></div>
     <div class="prog"><i></i></div>
     <label class="agree"><input type="checkbox" id="sbAgree"> I agree to the <a href="policies.html#terms" target="_blank">Terms</a></label>
     <button type="submit" class="sbtn send" disabled>Send</button>
