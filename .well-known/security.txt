@@ -1,0 +1,6 @@
+# fionah.com security contact (RFC 9116)
+# If you have found a security problem with fionah.com, please tell us by email.
+Contact: mailto:orders@fionah.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://fionah.com/.well-known/security.txt
