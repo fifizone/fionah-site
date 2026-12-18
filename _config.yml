@@ -1,3 +1,6 @@
 # Website settings: keep helper notes in GitHub only, not on fionah.com
 exclude:
   - MUSE-WELCOME.md
+# security.txt lives in the hidden .well-known folder; Jekyll skips dot folders unless they are listed here (Fi, 18 Dec)
+include:
+  - .well-known
