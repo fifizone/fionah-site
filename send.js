@@ -275,7 +275,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     box.fillPack = (receipt, sid) => { if (sid) hiddenRef = sid; if (receipt) $('#sbPack').value = receipt; checkPack(); };   // used by the thank-you page
     try { const saved = localStorage.getItem('fionah-receipt'); if (saved && !/^cs_/.test(saved) && !new URLSearchParams(location.search).get('session_id')) setTimeout(() => box.fillPack(saved), 0); } catch (e) {}
 
-    const wordsOk = () => !guard || guard.checkWords($('#sbAddr').value).ok;
+    const wordsOk = () => !guard || (guard.checkWords($('#sbAddr').value).ok && guard.checkWords($('#sbMsg').value).ok);   // the message is checked too (18 Dec)
     function check() {
       if (stopped) { $('.send').disabled = true; $('.note').textContent = ''; return; }
       if (checking) { $('.send').disabled = true; return; }
@@ -313,7 +313,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked || (logo && !$('#sbLogoOk').checked)) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), message: $('#sbMsg').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       if (playing) stopSong();
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
