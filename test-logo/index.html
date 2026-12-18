@@ -349,9 +349,8 @@
     <input type="text" id="sbMsg" maxlength="40" data-lim="40" placeholder="e.g. Thank you for watching">
     <div class="cnt" data-for="sbMsg"></div>
     <label>Video length:</label>
-    <div class="seg3" id="sbLen" role="group" aria-label="Video length">
-      <button type="button" data-v="30 sec">30 Sec</button><button type="button" data-v="60 sec">60 Sec</button><button type="button" data-v="1 min 30 sec">1 Min 30 Sec</button>
-    </div>
+    <!-- 18 Dec (Fi): each package has one length. Starter 60 Sec (up to 10 images), Standard 1 Min 30 Sec (up to 12), Agent Pack 1 Min 50 Sec (up to 15) -->
+    <div class="lenfixed" id="sbLenFixed">Enter your Emailed Stripe Receipt Number to see your video length.</div>
     <div class="lenwarn" role="status" hidden></div>
     <label>Video style:</label>
     <div class="seg3" id="sbStyle" role="group" aria-label="Video style">

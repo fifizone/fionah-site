@@ -18,7 +18,10 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     const $ = s => box.querySelector(s);
     let PACK_MAX = 15;                 // photos per send: Starter 10, Standard + Agent Pack 15 (set from the receipt number)
     // The Kitchen (27 Nov): images allowed by video length (Fi: 10 images in 30 seconds flicks by too fast)
-    const LEN_MAX = { '30 sec': 6, '60 sec': 12, '1 min 30 sec': 15 };   // 5 Dec: 15 is the real package limit (Starter 10)
+    const LEN_MAX = { '60 sec': 10, '1 min 30 sec': 12, '1 min 50 sec': 15 };   // 18 Dec (Fi): one length per package
+    // Starter (1 video) = 60 Sec, up to 10 images; Standard = 1 Min 30 Sec, up to 12; Agent Pack (6 or more videos) = 1 Min 50 Sec, up to 15
+    const packLen = total => total <= 1 ? ['60 sec', 10, '60 Sec'] : total >= 6 ? ['1 min 50 sec', 15, '1 Min 50 Sec'] : ['1 min 30 sec', 12, '1 Min 30 Sec'];
+    const LEN_ASK = 'Enter your Emailed Stripe Receipt Number to see your video length.';
     const STYLE_NOTES = {
       'Bright and Lively': 'Quicker, livelier movement with soft fades.',
       'Classic Glide': 'Slow, smooth curved glides with soft fades.',
@@ -36,7 +39,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     let MAX = PACK_MAX;
     const setMax = () => { MAX = pick.len ? Math.min(PACK_MAX, LEN_MAX[pick.len] || PACK_MAX) : PACK_MAX; };
     const notes = () => { const a = box.querySelector('#sbStyleNote'), b = box.querySelector('#sbShapeNote'); if (a) a.textContent = STYLE_NOTES[pick.style] || ''; };
-    const segs = [['#sbLen', 'len'], ['#sbStyle', 'style']];   // music has its own song buttons (below)
+    const segs = [['#sbStyle', 'style']];   // music has its own song buttons (below); the length comes from the package (18 Dec)
     segs.forEach(([sel, key]) => box.querySelectorAll(sel + ' button').forEach(b => {
       b.classList.toggle('on', b.dataset.v === pick[key]);
       b.addEventListener('click', () => { pick[key] = b.dataset.v; box.querySelectorAll(sel + ' button').forEach(x => x.classList.toggle('on', x === b)); setMax(); notes(); draw(); });
@@ -253,7 +256,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     async function checkPack() {
       const typed = $('#sbPack').value.trim();
       const v = normRef(typed) || (!typed ? hiddenRef : '');
-      pack = { ref: '', left: 0, number: '' };
+      pack = { ref: '', left: 0, number: '' }; pick.len = ''; $('#sbLenFixed').textContent = LEN_ASK;
       if (!v) { packNote(typed ? 'Emailed Stripe Receipt Numbers look like #1234-5678.' : ''); check(); return; }
       if (!SEND_URL) { check(); return; }
       packNote('Checking your Emailed Stripe Receipt Number…');
@@ -262,7 +265,9 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         if (!d.ok) packNote("That Emailed Stripe Receipt Number was not found. Please check it and try again.");
         else if (d.left < 1) packNote(`Order #${d.number} has no videos left to send. You can buy another pack on the home page.`);
         else {
-          pack = { ref: v, left: d.left, number: d.number }; PACK_MAX = d.images || 15; setMax(); draw();
+          const pl = packLen(Number(d.total) || 1);
+          pack = { ref: v, left: d.left, number: d.number }; pick.len = pl[0]; PACK_MAX = Math.min(d.images || 15, pl[1]); setMax(); draw();
+          $('#sbLenFixed').textContent = `${pl[2]} · up to ${pl[1]} images`;
           packNote(`Order #${d.number} · ${d.left} of ${d.total} video${d.total === 1 ? '' : 's'} left to send`, true);
           if (d.receipt && !typed) $('#sbPack').value = d.receipt;
           try { localStorage.setItem('fionah-receipt', d.receipt || v); } catch (e) {}
