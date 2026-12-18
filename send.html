@@ -322,7 +322,7 @@
       <button type="button" class="sbtn" id="sbTake">Take Photos</button>
       <button type="button" class="sbtn" id="sbPick">Choose Images</button>
     </div>
-    <details class="warntile"><summary>Warning</summary><p>As a friendly reminder, our safety check automatically flags profanity, insults, or terms like &#39;sex&#39;, &#39;kill&#39; (and similar words). Images that are sexual, violent, or show cruel acts will be flagged. Please only use images you own or have permission to use. You are responsible for your video and how you share it. We appreciate your help keeping everything appropriate!</p></details>
+    <details class="warntile"><summary>Warning</summary><p>As a friendly reminder, our safety check automatically flags profanity, insults, or terms like &#39;sex&#39;, &#39;kill&#39; (and similar words). Images that are sexual, violent, or show cruel acts will be flagged. Please only use images and logos you own or have permission to use. You are responsible for your video and how you share it. We appreciate your help keeping everything appropriate!</p></details>
     <ul class="tips">
       <li>Original images work best.</li>
       <li>Screenshots and images saved from social media are smaller and may look blurry in your video.</li>
@@ -355,6 +355,15 @@
     <div class="stylenote" id="sbStyleNote"></div>
     <label>Video shape:</label>
     <div class="stylenote" id="sbShapeNote">Every video comes in two shapes, so it fits any screen: Wide for computers and listing websites, and Phone (Upright) for Reels, Stories and TikTok.</div>
+    <!-- 18 Dec (Fi): Add Your Logo, free with every package. The Cook puts it small in the top-right corner of every image. -->
+    <label>Your logo (optional, free):</label>
+    <div class="row2 logobtns">
+      <button type="button" class="sbtn" id="sbLogoBtn">Add Your Logo</button>
+    </div>
+    <input type="file" id="sbLogo" accept="image/png,image/jpeg,image/webp">
+    <div class="logobox" hidden><img id="sbLogoImg" alt="Your logo"><button type="button" class="rm" id="sbLogoRm" aria-label="Remove your logo">×</button></div>
+    <label class="agree logook" hidden><input type="checkbox" id="sbLogoOk"> I own this logo or have permission to use it</label>
+    <div class="stylenote">Your logo goes small in the top-right corner of every image. A PNG with a see-through background looks best.</div>
     <label>Would you like music?</label>
     <div class="seg3 two" id="sbMusic" role="group" aria-label="Music">
       <button type="button" data-v="Yes">Yes</button><button type="button" data-v="No">No</button>

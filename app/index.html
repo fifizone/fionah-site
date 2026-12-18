@@ -117,6 +117,13 @@
   .drop small{color:var(--muted);line-height:1.5}
   .drop.hot{border-color:var(--gold);background:var(--soft)}
   .pick{display:flex;gap:8px;width:100%;margin:6px 0}
+  /* 18 Dec (Fi): Add Your Logo */
+  .logobox{position:relative;display:inline-block;margin:8px 0 4px;padding:10px;border-radius:var(--r);background:repeating-conic-gradient(#E6E9EE 0% 25%,#FFFFFF 0% 50%) 50%/16px 16px;border:1.5px solid var(--line)}
+  .logobox[hidden],.logook[hidden]{display:none}
+  .logobox img{display:block;max-width:160px;max-height:80px}
+  .logorm{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:none;background:#111014;color:#fff;line-height:28px;padding:0;cursor:pointer}
+  .logook{display:flex;align-items:center;gap:10px;margin:8px 0 4px;color:var(--text);cursor:pointer}
+  .logook input{width:22px;height:22px;margin:0;accent-color:#1E8C7E;flex:none}
   .gl{max-height:52vh;overflow:auto;text-align:left;margin:10px 0;display:flex;flex-direction:column;gap:6px}
   .gi{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:10px;font-size:13.5px}
   .gi input{width:20px;height:20px;accent-color:var(--gold);flex:none}
@@ -379,7 +386,7 @@
       <input type="file" id="files" accept="image/*" multiple>
       <input type="file" id="files2" accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.gif,.bmp,.tif,.tiff,.avif" multiple>
     </div>
-    <details class="warntile"><summary>Warning</summary><p>As a friendly reminder, our safety check automatically flags profanity, insults, or terms like &#39;sex&#39;, &#39;kill&#39; (and similar words). Images that are sexual, violent, or show cruel acts will be flagged. Please only use images you own or have permission to use. You are responsible for your video and how you share it. We appreciate your help keeping everything appropriate!</p></details>
+    <details class="warntile"><summary>Warning</summary><p>As a friendly reminder, our safety check automatically flags profanity, insults, or terms like &#39;sex&#39;, &#39;kill&#39; (and similar words). Images that are sexual, violent, or show cruel acts will be flagged. Please only use images and logos you own or have permission to use. You are responsible for your video and how you share it. We appreciate your help keeping everything appropriate!</p></details>
     <div class="stats" id="stats"></div>
     <div class="rowtools" id="tools" style="display:none">
       <button class="tiny" id="autoAll">Reset All To Auto Motion</button>
@@ -438,6 +445,13 @@
     <label class="f">Thank you:</label>
     <div class="wbox"><input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
     <div class="cnt" id="closingCnt" data-lim="40"></div>
+    <!-- 18 Dec (Fi): Add Your Logo (free). It sits small in the top-right corner of every image. -->
+    <label class="f">Your Logo <small>(optional, free)</small>:</label>
+    <div class="pick"><button type="button" class="pickbtn" id="logoBtn">Add Your Logo</button></div>
+    <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
+    <div class="logobox" id="logoBox" hidden><img id="logoImg" alt="Your logo"><button type="button" class="logorm" id="logoRm" aria-label="Remove your logo">×</button></div>
+    <label class="logook" id="logoOkRow" hidden><input type="checkbox" id="logoOk"> I own this logo or have permission to use it</label>
+    <p class="tip">Your logo sits small in the top-right corner of every image. A PNG with a see-through background looks best.</p>
     <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
          Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 16 slices (see renderSongs). -->
     <div id="musicRule" role="note">
@@ -511,7 +525,8 @@
   const S = {
     slides: [],            // {src: canvas, thumb, motion:'auto'|...}
     shape: '16:9', quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
-    playing: false, t: 0, recording: false
+    playing: false, t: 0, recording: false,
+    logo: null             // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
   };
   const AUTO = ['in', 'right', 'out', 'left'];
   const MOTIONS = [
@@ -1159,6 +1174,8 @@
       if (k > 0 && local < tr) { const e = easeSine(local / tr); drawText(h, sl, a * (1 - e), k - 1); drawText(h, sl, a * e, k); }
       else drawText(h, sl, a, k);
     }
+    // Your logo (Fi, 18 Dec): small in the top-right corner of every image, fading in with the words
+    if (S.logo) drawLogo(W, H, easeSine(clamp((t - 1) / 1.2)));
     // fade from black at start, to black at end
     const fin = 1 - clamp(t / 1.2), fout = clamp((t - (T - tr)) / tr);
     const blk = Math.max(fin, easeSine(fout));
@@ -1174,6 +1191,52 @@
     }
     if (showMark()) drawMark(W, H);
   }
+
+  // ---------- Your logo (Fi, 18 Dec): top-right corner, never bigger than about a quarter of the width ----------
+  // Phone (Reels) videos sit it a little lower, so the app buttons at the top do not cover it (same as The Cook).
+  function drawLogo(W, H, alpha) {
+    if (alpha <= 0) return;
+    const L = S.logo, u = Math.min(W, H), pad = Math.round(u * 0.035);
+    const k = Math.min(u * 0.12 / L.height, u * 0.26 / L.width);
+    const w = Math.round(L.width * k), h = Math.round(L.height * k);
+    const x = W - pad - w, y = pad + (H > W * 1.5 ? Math.round(H * 0.07) : 0);
+    ctx.save();
+    ctx.globalAlpha = alpha * 0.95;
+    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = Math.round(u * 0.012);
+    ctx.drawImage(L, x, y, w, h);
+    ctx.restore();
+  }
+  async function loadLogo(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image(); img.src = url; await img.decode();
+      const k = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
+      if (window.fionahSafety && !(await window.fionahSafety.checkPhoto(c)).ok) return BLOCKED;   // same safety guard as images
+      return c;
+    } catch (e) { return null; }
+    finally { URL.revokeObjectURL(url); }
+  }
+  function showLogo() {
+    const has = !!S.logo;
+    $('logoBox').hidden = !has; $('logoOkRow').hidden = !has;
+    $('logoBtn').textContent = has ? 'Change Your Logo' : 'Add Your Logo';
+    if (has) $('logoImg').src = S.logo.toDataURL('image/png'); else $('logoOk').checked = false;
+    draw(S.t);
+  }
+  $('logoBtn').addEventListener('click', () => $('logoFile').click());
+  $('logoFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (videoStopped) return toast(STOP_MSG);
+    const c = await loadLogo(f);
+    if (c === BLOCKED) { if (!refuseOne()) toast('This logo cannot be accepted. Please choose another logo.'); return; }
+    if (!c) return toast('Your logo could not be opened. Please try a PNG or JPG file.');
+    S.logo = c; showLogo();
+  });
+  $('logoRm').addEventListener('click', () => { S.logo = null; showLogo(); });
 
   // ---------- free videos: lens mark + 'fionah.com', small in the bottom-right corner (unlimited free videos) ----------
   const lensImg = new Image(); lensImg.src = '../logo.png';
@@ -1452,6 +1515,7 @@
   $('makeBtn').onclick = async () => {
     if (S.recording) return;
     if (videoStopped) return toast(STOP_MSG);
+    if (S.logo && !$('logoOk').checked) { $('logoOk').focus(); return toast('Please tick to confirm you own your logo or have permission to use it.'); }   // 18 Dec (Fi)
     if (!$('msAgree').checked) { $('msAgree').focus(); return toast('Please tick to agree to the Terms.'); }   // 4 Dec (Fi): everyone agrees to the Terms before making a video, same as the Send form
     if (!S.slides.length) return toast('Add your images first 📷');
     if (!allWordsOk()) return toast(WORDS_MSG);

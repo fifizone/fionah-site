@@ -134,6 +134,47 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         hideReplace(); res(f);
       };
     });
+    // ---------- Your logo (Fi, 18 Dec): optional and free with every package ----------
+    // Checked by the same safety guard as photos. Kept as a PNG (up to 800px) so a see-through background stays see-through.
+    let logo = null;                   // { url, data } — data is the PNG (base64) sent to The Kitchen
+    const LOGO_BAD = 'This logo cannot be accepted. Please choose another logo.';
+    const logoPng = f => new Promise((res, rej) => {
+      const img = new Image(), u = URL.createObjectURL(f);
+      img.onload = () => {
+        const k = Math.min(1, 800 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); res(c.toDataURL('image/png'));
+      };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('logo')); }; img.src = u;
+    });
+    function drawLogo() {
+      const has = !!logo;
+      $('.logobox').hidden = !has; $('.logook').hidden = !has;
+      $('#sbLogoBtn').textContent = has ? 'Change Your Logo' : 'Add Your Logo';
+      if (has) $('#sbLogoImg').src = logo.url; else $('#sbLogoOk').checked = false;
+      check();
+    }
+    $('#sbLogoBtn').addEventListener('click', () => $('#sbLogo').click());
+    $('#sbLogo').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!f || stopped || !f.type.startsWith('image/')) return;
+      checking = true; $('.note').textContent = 'Checking your logo…'; $('.send').disabled = true;
+      const r = guard ? await guard.checkFile(f) : { ok: true };
+      checking = false;
+      if (!r.ok) {
+        refusedN += 1;
+        if (refusedN >= MAX_REFUSED) return stopOrder();
+        showReplace(LOGO_BAD, false); check(); return;
+      }
+      try { const url = await logoPng(f); logo = { url, data: url.split(',')[1] }; hideReplace(); }
+      catch (err) { showReplace('Your logo could not be opened. Please try a PNG or JPG file.', false); }
+      drawLogo();
+    });
+    $('#sbLogoRm').addEventListener('click', () => { logo = null; drawLogo(); });
+    $('#sbLogoOk').addEventListener('change', check);
+
     $('#sbCam').addEventListener('change', e => { add(e.target.files); e.target.value = ''; });
     $('#sbFiles').addEventListener('change', e => { add(e.target.files); e.target.value = ''; });
 
@@ -196,12 +237,14 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       const agreed = $('#sbAgree').checked;
       const filled = photos.length && photos.length <= MAX && pick.len;
       const paid = pack.ref && pack.left > 0;
-      const ready = paid && filled && words && agreed;
+      const logoOk = !logo || $('#sbLogoOk').checked;
+      const ready = paid && filled && words && agreed && logoOk;
       $('.send').disabled = !SEND_URL || !ready;
       $('.note').textContent = !SEND_URL ? 'Sending opens soon.'
         : !paid ? 'Enter your Emailed Stripe Receipt Number to send your images.'
         : !words ? WORDS_MSG
         : photos.length > MAX ? `This video allows up to ${MAX} images. Please remove ${photos.length - MAX}, or choose a longer video.` : !filled ? 'Choose a video length and add at least one image.'
+        : !logoOk ? 'Please tick to confirm you own your logo or have permission to use it.'
         : !agreed ? 'Please tick to agree to the Terms.' : 'Ready to send.';
       $('.note').classList.toggle('warnnote', !!SEND_URL && !words);
     }
@@ -222,9 +265,9 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
 
     box.querySelector('form').addEventListener('submit', async e => {
       e.preventDefault();
-      if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked) return;
+      if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked || (logo && !$('#sbLogoOk').checked)) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
         // get the next Order Number from the Google script (e.g. 1042)
@@ -240,7 +283,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
           $('.note').textContent = `Sending image ${i + 1} of ${photos.length}…`;
           const data = await shrink(photos[i].file);
           await fetch(SEND_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-            body: JSON.stringify({ ...order, index: i + 1, total: photos.length, data }) });
+            body: JSON.stringify({ ...order, index: i + 1, total: photos.length, data, ...(i === 0 && logo ? { logoData: logo.data } : {}) }) });   // the logo travels with image 1 only
           $('.prog i').style.width = Math.round((i + 1) / photos.length * 100) + '%';
           // Guard 2: ask the helper whether Google's check stopped this order
           try {
