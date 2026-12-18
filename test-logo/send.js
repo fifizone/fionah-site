@@ -194,13 +194,14 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         const c = document.createElement('canvas');
         c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(u); res(c.toDataURL('image/png'));
+        URL.revokeObjectURL(u); res({ canvas: c, url: c.toDataURL('image/png'), small: Math.max(img.width, img.height) < 300 });   // 18 Dec (Fi): gentle note for tiny logos
       };
       img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('logo')); }; img.src = u;
     });
     function drawLogo() {
       const has = !!logo;
       $('.logobox').hidden = !has; $('.logook').hidden = !has; $('.logospot').hidden = !has;
+      $('.logosmall').hidden = !(has && logo.small);
       $('#sbLogoBtn').textContent = has ? 'Change Your Logo' : 'Add Your Logo';
       if (has) $('#sbLogoImg').src = logo.url; else $('#sbLogoOk').checked = false;
       check();
@@ -210,15 +211,19 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       const f = e.target.files && e.target.files[0]; e.target.value = '';
       if (!f || stopped || !f.type.startsWith('image/')) return;
       checking = true; $('.note').textContent = 'Checking your logo…'; $('.send').disabled = true;
-      const r = guard ? await guard.checkFile(f) : { ok: true };
+      // 18 Dec (Fi): shrink a big logo to 800 px FIRST, then run the safety check on the small copy
+      // (a very wide 3750 px logo made Chrome flash black/white when it was checked at full size)
+      let r2 = null;
+      try { r2 = await logoPng(f); } catch (err) { r2 = null; }
+      if (!r2) { checking = false; showReplace('Your logo could not be opened. Please try a PNG or JPG file.', false); check(); return; }
+      const r = guard ? await guard.checkPhoto(r2.canvas) : { ok: true };
       checking = false;
       if (!r.ok) {
         refusedN += 1;
         if (refusedN >= MAX_REFUSED) return stopOrder();
         showReplace(LOGO_BAD, false); check(); return;
       }
-      try { const url = await logoPng(f); logo = { url, data: url.split(',')[1] }; hideReplace(); }
-      catch (err) { showReplace('Your logo could not be opened. Please try a PNG or JPG file.', false); }
+      logo = { url: r2.url, data: r2.url.split(',')[1], small: r2.small }; hideReplace();
       drawLogo();
     });
     $('#sbLogoRm').addEventListener('click', () => { logo = null; drawLogo(); });
