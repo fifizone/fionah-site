@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8">
+<!-- Safety notes for browsers (Fi, 18 Dec): which websites this page may use, and no page addresses sent to other sites. GitHub Pages cannot send real security headers, so these live in the page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com; frame-src https://drive.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com; upgrade-insecure-requests">
+<meta name="referrer" content="same-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice copy — fionah — Turn Your Property Images Into Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Turn your listing images into scroll-stopping videos, ready within 24 hours of sending your images, Sunday 12pm to Friday 12pm (Perth time). Order a done-for-you video, or try Motion Studio free on your device.">
+<meta name="theme-color" content="#452EC1">
+<!-- Standard Favicons -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<!-- Apple iOS Home Screen Icon -->
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- Android & Web App Manifest -->
+<link rel="manifest" href="/site.webmanifest">
+<script>try{document.documentElement.dataset.look=localStorage.getItem("fionah-theme")||"pastel"}catch(e){}</script>
+<style>
+  /* =========================================================
+     fionah — minimal design system
+     Font: Arial everywhere, logo included
+     Look: sharp corners, thin lines, deep purple buttons
+           with a chrome-silver shadow
+     ========================================================= */
+  :root, [data-look="pastel"]{          /* "Jade / white" — the default look (Fi, 2 Dec: no purple) */
+    --bg:#8FD8C9; --bg2:#7CCFBE; --card:#FFFFFF; --ink:#111014; --muted:#111014; --line:rgba(17,16,20,.22);
+    --accent:#FFFFFF; --accent-hover:#E3F6F2; --accent-ink:#111014; --logo-ink:#111014;
+  }
+  [data-look="classic"]{                /* "Classic" — crisp white + black */
+    --bg:#D6DAE0; --bg2:#E4E7EC; --card:#FFFFFF; --ink:#0A0A0A; --muted:#0A0A0A; --line:#B9BFC9;
+    --accent:#1E8C7E; --accent-hover:#16695F; --accent-ink:#FFFFFF; --logo-ink:#0A0A0A;
+  }
+  [data-look="night"]{                  /* "Night" — dark + lighter purple */
+    --bg:#0C0C10; --bg2:#121218; --card:#16161D; --ink:#F4F2EE; --muted:#F4F2EE; --line:#2A2A33;
+    --accent:#2A9E8E; --accent-hover:#36A897; --accent-ink:#FFFFFF; --logo-ink:#FFFFFF;
+  }
+  :root{
+    --chrome:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%);
+    --r:4px;        /* sharp corners */
+    --r-lg:6px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Arimo,Helvetica,sans-serif;font-size:16px;line-height:1.6;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em}
+  h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.035em}
+  h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}
+  h3{font-size:18px}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  [data-look="night"] .eyebrow{color:#7DD3C4}
+
+  /* buttons: sharp, deep purple, chrome-silver shadow */
+  .btn{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r);padding:14px 24px;font-weight:700;font-size:15px;letter-spacing:.01em;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+  .btn-main{background:transparent;color:var(--accent-ink);margin:0 5px 5px 0}
+  .btn-main::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--accent);z-index:-1;transition:background .15s}
+  .btn-main::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--chrome);transform:translate(5px,5px);z-index:-2;transition:transform .15s}
+  .btn-main:hover::after{background:var(--accent-hover)}
+  .btn-main:hover::before{transform:translate(3px,3px)}
+  .btn-main:active{transform:translate(3px,3px)}
+  .btn-main:active::before{transform:translate(2px,2px)}
+  .btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink);margin:0 5px 5px 0}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg)}
+  .btn[aria-disabled="true"]{cursor:not-allowed}
+
+  /* nav — light, no black bar */
+  nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+
+  /* fionah logo: chrome lens + bold Arial name (purple "f") */
+  .logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+  .logo img{flex:none}
+  .logo .wm{display:inline-flex;align-items:baseline;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+  .logo .f{background:linear-gradient(160deg,#3FB5A3 0%,#23917F 45%,#10524A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+  .logo .rest{color:var(--logo-ink,#111014)}
+  .logo.md img{width:42px;height:42px}
+  .logo.md .wm{font-size:28px}
+  .logo.sm img{width:32px;height:32px}
+  .logo.sm .wm{font-size:22px}
+  [data-look="night"] .logo .f{background-image:linear-gradient(160deg,#A8E3D8 0%,#3FB5A3 100%)}
+  .navlinks{display:flex;gap:10px;align-items:center}
+  /* homepage top bar (Fi, 8 Dec): no logo (the icon is the browser tab icon), links sit on the right */
+  nav .wrap{justify-content:center}
+  nav .navlinks{width:100%;justify-content:space-evenly}
+  .navlinks a.l{padding:8px 12px;text-decoration:none;font-size:14px;color:var(--muted)}
+  .navlinks a.l:hover{color:var(--ink)}
+  @media (max-width:640px){.navlinks a.l{display:none}}
+  @media (max-width:640px){
+    .navlinks{gap:6px}
+    .navlinks a.l.sp{display:inline-block;padding:6px 2px;font-size:14px;white-space:nowrap}
+    .navlinks .btn{padding:9px 12px;font-size:14px;white-space:nowrap}
+    .themer .tl{display:none}
+  }
+  @media (max-width:380px){
+    nav .wrap{padding-left:12px;padding-right:12px}
+    nav .logo.md img{width:34px;height:34px}
+    .navlinks{gap:5px}
+    .navlinks a.l.sp{font-size:13px;padding:6px 0}
+    nav .navlinks{width:auto;gap:8px}
+    .navlinks .btn{padding:8px 10px;font-size:13px}
+    .themer{gap:3px;padding:4px}
+    .themer button{width:20px;height:20px}
+  }
+  .navlinks .btn{padding:10px 16px;font-size:14px}
+
+  /* hero */
+  .hero{padding:56px 0 64px}
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media (max-width:820px){.hero{padding:34px 0 48px}.hero .grid{grid-template-columns:1fr;gap:40px}}
+  .hero p.lead{font-size:18px;color:var(--muted);margin:20px 0 30px;max-width:500px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--muted)}
+  .trust span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:8px;vertical-align:middle}
+
+  /* demo (gentle zoom & glide, like the real videos) */
+  .demo{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--bg2);border:1px solid var(--line);max-width:420px;justify-self:center;width:100%}
+  .scene{position:absolute;inset:0;opacity:0;animation:fade 36s infinite}
+  .scene img{width:100%;height:100%;object-fit:cover;display:block;animation:kb1 36s infinite ease-in-out}
+  .scene:nth-child(2){animation-delay:4s}.scene:nth-child(2) img{animation-delay:4s;animation-name:kb2}
+  .scene:nth-child(3){animation-delay:8s}.scene:nth-child(3) img{animation-delay:8s;animation-name:kb3}
+  .scene:nth-child(4){animation-delay:12s}.scene:nth-child(4) img{animation-delay:12s;animation-name:kb1}
+  .scene:nth-child(5){animation-delay:16s}.scene:nth-child(5) img{animation-delay:16s;animation-name:kb2}
+  .scene:nth-child(6){animation-delay:20s}.scene:nth-child(6) img{animation-delay:20s;animation-name:kb3}
+  .scene:nth-child(7){animation-delay:24s}.scene:nth-child(7) img{animation-delay:24s;animation-name:kb1}
+  .scene:nth-child(8){animation-delay:28s}.scene:nth-child(8) img{animation-delay:28s;animation-name:kb2}
+  .scene:nth-child(9){animation-delay:32s}.scene:nth-child(9) img{animation-delay:32s;animation-name:kb3}
+  @keyframes fade{0%{opacity:0}3.33%{opacity:1}11.11%{opacity:1}14.44%{opacity:0}100%{opacity:0}}
+  @keyframes kb1{0%{transform:scale(1)}14.44%{transform:scale(1.12) translate(2%,-1%)}100%{transform:scale(1.12) translate(2%,-1%)}}
+  @keyframes kb2{0%{transform:scale(1.1) translateX(3%)}14.44%{transform:scale(1.1) translateX(-3%)}100%{transform:scale(1.1) translateX(-3%)}}
+  @keyframes kb3{0%{transform:scale(1.13)}14.44%{transform:scale(1.0)}100%{transform:scale(1.0)}}
+  .demo .demovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:transparent}
+  .demo .sound{position:absolute;top:12px;right:12px;z-index:3;border:0;border-radius:999px;padding:8px 14px;background:rgba(10,10,14,.62);color:#fff;font-family:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .demo .sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .demo .cap{z-index:2;position:absolute;left:0;right:0;bottom:0;padding:24px 22px 20px;background:linear-gradient(180deg,transparent,rgba(10,10,14,.62));color:#fff}
+  .demo .cap b{font-size:20px;font-weight:700;letter-spacing:-.01em;display:block}
+  .demo .cap small{font-size:13px}
+
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  @media (max-width:820px){section{padding:56px 0}}
+  .center{text-align:center}
+  .sub{max-width:560px;margin:0 auto 40px;color:var(--muted)}
+
+  /* steps */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);overflow:hidden}
+  @media (max-width:820px){.cards{grid-template-columns:1fr}}
+  .card{padding:30px 28px;border-right:1px solid var(--line)}
+  .card:last-child{border-right:none}
+  @media (max-width:820px){.card{border-right:none;border-bottom:1px solid var(--line)}.card:last-child{border-bottom:none}}
+  .card .num{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin-bottom:18px}
+  [data-look="night"] .card .num{color:#7DD3C4}
+  .card p{color:var(--muted);margin-top:8px;font-size:15px}
+
+  /* made for */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px;margin:0 auto}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:9px 14px;font-size:14px}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  @media (max-width:880px){.prices{grid-template-columns:1fr}}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px;display:flex;flex-direction:column;position:relative}
+  .price{border:2px solid var(--accent) !important}
+  [data-look="night"] .price{border-color:#3FB5A3 !important}
+  .price .tag{position:absolute;top:-12px;left:26px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:var(--r);padding:5px 10px}
+  .price .amt{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:14px 0 4px;line-height:1.1;min-height:50px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .price .amt small{font-size:16px;color:var(--muted);letter-spacing:0}
+  .price .nzwait{font-size:18px;letter-spacing:0;color:var(--muted)}
+  .nznote{text-align:center;color:var(--muted);font-size:13.5px;max-width:560px;margin:22px auto 0}
+  .price ul{list-style:none;padding:0;margin:18px 0 26px;flex:1;border-top:1px solid var(--line)}
+  .price li{padding:10px 0 10px 24px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+  .price li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:5px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+  [data-look="night"] .price li::before{border-color:#7DD3C4}
+  .price .btn{width:calc(100% - 5px)}
+  .cur{display:inline-flex;margin:6px 0 40px;border:1.5px solid var(--accent);border-radius:var(--r);overflow:hidden}
+  .cur button{font:inherit;font-weight:700;font-size:15px;padding:10px 26px;border:none;background:transparent;color:var(--ink);cursor:pointer;min-width:90px}
+  .cur button.on{background:var(--accent);color:var(--accent-ink)}
+  .secure{text-align:center;margin-top:26px;font-size:13px;color:var(--muted)}
+  .soon{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;min-height:18px}
+
+  /* free app band */
+  .band{border:1px solid var(--line);background:var(--card);border-radius:var(--r-lg);padding:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .band p{color:var(--muted);margin-top:8px;max-width:520px}
+  @media (max-width:640px){.band{padding:28px 22px}}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:20px 2px}
+  summary{cursor:pointer;font-weight:700;list-style:none;padding-right:28px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:0;top:-3px;color:var(--accent);font-size:22px;font-weight:400}
+  [data-look="night"] summary::after{color:#7DD3C4}
+  details[open]>summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+
+  footer{padding:36px 0 90px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  footer a{color:var(--ink)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+  /* theme switcher (Cream / Classic / Night) */
+  .themer{display:flex;gap:5px;background:#FFFFFF;border:1px solid #2A2A33;padding:5px;border-radius:var(--r-lg);flex:none}
+  .themer button{width:24px;height:24px;border-radius:var(--r);border:2px solid transparent;cursor:pointer;padding:0;outline-offset:2px}
+  .themer button.on{border-color:#111014}
+  .themer .t1{background:linear-gradient(135deg,#1E8C7E 50%,#FFFFFF 50%);box-shadow:inset 0 0 0 1px #DDEBE8}
+  .themer .t2{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 32%,#6B7384 46%,#E6E9EE 50%,#1E8C7E 50%)}
+  .themer .t3{background:linear-gradient(135deg,#0C0C10 50%,#2A9E8E 50%)}
+  /* black top bar (all themes) */
+  nav{background:#000 !important;border-bottom:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav .navlinks a.l{color:#fff;font-size:16px}
+  nav .navlinks a.l:hover{color:#A8E3D8}
+  /* one text size and one darkness everywhere, except headings and prices */
+  body *:not(h1):not(h2):not(h3):not(h1 *):not(h2 *):not(h3 *):not(.amt){font-size:16px !important;line-height:1.5}
+  .trust span::before{width:8px;height:8px}
+  .secure,.nznote{max-width:760px;margin-left:auto;margin-right:auto}
+  [data-look="classic"] body{background:linear-gradient(160deg,#F4F6F9 0%,#C3C8D0 22%,#EEF0F3 42%,#AEB4BE 62%,#E6E9EE 82%,#BFC5CE 100%) fixed}
+  /* white boxes keep dark words and purple buttons (all themes) */
+  .price,.band{--ink:#111014;--muted:#111014;--line:#DDEBE8;--accent:#1E8C7E;--accent-hover:#16695F;--accent-ink:#FFFFFF;color:#111014}
+  [data-look="night"] .price,[data-look="night"] .band{--ink:#F4F2EE;--muted:#F4F2EE;--line:#2A2A33;--accent:#2A9E8E;--accent-hover:#36A897;color:#F4F2EE}
+  [data-look="pastel"] .price{border-color:#FFFFFF !important}
+  [data-look="pastel"] .price .tag{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E}
+  /* purple/white look: every button is white (bottom colour of the widget square) with a thin purple edge */
+  [data-look="pastel"] .price,[data-look="pastel"] .band{--accent:#FFFFFF;--accent-hover:#EAF8F5;--accent-ink:#111014}
+  [data-look="pastel"] .price li::before{border-color:#1E8C7E}
+  [data-look="pastel"] .btn-main::after,[data-look="pastel"] .cur button::after{box-shadow:inset 0 0 0 1.5px #1E8C7E}
+  [data-look="pastel"] .btn-main:hover::after{background:#EAF8F5}
+  [data-look="pastel"] .cur button.on::after{box-shadow:none}
+  /* promise line, drawers, steps, footer links */
+  .promise{font-size:18px !important;margin-top:16px;max-width:520px;min-height:1.6em;transition:opacity .6s ease}
+  .promise.fade{opacity:0}
+  /* free trial + credits picture (How it works) */
+  .flow{margin:34px auto 0;max-width:760px;background:#fff;border-radius:var(--r-lg);padding:24px 18px}
+  .flow h3{margin:0 0 18px;text-align:center;font-size:clamp(20px,2.6vw,24px);color:#111014}
+  [data-look="night"] .flow{background:var(--card)}
+  [data-look="night"] .flow h3,[data-look="night"] .flow .lab,[data-look="night"] .flow .op,[data-look="night"] .flow .keep{color:#F4F2EE}
+  .flow .eq{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .flow .grp{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .flow .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .flow .lab{font-size:14px;font-weight:700;color:#111014;text-align:center}
+  .flow .op{font-size:32px !important;font-weight:700;color:#1E8C7E;line-height:1;margin-top:-26px}
+  @media (max-width:560px){.flow .op{margin-top:0}}
+  .flow .vid{position:relative;width:44px;height:32px;border-radius:4px;background:linear-gradient(135deg,#2A9E8E,#125E55);box-shadow:2px 2px 0 #A9B0BC}
+  .flow .vid::before{content:"";position:absolute;left:17px;top:9px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .flow .vid.ic::after{content:"";position:absolute;right:2px;bottom:2px;width:13px;height:13px;background:url(logo.png) center/contain no-repeat}
+  .flow .coin{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7E2A0,#D9A93E 55%,#9C6B1F);color:#3A2600;font-weight:700;font-size:15px;line-height:32px;text-align:center;box-shadow:2px 2px 0 #A9B0BC}
+  .flow .inf{font-size:30px !important;font-weight:700;color:#1E8C7E;line-height:32px}
+  .flow .op.sm{font-size:24px !important;margin-top:0;line-height:32px}
+  .flow .op.sep{color:#B9BFC9}
+  @media (max-width:560px){.flow .op.sep{display:none}}
+  .flow .keep{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 0;font-size:14px;font-weight:700;color:#111014}
+  .flow .keep + .keep{margin-top:12px;max-width:440px;margin-left:auto;margin-right:auto;text-align:left}
+  .flow .rcpt{width:26px;height:34px;flex:none;margin:0 9px;filter:drop-shadow(2px 2px 0 #A9B0BC)}
+  @media (max-width:560px){.flow .eq{flex-direction:column;gap:10px}}
+  details.drawer{border:none;padding:0}
+  details.drawer>summary{display:flex;align-items:center;justify-content:center;gap:12px;padding-right:0}
+  details.drawer>summary h2{margin:0}
+  details.drawer>summary::after{position:static;order:3;font-size:30px !important;line-height:1;color:var(--ink)}
+  details.drawer>summary::before{content:"Tap to view";order:2;font-size:13px !important;opacity:.85}
+  details.drawer[open]>summary::before{content:"Tap to close"}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:28px auto 0;max-width:720px;display:grid;gap:12px}
+  .steps li{counter-increment:s;background:var(--card);color:#111014;border-radius:var(--r-lg);padding:18px 20px 18px 64px;position:relative;display:flex;flex-direction:column;gap:4px}
+  [data-look="night"] .steps li{color:#F4F2EE}
+  .steps li ul{margin:2px 0 0;padding-left:20px}
+  .steps li ul li{all:unset;display:list-item;list-style:disc;margin:3px 0;line-height:1.5}
+  .steps li ul li::before{content:none}
+  .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:var(--r);background:#1E8C7E;color:#fff;display:grid;place-items:center}
+  #faq .faq{max-width:760px;margin:22px auto 0;background:var(--card);color:#111014;border-radius:var(--r-lg);padding:4px 22px;border-top:none}
+  [data-look="night"] #faq .faq{color:#F4F2EE}
+  #who .whobox{max-width:760px;margin:22px auto 0;background:var(--card);color:#111014;border-radius:var(--r-lg);padding:14px 22px;border-top:none;text-align:left}
+  [data-look="night"] #who .whobox{color:#F4F2EE}
+  #who .whobox ul{margin:8px 0 0;padding-left:22px}#who .whobox li{margin:8px 0}#who .whobox p{color:inherit;margin:8px 0}
+  #faq .faq details{border-bottom:1px solid #DDEBE8}
+  [data-look="night"] #faq .faq details{border-color:#2A2A33}
+  #faq .faq details:last-child{border-bottom:none}
+  #faq .faq summary::after{color:inherit}
+  #faq .faq p{color:inherit}
+  #faq .faq details ul{margin:0 0 16px;padding-left:22px;color:inherit}
+  #faq .faq details li{margin:4px 0;line-height:1.5}
+  .flinks{display:flex;gap:6px 18px;flex-wrap:wrap}
+  .flinks a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  /* currency: chosen = solid with a tick, other = outline */
+  .cur{gap:8px;border:none;overflow:visible;margin-bottom:12px}
+  .cur button{position:relative;z-index:0;border:none;border-radius:var(--r);background:transparent;color:var(--accent-ink);padding:14px 24px;margin:0 5px 5px 0;opacity:1}
+  .cur button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--accent);z-index:-1}
+  .cur button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--chrome);transform:translate(5px,5px);z-index:-2}
+  .cur button.on{color:#111014}
+  .cur button.on::after{background:var(--chrome)}
+  /* more room above "Standard" for the MOST POPULAR tag */
+  .price.best{padding-top:44px}
+  .price .tag{top:-14px}
+  .themer{align-items:center}
+  .themer .tl{color:#111014;font-size:12px !important;padding:0 3px 0 2px;line-height:1}
+  /* no blue tap flash or blue focus ring; keyboard users still see a ring, in purple */
+  *{-webkit-tap-highlight-color:transparent}
+  a:focus,button:focus,summary:focus,input:focus,select:focus,[tabindex]:focus{outline:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3FB5A3;outline-offset:2px}
+  input[type=range]{accent-color:#1E8C7E}
+  /* every word bold */
+  body, body *{font-weight:700 !important}
+  .hero .ctas.ctas-stack{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:12px}
+  .hero .ctas.ctas-stack .btn{text-align:center;justify-content:center;white-space:nowrap;padding:14px 18px}
+  .hero h1{margin-bottom:0}
+  .hero .promise{margin-top:36px}
+  .hero .ctas.ctas-stack{margin-top:64px}
+  @media (max-width:820px){.hero .promise{margin-top:26px}.hero .ctas.ctas-stack{margin-top:40px}}
+  @media (max-width:640px){.hero .ctas.ctas-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hero .ctas.ctas-stack .btn{white-space:normal;padding:10px 4px;font-size:14px !important;line-height:1.25;min-width:0;margin:0 4px 4px 0}}
+  /* 27 Nov review fixes */
+  .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1}
+  .hero p.lead{margin:20px 0 0;color:var(--ink)}
+  /* top hook (Fi, 8 Dec): every package video comes in two versions */
+  .hero p.lead.lead2{margin:12px 0 4px}
+  .hero ul.leadlist{color:var(--ink);margin:0;padding-left:22px;max-width:500px}
+  .hero ul.leadlist li{margin:2px 0}
+  .hero .ctas.ctas-stack{margin-top:34px}
+  .hero .ctas.ctas-stack .btn{white-space:normal;flex:1 1 0;max-width:240px}
+  .hero .promise{margin-top:22px}
+  @media (max-width:640px){.hero .ctas.ctas-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .ctas.ctas-stack .btn{max-width:none}}
+  #ways .ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:28px auto 0}
+  @media (max-width:760px){#ways .ways{grid-template-columns:1fr}}
+  #ways .way{background:var(--card);color:#111014;border:2px solid #1E8C7E;border-radius:var(--r-lg);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+  [data-look="night"] #ways .way{color:#F4F2EE;border-color:#2A9E8E}
+  #ways .way h3{margin:0;font-size:clamp(22px,2.8vw,26px)}
+  #ways .way .wsub{margin:0}
+  #ways .way ul{margin:0 0 8px;padding-left:20px;flex:1}
+  #ways .way li{margin:5px 0;line-height:1.5}
+  #ways .way .btn{align-self:flex-start}
+  /* purple look: purple instead of jade for edges and small accents (Fi, 3 Dec: everything must correspond) */
+  [data-look="purple"] #ways .way{border-color:#4B33C4}
+  [data-look="purple"] .flow .op,[data-look="purple"] .flow .inf,[data-look="purple"] .nums dt{color:#4B33C4}
+  [data-look="purple"] .steps li::before{background:#4B33C4}
+  [data-look="purple"] input[type=range]{accent-color:#4B33C4}
+  #ways .back{text-align:center;margin:22px 0 0}
+  #ways .back a,.pnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .nums{margin:28px auto 0;max-width:720px;background:var(--card);color:#111014;border-radius:var(--r-lg);padding:20px 22px}
+  [data-look="night"] .nums{color:#F4F2EE}
+  .nums h3{margin:0 0 6px;text-align:center}
+  .nums .nsub{margin:0 0 12px;text-align:center}
+  .nums dl{margin:0}
+  .nums dt{margin:14px 0 4px;color:#1E8C7E}
+  [data-look="night"] .nums dt{color:#7DD3C4}
+  .nums dd{margin:0 0 3px 0;line-height:1.5}
+  .pnote{max-width:720px;margin:24px auto 0;text-align:center}
+  .pnote p{margin:6px 0}
+  .pnote ul{display:inline-block;text-align:left;margin:2px 0 10px;padding-left:22px;line-height:1.5}
+  @media (max-width:640px){.navlinks .lg{display:none}}
+  /* every main button the same size as the top buttons (Fi, 3 Dec): 240 wide, 78 tall */
+  .hero .btn-main,#ways .btn,#who button.whobtn,.price .btn{width:240px;max-width:100%;min-height:78px;min-width:0;white-space:normal;text-align:center}
+  .price .btn{display:flex;margin:0 auto 5px;flex:0 0 auto}
+  .hero .ctas.ctas-stack .btn{flex:0 0 auto;max-width:240px}
+  details.drawer>summary{width:240px;max-width:100%;min-height:78px;margin:0 auto 5px;padding:0 16px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);box-shadow:5px 5px 0 #A9B0BC;gap:10px}
+  details.drawer>summary:hover{background:var(--accent-hover)}
+  details.drawer>summary h2{font-size:15px !important;font-weight:700;letter-spacing:.01em;color:inherit}
+  details.drawer>summary::after{font-size:18px !important;color:inherit}
+  details.drawer>summary::before{display:none}
+  [data-look="pastel"] details.drawer>summary{box-shadow:inset 0 0 0 1.5px #1E8C7E,5px 5px 0 #A9B0BC}
+  [data-look="purple"] details.drawer>summary{box-shadow:inset 0 0 0 1.5px #4B33C4,5px 5px 0 #A9B0BC}
+  details.drawer[open]>summary{margin-bottom:22px}
+  #who button.whobtn{padding:10px 12px;gap:6px}
+  @media (max-width:640px){.hero .ctas.ctas-stack .btn{width:auto;max-width:none;min-height:64px}#who button.whobtn{width:calc(50% - 10px);min-height:64px}}
+  @media (max-width:420px){.navlinks{gap:4px}.navlinks .btn{padding:8px 9px}.themer{gap:2px;padding:3px}.themer button{width:20px;height:20px}}
+  .howh{text-align:center;margin:26px 0 0}
+  .biz{max-width:760px;margin:26px auto 0;text-align:center}
+  .biz h3{margin:0 0 8px}
+  .biz p{margin:5px 0}
+  .biz a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  /* fionah brand word: script gold F (logo font) + ionah, headings and footer only */
+  @font-face{font-family:'Italianno';src:url('fonts/Italianno-Regular.ttf') format('truetype');font-display:swap}
+  .fi{white-space:nowrap}
+  .fi b{font-family:'Italianno','Brush Script MT',cursive;font-weight:400;font-size:1.6em;line-height:0;color:inherit;margin-right:.14em;vertical-align:-.08em}
+  /* Who/Why tabs: same size as the Make Your Own Video Now button */
+  #who .whorow{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  #who .whobtn{min-width:260px}
+  #who .whobtn .pm::before{content:"+";font-weight:700}
+  #who .whobtn[aria-expanded="true"] .pm::before{content:"\2013"}
+  #who .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){#who .whorow{display:grid;grid-template-columns:1fr 1fr;gap:8px}#who .whobtn{min-width:0;padding:10px 6px;gap:4px;margin:0;justify-self:center}#who .whobtn .wt,#who .whobtn .wt>span{font-size:14px !important;line-height:1.25}#who .whobtn .fi b{font-size:22px !important;line-height:0}}
+  #who .fi b{font-size:28px !important;vertical-align:-.12em}
+  #who .whobtn .wt{display:inline;line-height:1.2}
+  #fiFoot b{font-size:32px !important;vertical-align:-.12em}
+
+  /* Purple look — one of Fi's two brand colours (Fi, 2 Dec: keep both purple and jade) */
+  [data-look="purple"]{          /* "Purple / white" — the default look */
+    --bg:#4B33C4; --bg2:#432DB0; --card:#FFFFFF; --ink:#FFFFFF; --muted:#FFFFFF; --line:rgba(255,255,255,.28);
+    --accent:#FFFFFF; --accent-hover:#EEEAFB; --accent-ink:#111014; --logo-ink:#FFFFFF;
+  }
+  [data-look="purple"] .price{border-color:#FFFFFF !important}
+  [data-look="purple"] .price .tag{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4}
+  /* purple/white look: every button is white (bottom colour of the widget square) with a thin purple edge */
+  [data-look="purple"] .price,[data-look="purple"] .band{--accent:#FFFFFF;--accent-hover:#F3F0FF;--accent-ink:#111014}
+  [data-look="purple"] .price li::before{border-color:#4B33C4}
+  [data-look="purple"] .btn-main::after,[data-look="purple"] .cur button::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
+  [data-look="purple"] .btn-main:hover::after{background:#F3F0FF}
+  [data-look="purple"] .cur button.on::after{box-shadow:none}
+  .themer .t4{background:linear-gradient(135deg,#4B33C4 50%,#FFFFFF 50%);box-shadow:inset 0 0 0 1px #E4E2EC}
+
+  /* "How Our Packages Work" whiteboard lesson (Fi, 3 Dec): a cartoon teacher (made in Higgsfield Unlimited mode, 0 credits)
+     writes each instruction in black and purple marker, turns to the class for 8 seconds, turns back, wipes the board, writes the next one */
+  @font-face{font-family:'Permanent Marker';src:url('fonts/permanent-marker.woff2') format('woff2');font-display:swap}
+  :root{--wb-accent:#1E8C7E}
+  [data-look="purple"]{--wb-accent:#4B33C4}
+  .wb{max-width:520px;margin-left:auto;margin-right:auto;background:#FFFFFF;color:#111014;border:2px solid #111014;border-radius:14px;padding:10px;box-shadow:6px 6px 0 rgba(17,16,20,.12)}
+  .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:2/1;background:#B9BFC9;border-radius:10px;overflow:hidden;container-type:inline-size}
+  .wb-board{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
+  #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
+  .wbl{position:absolute;left:38%;right:4%;top:13%;bottom:30.5%;display:flex;flex-direction:column;justify-content:center;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;line-height:1.15;text-align:center}   /* 4 Dec (Fi): message in the middle of the board, ending at her open hand level; long lines go onto new lines */   /* 4 Dec (Fi): messages in Arial, she stands on the left */
+  .wbl .ln{white-space:normal;text-wrap:balance}
+  .wbl .ln span{display:inline;padding:0}
+  #wbLesson .wbl .t span{font-size:calc(5.6cqw * var(--fit,1)) !important;color:#4B33C4}
+  #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
+  #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
+  .wbl .t{margin-bottom:1.6cqw}
+  @media (min-width:900px){.wb{max-width:860px}}   /* 21 Dec (Fi): bigger whiteboard on computers so the form pictures can be read */
+  .wbl .pic{line-height:0;padding:1cqw 0}
+  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.4));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
+  .wbl[data-tag]::before{content:attr(data-tag);position:absolute;top:-5.6cqw;left:-1cqw;font-family:Arial,Arimo,Helvetica,sans-serif;font-size:3.4cqw;font-weight:700;color:#4B33C4}   /* 21 Dec (Fi): Start / Step 1, 2, 3… in the top left corner, in Arial */
+  .wbl u{text-decoration-thickness:.25cqw;text-underline-offset:.4cqw}
+  #wbLesson .wbl .ln{font-size:0 !important}   /* 21 Dec: no extra gaps between lines */
+  #wbLesson .wbl .ln span{line-height:1.3}
+  #wbLesson .wbl .ln u{font-size:inherit !important}
+  #wbLesson .wbl .l + .l{margin-top:1.2cqw}
+      .wb-tray{display:none;position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
+  .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
+  .wb-tray i.p{left:70%;background:#4B33C4}
+  .wb-tray i.e{left:80%;width:7cqw;height:1.6cqw;background:#8A93A3;border-radius:.3cqw}
+  .wbt-wrap{position:absolute;left:-3%;top:-6%;height:118%;aspect-ratio:9/16;pointer-events:none}   /* 4 Dec (Fi): she stands still on the left, facing the class */
+  .wbt{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;filter:drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.18))}
+  .wbt img{position:absolute;inset:0;width:100%;height:100%}
+  .wbt.on{opacity:1}
+  .wbt-tap .hand{transform-origin:56% 59.1%;transition:transform .35s ease-in-out}   /* she taps the board with her marker, then lowers her hand */
+  .wbt-tap.up .hand{transform:rotate(28deg)}
+  .wb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .wb-dots{display:flex;gap:6px;flex-wrap:wrap}
+  .wb-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--wb-accent);display:block}
+  .wb-dots i.on{background:var(--wb-accent)}
+  .wb-play{font:inherit;font-weight:700;background:#FFFFFF;color:#111014;border:1.5px solid #111014;border-radius:8px;padding:6px 14px;cursor:pointer}
+  @media (max-width:560px){
+    .wb-stage{aspect-ratio:1/1}   /* 4 Dec (Fi): less white space */
+    .wbl{left:19%;right:4%;top:11%;bottom:15.6%}   /* beside her head, never over it */
+    #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
+    #wbLesson .wb-head{font-size:3.4cqw !important}
+    .wbt-wrap{height:60%;top:auto;bottom:-6%;left:-5%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
+    .wbl .pic img{--pk:1}   /* 21 Dec: full-size pictures on phones */
+    .wbl[data-tag]::before{top:-8.5cqw;left:-15cqw;font-size:6cqw}
+  }
+  @media (prefers-reduced-motion:reduce){.wbt .hand{transition:none !important}}
+  .wb-more{margin-top:14px;color:#111014}
+  .wb-more summary{cursor:pointer;font-weight:700;color:var(--wb-accent);text-align:center}
+  .wb-more p,.wb-more li{color:#111014}
+  .wb-more .wb-line{border:0;border-top:1.5px dashed #B9BFC9;margin:14px 0}   /* 21 Dec (Fi): line between packages and Motion Studio */
+</style>
+<style id="tapfix">
+  /* No grey/blue flash or leftover outline when tapping; outline stays for keyboard users */
+  html{-webkit-tap-highlight-color:transparent}
+  a,button,summary,label,[role="button"],.tile,.sbtn{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;caret-color:transparent}
+  :focus:not(:focus-visible){outline:none}
+  summary:focus:not(:focus-visible){outline:none}
+  input,textarea{-webkit-user-select:text;user-select:text;caret-color:auto}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="navlinks">
+      <a class="l" href="#pricing">Video Packages</a>
+      <a class="l sp" href="send.html">Send Images</a>
+      <a class="l sp" href="get.html">Collect My Video</a>
+      <div class="themer" role="group" aria-label="Colour theme"><span class="tl">Colour</span>
+        <button class="t1" data-t="pastel" title="Jade" aria-label="Jade theme"></button>
+        <button class="t4" data-t="purple" title="Purple" aria-label="Purple theme"></button>
+        <button class="t2" data-t="classic" title="Chrome" aria-label="Chrome theme"></button>
+        <button class="t3" data-t="night" title="Night" aria-label="Night theme"></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1>Turn Your Property Images Into Ready&#8209;To&#8209;Share Videos</h1>
+      <p class="lead">A smooth 1080p video with gentle movement and soft fades.</p>
+      <p class="lead lead2">All Package Videos include two versions:</p>
+      <ul class="leadlist"><li>Wide for property listings.</li><li>Phone for social media.</li></ul>
+      <div class="ctas ctas-stack">
+        <a class="btn btn-main" href="app/">Make Your Own Video Now</a>
+        <a class="btn btn-main" href="#pricing">View Video Packages</a>
+      </div>
+      <p class="promise">Secure checkout with Stripe</p>
+    </div>
+
+    <div class="demo" aria-label="Example of a smooth listing video">
+      <video class="demovid" src="img/sample-video.mp4" poster="img/sample-front.jpg" autoplay muted loop playsinline preload="auto" aria-label="Sample fionah video of a house, made from 9 images"></video>
+      <button type="button" class="sound" aria-pressed="false">Tap For Sound</button>
+      <div class="scene"><img src="img/sample-front.jpg" alt="Front of a modern single-storey family home on a sunny day" width="896" height="1120" decoding="async"></div>
+      <div class="scene"><img src="img/sample-living.jpg" alt="Bright living room with a cream sofa and timber floors" width="896" height="1120" decoding="async"></div>
+      <div class="scene"><img src="img/sample-kitchen.jpg" alt="Light kitchen with a white island bench and brass pendant lights" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="scene"><img src="img/sample-bed-1.jpg" alt="Main bedroom with a king bed and a woven pendant light" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="scene"><img src="img/sample-bed-2.jpg" alt="Second bedroom with a lavender quilt and garden window" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="scene"><img src="img/sample-bed-3.jpg" alt="Third bedroom with plantation shutters and built-in wardrobes" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="scene"><img src="img/sample-bath-1.jpg" alt="Main ensuite with a freestanding bath and double vanity" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="scene"><img src="img/sample-bath-2.jpg" alt="Family bathroom with white subway tiles and sage floor" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="scene"><img src="img/sample-garage.jpg" alt="Double garage with polished concrete floor and storage" width="896" height="1120" decoding="async" loading="lazy"></div>
+      <div class="cap"><b>Watch A Sample Property Video</b><small>Made from 9 images</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="ways">
+  <div class="wrap">
+    <div class="center"><h2>Two Ways To Get Your Video</h2></div>
+    <div class="ways">
+      <div class="way">
+        <h3>Make It Yourself</h3>
+        <p class="wsub">Use Motion Studio on your device.</p>
+        <ul>
+          <li>Free videos with the small fionah icon, as many as you like.</li>
+          <li>Buy credits to make videos without the icon.</li>
+          <li>Your video is made on your device, straight away.</li>
+        </ul>
+        <a class="btn btn-main" href="app/">Make Your Own Video Now</a>
+      </div>
+      <div class="way">
+        <h3>We Make It For You</h3>
+        <p class="wsub">Choose a package and send us your images.</p>
+        <ul>
+          <li>Choose Starter, Standard or Agent Pack, and pay.</li>
+          <li>Send your images. We make your video and quality check it.</li>
+          <li>Collect your video within 24 hours of sending your images, Sunday 12pm to Friday 12pm (Perth time). Please see the Video Ready Timetable.</li>
+        </ul>
+        <a class="btn btn-main" href="#pricing">View Video Packages</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="center"><h2>Video Packages</h2>
+      <p class="sub" style="margin-bottom:18px">We make your videos for you. Prices in AUD and NZD.</p>
+      <div class="cur" role="group" aria-label="Choose currency"><button data-c="AUD" class="on">AUD</button><button data-c="NZD">NZD</button></div>
+    </div>
+    <div class="prices" id="prices">
+      <div class="price"><h3>Starter</h3><div class="amt">$15<small>AUD</small></div><ul><li>1 video</li><li>60 second video</li><li>Up to 10 images</li><li>Optional music</li><li>Wide Screen and Mobile Ready views</li><li>Ready within 24 hours (please see the timetable below)</li></ul><a class="btn btn-main" href="https://buy.stripe.com/5kQcN63si18kgS86yF4AU05" target="_blank" rel="noopener">Buy Starter</a></div>
+      <div class="price"><h3>Standard</h3><div class="amt">$41<small>AUD</small></div><ul><li>3 videos</li><li>1 minute 30 second videos</li><li>Up to 12 images per video</li><li>Optional music</li><li>Wide Screen and Mobile Ready views</li><li>Ready within 24 hours (please see the timetable below)</li></ul><a class="btn btn-main" href="https://buy.stripe.com/00wfZi2oe7wIbxO7CJ4AU06" target="_blank" rel="noopener">Buy Standard</a></div>
+      <div class="price"><h3>Agent Pack</h3><div class="amt">$75<small>AUD</small></div><ul><li>6 videos</li><li>1 minute 50 second videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide Screen and Mobile Ready views</li><li>Ready within 24 hours (please see the timetable below)</li></ul><a class="btn btn-main" href="https://buy.stripe.com/5kQbJ28MC4kw31i1el4AU07" target="_blank" rel="noopener">Buy Agent Pack</a></div>
+    </div>
+    <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
+      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard. Video Ready, Perth time: the 24-hour timetable starts when your images are sent; Sunday 12pm to Friday 12pm, ready within 24 hours; images sent after Thursday 5pm and before Friday 12pm are ready by Friday 5pm; images sent after Friday 12pm, including weekends, are ready by Monday 12pm; public holidays, the next working day; need it sooner, use Motion Studio. Then, step by step, pictures of the real form: Start, the Thank You page with your Emailed Stripe Receipt Number and Order Number; Step 1, add your images; Step 2, font, address and message; Step 3, length, style and shape; Step 4, your logo, and each video can be for a different property; Steps 5 and 6, choose Fionah Music, agree to the Terms and send; Step 7, you receive your Order Number and a Private Code, keep them safe to collect your video.">
+        <div class="wb-board">
+          <div class="wb-head">How Our Packages Work</div>
+          <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span><u>Please Note:</u> The 24-hour timetable starts from the time your images are sent.</span></div><div class="ln l"><span>Sunday 12pm to Friday 12pm: Ready <u>within</u> 24 hours.</span></div><div class="ln l"><span>Images sent <u>after</u> Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span>All images sent <u>after</u> Friday 12pm (including weekends): Ready to collect by Monday 12pm.</span></div><div class="ln l"><span>Public holidays: Ready to collect the next working day.</span></div><div class="ln l"><span>If you need a video sooner, please use the Motion Studio, any time.</span></div></div>
+          <div class="wbl" data-tag="Start"><div class="ln pic"><img src="img/board/start-thanks.webp" alt="Thank you. Payment accepted. Emailed Stripe Receipt Number #1544-4774. Order Number #1002." style="--ph:52cqw" loading="eager"></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div></div>
+          <div class="wbl" data-tag="Step 1"><div class="ln pic"><img src="img/board/step1.webp" alt="1, Add Your Images: Take Photos or Choose Images. Warning, and tips: original images work best, send your images in the order you would like them to appear. Add up to 12 images." style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 2"><div class="ln pic"><img src="img/board/step2-words.webp" alt="2, Video Choices: font for the address, property address, add message" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 3"><div class="ln pic"><img src="img/board/step2-style.webp" alt="Video length, video style and video shape" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 4"><div class="ln pic"><img src="img/board/step2-logo.webp" alt="Your logo: Add Your Logo" style="--ph:44cqw" loading="eager"></div><div class="ln l"><span>Each video can be for a different property.</span></div></div>
+          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp" alt="Choose Fionah Music" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 6"><div class="ln pic"><img src="img/board/step2-music2.webp" alt="More Fionah Music, I agree to the Terms, and Send" style="--ph:58cqw" loading="eager"></div><div class="ln l"><span>Once you are happy and have agreed to Our Terms, send your images.</span></div></div>
+          <div class="wbl" data-tag="Step 7"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Order Number #1002, Private Code FN-ABCDEF" style="--ph:18cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
+          <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
+        </div>
+        <div class="wbt-wrap">
+          <div class="wbt wbt-tap on"><img src="img/teacher/tap-body.webp" alt="" width="720" height="1280" loading="eager"><img class="hand" src="img/teacher/tap-hand.webp" alt="" width="720" height="1280" loading="eager"></div>
+        </div>
+      </div>
+      <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
+      <details class="wb-more"><summary>Read The Full Details</summary>
+      <!-- 21 Dec (Fi): her own wording, bullets and spacing, exactly as written -->
+      <p><u>All packages:</u><br>We make each video for you and quality check it</p>
+      <ul>
+        <li><u>Please Note</u><br>We have no control over third party restrictions placed on videos made through fionah.com.</li>
+        <li>Please keep your - Emailed Stripe Receipt Number - Order Number and - Private Code safe.<br>Private Codes are automatically generated. We only use them to help you with your order.</li>
+        <li>Once you download a video, it is yours to use.</li>
+        <li>Unused videos in your package do not expire. Use your ~Emailed Stripe Receipt Number to claim your remaining videos.</li>
+      </ul>
+      <hr class="wb-line">
+      <p><u>Motion Studio</u></p>
+      <ul>
+        <li>Do It Yourself.~With our Logo.<br>Unlimited free use, in line with our terms.</li>
+        <li>Do It Yourself.~Without our Logo.</li>
+        <li>Buy Credits. 1 Credit = 1 Video</li>
+        <li>Use your Emailed Stripe Receipt Number to claim your videos.</li>
+      </ul>
+      <p><u>Prices:</u><br>3 Credits~AUD $7.95 = 3 Videos.<br>3 Credits~NZD $9.50 = 3 Videos.</p>
+      <p>10 Credits~AUD $19.95 = 10 Videos.<br>10 Credits~NZD $23.95 = 10 Videos.</p>
+      <p>Credits do not expire.</p>
+      </details>
+    </div>
+    <div class="secure">Payments are handled securely by Stripe. We never see your card details.</div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <h2 class="sr">About fionah</h2>
+    <div class="whorow">
+      <button type="button" class="btn btn-main whobtn" aria-expanded="false" aria-controls="whoFor"><span class="wt">Who Is <span class="fi"><b>F</b>ionah</span> For?</span> <span class="pm" aria-hidden="true"></span></button>
+      <button type="button" class="btn btn-main whobtn" aria-expanded="false" aria-controls="whoWhy"><span class="wt">Why We Created <span class="fi"><b>F</b>ionah</span></span> <span class="pm" aria-hidden="true"></span></button>
+    </div>
+    <div class="faq whobox" id="whoFor" hidden>
+        <p>For busy people who want a beautiful property video, with no video skills needed and no software to learn.</p>
+        <ul>
+          <li><b>Real estate agents:</b> A video for every listing. The Agent Pack gives you 6 videos, each one for a different property, in Wide for listing websites and Phone for Reels.</li>
+          <li><b>Private sellers and landlords:</b> Help your home stand out when you sell or rent it. The Starter Pack gives you 1 video.</li>
+          <li><b>Holiday rental hosts:</b> Show guests your place to stay before they book.</li>
+          <li><b>Property managers and builders:</b> Show rentals, new builds and renovations.</li>
+          <li><b>Everyone else:</b> Motion Studio is free. Make a moving video from your own images on your device, any time.</li>
+        </ul>
+      </div>
+    <div class="faq whobox" id="whoWhy" hidden>
+        <p>We wanted an honest, simple way to turn property images into smooth, ready-to-share videos, without needing video skills or expensive software.</p>
+        <ul>
+          <li>We keep it simple for people who would rather not wrestle with technology.</li>
+          <li>We do not ask for your name or address. Your Emailed Stripe Receipt Number, Order Number and Private Code do the work instead.</li>
+          <li>We only use your real images, gently moved, so your property looks just as it is.</li>
+          <li>Thank you for choosing fionah. We are glad you are here.</li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <details class="drawer">
+      <summary><h2>How It Works</h2></summary>
+      <h3 class="howh">We Make It For You</h3>
+      <ol class="steps">
+        <li><b>Choose A Package</b><ul>
+          <li>Select Starter, Standard or Agent Pack, and pay.</li>
+          <li>Your Emailed Stripe Receipt Number and Order Number will show on screen.</li></ul></li>
+        <li><b>Send Your Images</b><ul>
+          <li>Choose images on your device to upload.</li>
+          <li>Your images will show in the order you choose.</li>
+          <li>Once you are happy with your selection, tap Send.</li>
+          <li>You will receive a Private Code. Use this code to collect your video when it is ready.</li></ul></li>
+        <li><b>Collect Your Video</b><ul>
+          <li>Your video is ready within 24 hours of sending your images, Sunday 12pm to Friday 12pm (Perth time). Please see the Video Ready Timetable.</li>
+          <li>Keep your Order Number and Private Code safe. You will need both to collect your video.</li>
+          <li>Open the <a href="get.html">Collect My Video</a> page.</li>
+          <li>Enter your Order Number and Private Code, then tap Find My Order.</li>
+          <li>When your video is ready, tap Download.</li></ul></li>
+      </ol>
+      <div class="flow" id="trialFlow" role="img" aria-label="Motion Studio: free videos with the lens icon, as many as you like. 1 credit makes 1 video without the icon. To get a video without the icon, make it again and choose No Icon. Use your Emailed Stripe Receipt Number to restore credits on any device.">
+        <h3>Make It Yourself: Motion Studio</h3>
+        <div class="eq">
+          <div class="grp"><div class="row"><span class="vid ic"></span><span class="vid ic"></span><span class="vid ic"></span><span class="inf">∞</span></div><div class="lab">Free With Icon: Unlimited</div></div>
+          <div class="op sep">|</div>
+          <div class="grp"><div class="row"><span class="coin">1</span><span class="op sm">=</span><span class="vid"></span></div><div class="lab">1 Credit = 1 Video Without Icon</div></div>
+        </div>
+        <div class="keep"><span class="vid ic"></span> To get a video without the icon, make it again and choose No Icon</div>
+        <div class="keep"><svg class="rcpt" viewBox="0 0 32 40" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A9E8E"/><stop offset="1" stop-color="#125E55"/></linearGradient></defs><path d="M4 2h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="url(#rg)"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 11h12M10 17h12M10 23h7"/></g></svg> Use your Emailed Stripe Receipt Number to restore credits on any device</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <details class="drawer">
+      <summary><h2>Questions</h2></summary>
+      <div class="faq">
+        <details><summary>Do the images actually move?</summary><p>The camera gently zooms and glides across each image, with soft fades between them. The images themselves stay still. It is a smooth moving slideshow, saved as an MP4 video.</p></details>
+        <details><summary>How long is each video?</summary><ul><li>Starter: 60 seconds. Standard: 1 minute 30 seconds. Agent Pack: 1 minute 50 seconds.</li><li>Motion Studio: Up to 1 minute for free videos, or up to 1 minute 30 seconds with No Icon (1 Credit).</li></ul></details>
+        <details><summary>What will I get?</summary><ul><li>Packages: Each video comes as two MP4 files in Full HD (1080p), so it fits any screen: Wide Screen View (16:9) for computers and listing websites, and Mobile Ready View (9:16) for Reels, Stories and TikTok.</li><li>Motion Studio: An MP4 video in the shape you choose: Wide (16:9), Reels (9:16), Post (4:5) or Square (1:1). Please check your video file when it is saved: an older device may save it as a .webm file instead.</li></ul></details>
+        <details><summary>How do I send my images?</summary><ul><li>Choose your package and pay. A short form will open with your Emailed Stripe Receipt Number.</li><li>Upload images or take new photos.</li><li>Choose your video length and style, and place your images in order.</li><li>Choose a Fionah Music song for your video, or No Music.</li><li>Tap Send when you are finished.</li><li>Keep your Emailed Stripe Receipt Number, as you will use it each time you send images.</li></ul></details>
+        <details><summary>Which numbers do I need, and where do I find them?</summary>
+          <p>We use these numbers instead of your name and address, so we do not ask for your personal details.</p>
+          <ul>
+            <li>Emailed Stripe Receipt Number, for example #1234-5678: In the receipt email from Stripe, and on screen after you pay. You use it to send your images, and to use your credits on any device.</li>
+            <li>Order Number, for example 1001: On screen after you pay, and after you send your images. You use it to collect your video.</li>
+            <li>Private Code: On screen after you send your first images. You use it with your Order Number to collect your video. Please keep it safe.</li>
+          </ul></details>
+        <details><summary>When will my video be ready?</summary><p>Packages:</p><p>Video Ready Timetable (Perth Time, AWST):</p><ul><li>The 24-hour timetable starts from the time your images are sent.</li><li>Sunday 12pm to Friday 12pm: Ready within 24 hours.</li><li>Images sent after Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</li><li>All images sent after Friday 12pm (including weekends): Ready to collect by Monday 12pm.</li><li>Public holidays: Ready to collect the next working day.</li></ul><p>If you need a video sooner, please use the Motion Studio, any time. Motion Studio: Your video is made on your device, with no waiting for us.</p></details>
+        <details><summary>How do I use my credits on another device?</summary><ul><li>Open Motion Studio on the new device.</li><li>Tap Restore My Credits, just under the top tile.</li><li>Enter your Emailed Stripe Receipt Number, for example #1234-5678.</li><li>Your credits are ready to use.</li></ul></details>
+        <details><summary>Is the music OK to use?</summary><p>Yes. Fionah Music is made with a paid music licence that allows commercial use, so you can use your video in your property listings and social media posts.</p><p>In Motion Studio:</p><ul><li>Free Videos: Choose from 5 audio options from Fionah Music samples.</li><li>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.</li></ul><p>In Video Packages:</p><ul><li>Package Videos: Choose from 16 audio options from Fionah Music clips for each video.</li></ul><p>Music: Only Fionah Music can be added to videos made inside the Motion Studio. We are not liable for music added outside fionah.com.</p></details>
+        <details><summary>I bought credits. Does the icon come off my old videos?</summary><ul><li>No. The icon is part of a video once it is made.</li><li>To get a video without the icon, make it again and choose No Icon (1 Credit) before you tap Make Video.</li><li>Saving the same finished video again does not use another credit.</li></ul></details>
+        <details><summary>How long are my images and videos kept?</summary><p>For 7 days after your video is ready to collect. Then they are deleted for your privacy, so please download your video within 7 days. You can delete them sooner by tapping Delete My Files on the Collect My Video page.</p></details>
+      </div>
+    </details>
+    <div class="biz">
+      <h3>Contact Us</h3>
+      <p>Order questions: <a href="mailto:orders@fionah.com">orders@fionah.com</a></p>
+      <p>Payments and refunds: <a href="mailto:accounts@fionah.com">accounts@fionah.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a class="logo sm" href="#top" aria-label="Back to top"><img src="logo.png" alt="fionah" width="40" height="40"></a><span>www.<span class="fi" id="fiFoot"><b>F</b>ionah</span>.com 2026</span></div>
+    <div class="fphone">Leave a Message: <span class="pnum" data-p="879|738|468|61"></span><noscript>please use our message form</noscript><br>Monday to Friday</div>
+    <div class="flinks"><a href="send.html">Send Images</a><a href="get.html">Collect My Video</a><a href="policies.html#about">About</a><a href="policies.html#contact">Contact</a><a href="qa.html">Questions And Answers</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#terms">Terms</a><a href="policies.html#privacy">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+// the business mobile is put together here, in the device, so robots that collect numbers from web pages do not find it (Fi, 2 Dec)
+document.querySelectorAll('.pnum').forEach(el => {
+  const [d, c, b, a] = el.dataset.p.split('|'), link = document.createElement('a');
+  link.href = 'sms:+' + a + b + c + d; link.textContent = '+' + a + ' ' + b + ' ' + c + ' ' + d;
+  el.appendChild(link);
+});
+</script>
+
+<script>
+/* =========================================================
+   ✏️  EDIT ME — your prices, Stripe links and email live here
+   Paste each Stripe Payment Link between the quotes.
+   Leave a link empty ("") and its button shows "Coming soon".
+   ========================================================= */
+const CONFIG = {
+  email: "orders@fionah.com",
+  // Prices (Fi, 5 Dec 2026; "Launch" removed 7 Dec): set once in AUD and NZD — they do not change with the exchange rate.
+  // Each Stripe price has both currencies, so NZ customers pay the exact NZD price below at checkout.
+  packages: [
+    { name: "Starter", aud: 15, nzd: 18, stripe: "https://buy.stripe.com/5kQcN63si18kgS86yF4AU05",
+      points: ["1 video", "60 second video", "Up to 10 images", "Optional music", "Wide Screen and Mobile Ready views", "Ready within 24 hours (please see the timetable below)"] },
+    { name: "Standard", aud: 41, nzd: 49, stripe: "https://buy.stripe.com/00wfZi2oe7wIbxO7CJ4AU06",
+      points: ["3 videos", "1 minute 30 second videos", "Up to 12 images per video", "Optional music", "Wide Screen and Mobile Ready views", "Ready within 24 hours (please see the timetable below)"] },
+    { name: "Agent Pack", aud: 75, nzd: 90, stripe: "https://buy.stripe.com/5kQbJ28MC4kw31i1el4AU07",
+      points: ["6 videos", "1 minute 50 second videos", "Up to 15 images per video", "Optional music", "Wide Screen and Mobile Ready views", "Ready within 24 hours (please see the timetable below)"] }
+  ]
+};
+/* ========================================================= */
+
+(function () {
+  const box = document.getElementById('prices');
+  const money = v => '$' + (Number.isInteger(v) ? v : v.toFixed(2));
+  let cur = 'AUD'; try { cur = localStorage.getItem('fionah-cur') || 'AUD'; } catch (e) {}
+  function render() {
+    document.querySelectorAll('.cur button').forEach(b => b.classList.toggle('on', b.dataset.c === cur));
+    const nz = cur === 'NZD';
+    box.innerHTML = CONFIG.packages.map(p => {
+      const live = /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(p.stripe);
+      const amt = money(nz ? p.nzd : p.aud);
+      return `<div class="price${p.best ? ' best' : ''}">
+        ${p.best ? '<span class="tag">Most popular</span>' : ''}
+        <h3>${p.name}</h3>
+        <div class="amt">${amt ? `${amt}<small>${cur}</small>` : '<span class="nzwait">See NZD at checkout</span>'}</div>
+        <ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
+        <a class="btn btn-main" ${live ? `href="${p.stripe}" target="_blank" rel="noopener"` : 'aria-disabled="true" href="#pricing"'}>Buy ${p.name}</a>
+        <div class="soon">${live ? 'Secure checkout by Stripe' : 'Online checkout coming soon'}</div>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('a[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+    document.querySelector('.cur').style.marginBottom = '40px';
+  }
+  document.querySelectorAll('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; try { localStorage.setItem('fionah-cur', cur); } catch (e) {} render(); }));
+  render();
+
+  // sample video: if the phone will not autoplay it, remove it so the moving photo slideshow shows instead
+  { const v = document.querySelector('.demovid');
+    const snd = document.querySelector('.demo .sound');
+    const gone = () => { v.remove(); if (snd) snd.remove(); };
+    if (v) { const p = v.play(); if (p && p.catch) p.catch(gone); v.addEventListener('error', gone);
+      // sample video music: starts silent (browsers do not allow sound by itself); the button turns the music on and off
+      if (snd) snd.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { v.volume = 0.8; v.play().catch(() => {}); }
+        snd.textContent = v.muted ? 'Tap For Sound' : 'Turn Sound Off'; snd.setAttribute('aria-pressed', String(!v.muted)); }); } }
+
+  // theme switcher (remembers the visitor's choice)
+  const root = document.documentElement;
+  const setT = t => { root.dataset.look = t; document.querySelectorAll('.themer button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); try { localStorage.setItem('fionah-theme', t); } catch (e) {} };
+  setT(root.dataset.look || 'pastel');
+  document.querySelectorAll('.themer button').forEach(b => b.addEventListener('click', () => setT(b.dataset.t)));
+})();
+</script>
+<script src="mail.js"></script>
+<script>
+/* Who / Why tabs: tap one to open its box below (the other closes) */
+document.querySelectorAll('#who .whobtn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('#who .whobtn').forEach(function (o) {
+      o.setAttribute('aria-expanded', 'false');
+      document.getElementById(o.getAttribute('aria-controls')).hidden = true;
+    });
+    if (open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
+  });
+});
+</script>
+<script>
+// whiteboard lesson (Fi, 4 Dec): she stands on the left facing the class, taps the board with her marker, the message
+// appears, her hand lowers, the message stays for 5 seconds, then she taps again and the next message appears
+(() => {
+  const wb = document.querySelector('.wb'); if (!wb) return;
+  const ls = [...wb.querySelectorAll('.wbl')], dots = wb.querySelector('.wb-dots'), btn = wb.querySelector('.wb-play');
+  const t = wb.querySelector('.wbt-tap'), imgs = [...wb.querySelectorAll('.wbt-wrap img')];
+  ls.forEach(() => dots.appendChild(document.createElement('i')));
+  let k = -1, seen = false, paused = false, ready = false, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const show = j => { ls.forEach((l, i) => l.style.display = i === j ? '' : 'none'); [...dots.children].forEach((d, i) => d.classList.toggle('on', i === j)); };
+  const tap = () => {
+    if (!seen || paused || !ready) return;
+    t.classList.add('up');                                   // hand rises, marker touches the board
+    later(() => { k = (k + 1) % ls.length; show(k);          // the message appears
+      later(() => { t.classList.remove('up');                // hand and marker lower
+        later(tap, 5350); }, 250); }, 350);                   // message reads for 5 seconds, then the next tap
+  };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; t.classList.remove('up'); };
+  const play = () => { stop(); tap(); };
+  btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-label', btn.textContent); paused ? stop() : play(); });
+  const fit = () => {   // 4 Dec (Fi): every heading the same size and every message line the same size, on every board;
+    let f = 1;            // long lines go onto new lines; if a message is too tall for the board, all messages shrink together
+    for (let n = 0; n < 12; n++) {
+      ls.forEach(l => l.style.setProperty('--fit', f.toFixed(3)));
+      const over = ls.some(l => { const was = l.style.display; l.style.display = '';
+        const r = l.getBoundingClientRect(), h = [...l.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + (l.querySelector('.t') ? parseFloat(getComputedStyle(l.querySelector('.t')).marginBottom) || 0 : 0);
+        l.style.display = was; return h > r.height; });
+      if (!over) break; f *= 0.94;
+    }
+  };
+  show(-1); fit(); addEventListener('resize', fit);
+  Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => 0) : 0)).then(() => { ready = true; if (seen) play(); });
+  if (!('IntersectionObserver' in window)) { seen = true; return; }
+  new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); seen ? play() : stop(); }, { threshold: 0.3 }).observe(wb);
+})();
+</script>
+</body>
+</html>
