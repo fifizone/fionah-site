@@ -450,6 +450,7 @@
   .wb-more{margin-top:14px;color:#111014}
   .wb-more summary{cursor:pointer;font-weight:700;color:var(--wb-accent);text-align:center}
   .wb-more p,.wb-more li{color:#111014}
+  .wb-more .wb-line{border:0;border-top:1.5px dashed #B9BFC9;margin:14px 0}   /* 21 Dec (Fi): line between packages and Motion Studio */
 </style>
 <style id="tapfix">
   /* No grey/blue flash or leftover outline when tapping; outline stays for keyboard users */
@@ -567,12 +568,25 @@
       </div>
       <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
       <details class="wb-more"><summary>Read The Full Details</summary>
-      <p>All packages: We make each video for you and quality check it.</p>
+      <!-- 21 Dec (Fi): her own wording, bullets and spacing, exactly as written -->
+      <p><u>All packages:</u><br>We make each video for you and quality check it</p>
       <ul>
-        <li>Once you download a video, it is yours to use. We are not responsible for third party restrictions.</li>
-        <li>Please keep your Emailed Stripe Receipt Number safe too. We are not responsible if your numbers or code are lost.</li>
+        <li><u>Please Note</u><br>We have no control over third party restrictions placed on videos made through fionah.com.</li>
+        <li>Please keep your - Stripe Receipt Number - Order Number and - Private Code safe.<br>Private Codes are automatically generated. We do not see them.</li>
+        <li>Once you download a video, it is yours to use.</li>
+        <li>Unused videos in your package do not expire. Use your ~Stripe Receipt Number to claim your remaining videos.</li>
       </ul>
-      <p>Do It Yourself, Motion Studio credits: 3 for $7.95 or 10 for $19.95 AUD (3 for $9.50 or 10 for $23.95 NZD). Credits do not expire.</p>
+      <hr class="wb-line">
+      <p><u>Motion Studio</u></p>
+      <ul>
+        <li>Do It Yourself.~With our Logo.<br>Unlimited free use, in line with our terms.</li>
+        <li>Do It Yourself.~Without our Logo.</li>
+        <li>Buy Credits. 1 Credit = 1 Video</li>
+        <li>Use your Stripe Receipt Number to claim your videos.</li>
+      </ul>
+      <p><u>Prices:</u><br>3 Credits~AUD $7.95 = 3 Videos.<br>3 Credits~NZD $9.50 = 3 Videos.</p>
+      <p>10 Credits~AUD $19.95 = 10 Videos.<br>10 Credits~NZD $19.95 = 10 Videos.</p>
+      <p>Credits do not expire.</p>
       </details>
     </div>
     <div class="secure">Payments are handled securely by Stripe. We never see your card details.</div>
