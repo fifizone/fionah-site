@@ -10,7 +10,7 @@ const STOP_MSG = "One or more of your images has been red flagged, so this order
 const REPLACE_MSG = "This image cannot be accepted. Please choose another image in its place.";
 const MAX_REFUSED = 3;   // a refused photo can be replaced; the 3rd refused photo stops the order (same rule as The Waitress)
 const BUSY_MSG = "We are very busy right now. Please try again in about an hour.";
-const WORDS_MSG = "Please change the words in the address or message. fionah does not accept rude, sexual or violent words.";
+const WORDS_MSG = "Please change the words in More Details or Add Message. fionah does not accept rude, sexual or violent words.";
 const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard 3 words)
 {
   const box = document.querySelector('.sendbox:not(.getbox)');
@@ -98,7 +98,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     };
     $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); fontUpd();
 
-    // letter counters (address 25)
+    // letter counters (More Details 40, Fi 21 Dec)
     box.querySelectorAll('input[data-lim]').forEach(inp => {
       const out = inp.parentElement.querySelector('.cnt[data-for="' + inp.id + '"]');
       const upd = () => { out.textContent = inp.value.length + ' / ' + inp.dataset.lim; };
@@ -174,8 +174,8 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     let logoSpot = 'Top Right';        // Fi, 18 Dec: the customer picks the spot (Top Right if they don't)
     let logoSize = 'Small';            // Small = the same size as the fionah.com mark (the start); Medium is bigger
     const SPOT_NOTES = {
-      'Bottom Left': 'If you add an address, it moves up so your logo fits underneath.',
-      'Bottom Middle': 'If you add an address, it moves up so your logo fits underneath.'
+      'Bottom Left': 'If you add More Details, they move up so your logo fits underneath.',
+      'Bottom Middle': 'If you add More Details, they move up so your logo fits underneath.'
     };
     const spotUpd = () => {
       box.querySelectorAll('#sbLogoSpot button').forEach(x => x.classList.toggle('on', x.dataset.v === logoSpot));
