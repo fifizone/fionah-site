@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
-<meta name="description" content="Turn your listing images into scroll-stopping videos, ready within 24 hours of sending your images, Sunday 12pm to Friday 5pm (Perth time). Order a done-for-you video, or try Motion Studio free on your device.">
+<meta name="description" content="Turn your listing images into scroll-stopping videos, ready within 24 hours of sending your images, Sunday 12pm to Friday 12pm (Perth time). Order a done-for-you video, or try Motion Studio free on your device.">
 <meta name="theme-color" content="#452EC1">
 <!-- Standard Favicons -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -416,6 +416,13 @@
   #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
   #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
   .wbl .t{margin-bottom:1.6cqw}
+  .wbl .pic{line-height:0;padding:1cqw 0}
+  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.5));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
+  .wbl u{text-decoration-thickness:.25cqw;text-underline-offset:.4cqw}
+  #wbLesson .wbl .ln{font-size:0 !important}   /* 21 Dec: no extra gaps between lines */
+  #wbLesson .wbl .ln span{line-height:1.3}
+  #wbLesson .wbl .ln u{font-size:inherit !important}
+  #wbLesson .wbl .l + .l{margin-top:1.2cqw}
       .wb-tray{display:none;position:absolute;left:8%;right:8%;bottom:-3.2cqw;height:1.6cqw;background:#A9B0BC;border-radius:.4cqw}
   .wb-tray i{position:absolute;bottom:100%;left:60%;width:6cqw;height:1cqw;background:#111014;border-radius:.5cqw}
   .wb-tray i.p{left:70%;background:#4B33C4}
@@ -437,6 +444,7 @@
     #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
     #wbLesson .wb-head{font-size:3.4cqw !important}
     .wbt-wrap{height:60%;top:auto;bottom:-6%;left:-5%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
+    .wbl .pic img{--pk:1}   /* 21 Dec: full-size pictures on phones */
   }
   @media (prefers-reduced-motion:reduce){.wbt .hand{transition:none !important}}
   .wb-more{margin-top:14px;color:#111014}
@@ -521,7 +529,7 @@
         <ul>
           <li>Choose Starter, Standard or Agent Pack, and pay.</li>
           <li>Send your images. We make your video and quality check it.</li>
-          <li>Collect your video within 24 hours of sending your images, Sunday 12pm to Friday 5pm (Perth time).</li>
+          <li>Collect your video within 24 hours of sending your images, Sunday 12pm to Friday 12pm (Perth time). Please see the Video Ready Timetable.</li>
         </ul>
         <a class="btn btn-main" href="#pricing">View Video Packages</a>
       </div>
@@ -541,18 +549,16 @@
       <div class="price"><h3>Agent Pack</h3><div class="amt">$75<small>AUD</small></div><ul><li>6 videos</li><li>1 minute 50 second videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide Screen and Mobile Ready views</li><li>Ready within 24 hours (please see the timetable below)</li></ul><a class="btn btn-main" href="https://buy.stripe.com/5kQbJ28MC4kw31i1el4AU07" target="_blank" rel="noopener">Buy Agent Pack</a></div>
     </div>
     <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
-      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard: ready in 24 hours, Sunday 12pm to Friday 5pm, Perth time; each video can be a different property; send images with your Emailed Stripe Receipt Number, for example #1234-5678; collect with your Order Number, for example 1001, and Private Code, for example FN-A1B2C3; downloaded videos are yours; unused videos and credits do not expire; keep your Receipt Number, Order Number and Private Code safe; no GST added, the checkout price is the full price; need it sooner, make it yourself in Motion Studio.">
+      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard. Video Ready, Perth time: the 24-hour timetable starts when your images are sent; Sunday 12pm to Friday 12pm, ready within 24 hours; images sent after Thursday 5pm and before Friday 12pm are ready by Friday 5pm; images sent after Friday 12pm, including weekends, are ready by Monday 12pm; public holidays, the next working day; need it sooner, use Motion Studio. Packages with more than one video: send images for one video at a time with your Emailed Stripe Receipt Number and Order Number; follow inputs 1 and 2; each video can be for a different property; after you agree to the Terms and send, you receive your Order Number and a Private Code, keep them safe to collect your video; unused videos do not expire; no GST is added.">
         <div class="wb-board">
           <div class="wb-head">How Our Packages Work</div>
-          <div class="wbl"><div class="ln t"><span>Ready In 24 Hours</span></div><div class="ln l"><span>Sunday 12pm to Friday 5pm, Perth time</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Different Homes</span></div><div class="ln l"><span>Each video can be a different property</span></div></div>
-          <div class="wbl"><div class="ln t"><span>One Video At A Time</span></div><div class="ln l"><span>Send images with your</span></div><div class="ln l"><span>Emailed Stripe Receipt Number</span></div><div class="ln l ex"><span>(for example #1234-5678)</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Collect Them All</span></div><div class="ln l"><span>With your Order Number</span></div><div class="ln l ex"><span>(for example 1001)</span></div><div class="ln l"><span>and Private Code</span></div><div class="ln l ex"><span>(for example FN-A1B2C3)</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Yours To Use</span></div><div class="ln l"><span>Downloaded videos are yours</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Never Expire</span></div><div class="ln l"><span>Unused videos and credits</span></div><div class="ln l"><span>do not expire</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Keep Them Safe</span></div><div class="ln l"><span>Keep your Receipt Number, Order Number</span></div><div class="ln l"><span>and Private Code safe</span></div><div class="ln l ex"><span>(we are not responsible if they get lost)</span></div></div>
-          <div class="wbl"><div class="ln t"><span>No GST Added</span></div><div class="ln l"><span>The checkout price is the full price</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Need It Sooner?</span></div><div class="ln l"><span>Make it yourself in Motion Studio</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span><u>Please Note:</u> The 24-hour timetable starts from the time your images are sent.</span></div><div class="ln l"><span>Sunday 12pm to Friday 12pm: Ready <u>within</u> 24 hours.</span></div><div class="ln l"><span>Images sent <u>after</u> Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span>All images sent <u>after</u> Friday 12pm (including weekends): Ready to collect by Monday 12pm.</span></div><div class="ln l"><span>Public holidays: Ready to collect the next working day.</span></div><div class="ln l"><span>If you need a video sooner, please use the Motion Studio, any time.</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div><div class="ln pic"><img src="img/board/thanks.webp" alt="Example: Emailed Stripe Receipt Number #1544-4774, Order Number #1002" style="--ph:34cqw" loading="eager"></div></div>
+          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Follow the inputs 1 and 2.</span></div><div class="ln pic"><img src="img/board/step1.webp" alt="Step 1, Add Your Images: Take Photos or Choose Images" style="--ph:15cqw" loading="eager"></div></div>
+          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln pic"><img src="img/board/step2.webp" alt="Step 2, Video Choices: font, property address and message" style="--ph:26cqw" loading="eager"></div><div class="ln l"><span>Each video can be for a different property.</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Once you are happy and have agreed to Our Terms, send your images. You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Example: Order Number #1002, Private Code FN-ABCDEF" style="--ph:11cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
+          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Unused videos in your package do not expire.</span></div><div class="ln l"><span>No GST is added. The price you see at checkout is the full price.</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
         <div class="wbt-wrap">
@@ -561,17 +567,11 @@
       </div>
       <div class="wb-bar"><div class="wb-dots"></div><button type="button" class="wb-play" aria-label="Pause">Pause</button></div>
       <details class="wb-more"><summary>Read The Full Details</summary>
-      <p>All packages: We make each video for you and quality check it.</p><p>Video Ready Turnaround Times (Perth Time, AWST):</p><ul><li>Ready within 24 hours of sending your images, Sunday 12pm to Friday 5pm (Perth time).</li><li><strong>Please note:</strong> Images sent between Thursday 5pm and Friday 12pm will be ready by Friday 5pm.</li><li>Images sent after Friday 12pm or over the weekend are ready by Monday 12pm.</li><li>Public holidays: the next working day.</li></ul><p>If you need a video sooner, you can make it yourself in Motion Studio, at any time.</p>
-      <p>Packages with more than one video:</p>
+      <p>All packages: We make each video for you and quality check it.</p>
       <ul>
-        <li>Each video can be for a different property.</li>
-        <li>Send the images for one video at a time, using your Emailed Stripe Receipt Number.</li>
-        <li>Your Order Number and Private Code collect all the videos in your package.</li>
         <li>Once you download a video, it is yours to use. We are not responsible for third party restrictions.</li>
-        <li>Unused videos in your package do not expire.</li>
-        <li>Please keep your Emailed Stripe Receipt Number, Order Number and Private Code safe. We are not responsible if they are lost.</li>
+        <li>Please keep your Emailed Stripe Receipt Number safe too. We are not responsible if your numbers or code are lost.</li>
       </ul>
-      <p>No GST is added. The price you see at checkout is the full price.</p>
       <p>Do It Yourself, Motion Studio credits: 3 for $7.95 or 10 for $19.95 AUD (3 for $9.50 or 10 for $23.95 NZD). Credits do not expire.</p>
       </details>
     </div>
@@ -623,7 +623,7 @@
           <li>Once you are happy with your selection, tap Send.</li>
           <li>You will receive a Private Code. Use this code to collect your video when it is ready.</li></ul></li>
         <li><b>Collect Your Video</b><ul>
-          <li>Your video is ready within 24 hours of sending your images, Sunday 12pm to Friday 5pm (Perth time).</li>
+          <li>Your video is ready within 24 hours of sending your images, Sunday 12pm to Friday 12pm (Perth time). Please see the Video Ready Timetable.</li>
           <li>Keep your Order Number and Private Code safe. You will need both to collect your video.</li>
           <li>Open the <a href="get.html">Collect My Video</a> page.</li>
           <li>Enter your Order Number and Private Code, then tap Find My Order.</li>
@@ -659,7 +659,7 @@
             <li>Order Number, for example 1001: On screen after you pay, and after you send your images. You use it to collect your video.</li>
             <li>Private Code: On screen after you send your first images. You use it with your Order Number to collect your video. Please keep it safe.</li>
           </ul></details>
-        <details><summary>When will my video be ready?</summary><p>Packages: Video Ready Turnaround Times (Perth Time, AWST):</p><ul><li>Ready within 24 hours of sending your images, Sunday 12pm to Friday 5pm (Perth time).</li><li><strong>Please note:</strong> Images sent between Thursday 5pm and Friday 12pm will be ready by Friday 5pm.</li><li>Images sent after Friday 12pm or over the weekend are ready by Monday 12pm.</li><li>Public holidays: the next working day.</li></ul><p>If you need a video sooner, you can make it yourself in Motion Studio, at any time. Motion Studio: Your video is made on your device, with no waiting for us.</p></details>
+        <details><summary>When will my video be ready?</summary><p>Packages:</p><p>Video Ready Timetable (Perth Time, AWST):</p><ul><li>The 24-hour timetable starts from the time your images are sent.</li><li>Sunday 12pm to Friday 12pm: Ready within 24 hours.</li><li>Images sent after Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</li><li>All images sent after Friday 12pm (including weekends): Ready to collect by Monday 12pm.</li><li>Public holidays: Ready to collect the next working day.</li></ul><p>If you need a video sooner, please use the Motion Studio, any time. Motion Studio: Your video is made on your device, with no waiting for us.</p></details>
         <details><summary>How do I use my credits on another device?</summary><ul><li>Open Motion Studio on the new device.</li><li>Tap Restore My Credits, just under the top tile.</li><li>Enter your Emailed Stripe Receipt Number, for example #1234-5678.</li><li>Your credits are ready to use.</li></ul></details>
         <details><summary>Is the music OK to use?</summary><p>Yes. Fionah Music is made with a paid music licence that allows commercial use, so you can use your video in your property listings and social media posts.</p><p>In Motion Studio:</p><ul><li>Free Videos: Choose from 5 audio options from Fionah Music samples.</li><li>No Icon Credit Videos: Choose from 16 audio options from Fionah Music clips.</li></ul><p>In Video Packages:</p><ul><li>Package Videos: Choose from 16 audio options from Fionah Music clips for each video.</li></ul><p>Music: Only Fionah Music can be added to videos made inside the Motion Studio. We are not liable for music added outside fionah.com.</p></details>
         <details><summary>I bought credits. Does the icon come off my old videos?</summary><ul><li>No. The icon is part of a video once it is made.</li><li>To get a video without the icon, make it again and choose No Icon (1 Credit) before you tap Make Video.</li><li>Saving the same finished video again does not use another credit.</li></ul></details>
