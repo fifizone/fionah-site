@@ -3,7 +3,6 @@
 <head>
 <base href="/">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preload" href="fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
 <!-- Safety notes for browsers (Fi, 18 Dec): which websites this page may use, and no page addresses sent to other sites. GitHub Pages cannot send real security headers, so these live in the page. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com; frame-src https://drive.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com; upgrade-insecure-requests">
@@ -404,13 +403,12 @@
 
   /* "How Our Packages Work" whiteboard lesson (Fi, 3 Dec): a cartoon teacher (made in Higgsfield Unlimited mode, 0 credits)
      writes each instruction in black and purple marker, turns to the class for 8 seconds, turns back, wipes the board, writes the next one */
-  @font-face{font-family:'Permanent Marker';src:url('fonts/permanent-marker.woff2') format('woff2');font-display:swap}
   :root{--wb-accent:#1E8C7E}
   [data-look="purple"]{--wb-accent:#4B33C4}
   .wb{max-width:520px;margin-left:auto;margin-right:auto;background:#FFFFFF;color:#111014;border:2px solid #111014;border-radius:14px;padding:10px;box-shadow:6px 6px 0 rgba(17,16,20,.12)}
   .wb-stage{cursor:default;-webkit-user-select:none;user-select:none;position:relative;aspect-ratio:2/1;background:#B9BFC9;border-radius:10px;overflow:hidden;container-type:inline-size}
   .wb-board{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(135deg,#FFFFFF 0%,#F7F8F8 60%,#EEF0F1 100%);border:1.2cqw solid #B9BFC9;border-radius:.8cqw;box-shadow:inset 0 0 0 .25cqw #E3E6EA,0 1cqw 2cqw rgba(0,0,0,.15)}
-  #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:'Permanent Marker',Arial,sans-serif;font-size:1.9cqw !important;color:#6B7384;letter-spacing:.03em}
+  #wbLesson .wb-head{position:absolute;top:4%;right:5%;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;font-size:2.2cqw !important;color:#6B7384}   /* 21 Dec (Fi): heading in Arial */
   .wbl{position:absolute;left:38%;right:4%;top:13%;bottom:30.5%;display:flex;flex-direction:column;justify-content:center;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;line-height:1.15;text-align:center}   /* 4 Dec (Fi): message in the middle of the board, ending at her open hand level; long lines go onto new lines */   /* 4 Dec (Fi): messages in Arial, she stands on the left */
   .wbl .ln{white-space:normal;text-wrap:balance}
   .wbl .ln span{display:inline;padding:0}
@@ -420,7 +418,7 @@
   .wbl .t{margin-bottom:1.6cqw}
   @media (min-width:900px){.wb{max-width:860px}}   /* 21 Dec (Fi): bigger whiteboard on computers so the form pictures can be read */
   .wbl .pic{line-height:0;padding:1cqw 0}
-  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.4));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
+  .wbl .pic img{display:block;margin:0 auto;height:min(calc(var(--ph) * .3), 19cqw);width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
   .wbl[data-tag]::before{content:attr(data-tag);position:absolute;top:-5.6cqw;left:-1cqw;font-family:Arial,Arimo,Helvetica,sans-serif;font-size:3.4cqw;font-weight:700;color:#4B33C4}   /* 21 Dec (Fi): Start / Step 1, 2, 3… in the top left corner, in Arial */
   .wbl u{text-decoration-thickness:.25cqw;text-underline-offset:.4cqw}
   #wbLesson .wbl .ln{font-size:0 !important}   /* 21 Dec: no extra gaps between lines */
@@ -443,12 +441,12 @@
   .wb-dots i.on{background:var(--wb-accent)}
   .wb-play{font:inherit;font-weight:700;background:#FFFFFF;color:#111014;border:1.5px solid #111014;border-radius:8px;padding:6px 14px;cursor:pointer}
   @media (max-width:560px){
-    .wb-stage{aspect-ratio:1/1}   /* 4 Dec (Fi): less white space */
-    .wbl{left:19%;right:4%;top:11%;bottom:15.6%}   /* beside her head, never over it */
-    #wbLesson .wbl .t span{font-size:calc(7cqw * var(--fit,1)) !important}#wbLesson .wbl .l span{font-size:calc(5cqw * var(--fit,1)) !important}#wbLesson .wbl .ex span{font-size:calc(4.2cqw * var(--fit,1)) !important}
-    #wbLesson .wb-head{font-size:3.4cqw !important}
-    .wbt-wrap{height:60%;top:auto;bottom:-6%;left:-5%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
-    .wbl .pic img{--pk:1}   /* 21 Dec: full-size pictures on phones */
+    .wb-stage{aspect-ratio:3/4}   /* 21 Dec (Fi): taller board on phones so the words can be the same size as the page */
+    .wbl{left:19%;right:4%;top:8.25%;bottom:11.7%}   /* beside her head, never over it */
+    #wbLesson .wbl .t span{font-size:20px !important}#wbLesson .wbl .l span{font-size:16px !important}#wbLesson .wbl .ex span{font-size:16px !important}   /* 21 Dec (Fi): same size as the words on the pages */
+    #wbLesson .wb-head{font-size:4cqw !important}
+    .wbt-wrap{height:45%;top:auto;bottom:-4.5%;left:-5%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
+    .wbl .pic img{width:100%;height:auto;max-height:var(--ph);object-fit:contain;box-shadow:none}   /* 21 Dec (Fi): pictures as wide as the words on phones, so the form is as easy to read as possible */
     .wbl[data-tag]::before{top:-8.5cqw;left:-15cqw;font-size:6cqw}
   }
   @media (prefers-reduced-motion:reduce){.wbt .hand{transition:none !important}}
@@ -560,14 +558,14 @@
           <div class="wb-head">How Our Packages Work</div>
           <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span><u>Please Note:</u> The 24-hour timetable starts from the time your images are sent.</span></div><div class="ln l"><span>Sunday 12pm to Friday 12pm: Ready <u>within</u> 24 hours.</span></div><div class="ln l"><span>Images sent <u>after</u> Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</span></div></div>
           <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span>All images sent <u>after</u> Friday 12pm (including weekends): Ready to collect by Monday 12pm.</span></div><div class="ln l"><span>Public holidays: Ready to collect the next working day.</span></div><div class="ln l"><span>If you need a video sooner, please use the Motion Studio, any time.</span></div></div>
-          <div class="wbl" data-tag="Start"><div class="ln pic"><img src="img/board/start-thanks.webp" alt="Thank you. Payment accepted. Emailed Stripe Receipt Number #1544-4774. Order Number #1002." style="--ph:52cqw" loading="eager"></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div></div>
-          <div class="wbl" data-tag="Step 1"><div class="ln pic"><img src="img/board/step1.webp" alt="1, Add Your Images: Take Photos or Choose Images. Warning, and tips: original images work best, send your images in the order you would like them to appear. Add up to 12 images." style="--ph:70cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 2"><div class="ln pic"><img src="img/board/step2-words.webp" alt="2, Video Choices: font for the address, property address, add message" style="--ph:70cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 3"><div class="ln pic"><img src="img/board/step2-style.webp" alt="Video length, video style and video shape" style="--ph:70cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 4"><div class="ln pic"><img src="img/board/step2-logo.webp" alt="Your logo: Add Your Logo" style="--ph:44cqw" loading="eager"></div><div class="ln l"><span>Each video can be for a different property.</span></div></div>
-          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp" alt="Choose Fionah Music" style="--ph:70cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 6"><div class="ln pic"><img src="img/board/step2-music2.webp" alt="More Fionah Music, I agree to the Terms, and Send" style="--ph:58cqw" loading="eager"></div><div class="ln l"><span>Once you are happy and have agreed to Our Terms, send your images.</span></div></div>
-          <div class="wbl" data-tag="Step 7"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Order Number #1002, Private Code FN-ABCDEF" style="--ph:18cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
+          <div class="wbl" data-tag="Start"><div class="ln pic"><img src="img/board/start-thanks.webp" alt="Thank you. Payment accepted. Emailed Stripe Receipt Number #1544-4774. Order Number #1002." style="--ph:70cqw" loading="eager"></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div></div>
+          <div class="wbl" data-tag="Step 1"><div class="ln pic"><img src="img/board/step1.webp" alt="1, Add Your Images: Take Photos or Choose Images. Warning, and tips: original images work best, send your images in the order you would like them to appear. Add up to 12 images." style="--ph:98cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 2"><div class="ln pic"><img src="img/board/step2-words.webp" alt="2, Video Choices: font for the address, property address, add message" style="--ph:104cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 3"><div class="ln pic"><img src="img/board/step2-style.webp" alt="Video length, video style and video shape" style="--ph:104cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 4"><div class="ln pic"><img src="img/board/step2-logo.webp" alt="Your logo: Add Your Logo" style="--ph:70cqw" loading="eager"></div><div class="ln l"><span>Each video can be for a different property.</span></div></div>
+          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp" alt="Choose Fionah Music" style="--ph:104cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 6"><div class="ln pic"><img src="img/board/step2-music2.webp" alt="More Fionah Music, I agree to the Terms, and Send" style="--ph:78cqw" loading="eager"></div><div class="ln l"><span>Once you are happy and have agreed to Our Terms, send your images.</span></div></div>
+          <div class="wbl" data-tag="Step 7"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Order Number #1002, Private Code FN-ABCDEF" style="--ph:30cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
         <div class="wbt-wrap">
