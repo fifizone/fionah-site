@@ -416,8 +416,9 @@
   #wbLesson .wbl .l span{font-size:calc(3.6cqw * var(--fit,1)) !important;color:#111014}
   #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
   .wbl .t{margin-bottom:1.6cqw}
+  @media (min-width:900px){.wb{max-width:860px}}   /* 21 Dec (Fi): bigger whiteboard on computers so the form pictures can be read */
   .wbl .pic{line-height:0;padding:1cqw 0}
-  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.36));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
+  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.4));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
   .wbl[data-tag]::before{content:attr(data-tag);position:absolute;top:-5.6cqw;left:-1cqw;font-family:Arial,Arimo,Helvetica,sans-serif;font-size:3.4cqw;font-weight:700;color:#4B33C4}   /* 21 Dec (Fi): Start / Step 1, 2, 3… in the top left corner, in Arial */
   .wbl u{text-decoration-thickness:.25cqw;text-underline-offset:.4cqw}
   #wbLesson .wbl .ln{font-size:0 !important}   /* 21 Dec: no extra gaps between lines */
