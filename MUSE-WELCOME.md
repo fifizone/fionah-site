@@ -9,7 +9,7 @@ fionah is a small business run by Fiona (Fi) in Perth, Western Australia. It tur
 There are two ways to use it:
 
 - **Motion Studio (free, do-it-yourself):** a video maker that runs on the visitor's own device. Free videos show a small fionah.com icon. Credits (bought through Stripe) make videos without the icon.
-- **Done-for-you packages:** customers buy a Starter, Standard or Agent Pack, send their images, and collect finished videos (Wide and Phone shapes) within 24 hours, Monday to Friday.
+- **Done-for-you packages:** customers buy a Starter, Standard or Agent Pack, send their images, and collect finished videos (Wide Screen and Mobile Ready views) within 24 hours of sending their images, Sunday 12pm to Friday 12pm Perth time (images sent after Thursday 5pm and before Friday 12pm are ready by Friday 5pm; after Friday 12pm, including weekends, by Monday 12pm; public holidays, the next working day).
 
 ## What lives in this repository
 
