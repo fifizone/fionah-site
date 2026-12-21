@@ -417,7 +417,8 @@
   #wbLesson .wbl .ex span{font-size:calc(3cqw * var(--fit,1)) !important;color:#4B33C4;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:.02em}   /* clear letters so 1 and I cannot be mixed up */   /* examples in brackets, in purple marker */
   .wbl .t{margin-bottom:1.6cqw}
   .wbl .pic{line-height:0;padding:1cqw 0}
-  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.5));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
+  .wbl .pic img{display:block;margin:0 auto;height:calc(var(--ph) * var(--pk,.36));width:auto;max-width:100%;border-radius:.8cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}   /* 21 Dec (Fi): pictures of the real pages on the boards */
+  .wbl[data-tag]::before{content:attr(data-tag);position:absolute;top:-5.6cqw;left:-1cqw;font-family:'Permanent Marker',Arial,sans-serif;font-size:3.4cqw;font-weight:400;color:#4B33C4;letter-spacing:.03em}   /* 21 Dec (Fi): Start / Next in the top left corner */
   .wbl u{text-decoration-thickness:.25cqw;text-underline-offset:.4cqw}
   #wbLesson .wbl .ln{font-size:0 !important}   /* 21 Dec: no extra gaps between lines */
   #wbLesson .wbl .ln span{line-height:1.3}
@@ -445,6 +446,7 @@
     #wbLesson .wb-head{font-size:3.4cqw !important}
     .wbt-wrap{height:60%;top:auto;bottom:-6%;left:-5%}   /* 4 Dec (Fi): phones: she stands bottom left, below the words */
     .wbl .pic img{--pk:1}   /* 21 Dec: full-size pictures on phones */
+    .wbl[data-tag]::before{top:-8.5cqw;left:-15cqw;font-size:6cqw}
   }
   @media (prefers-reduced-motion:reduce){.wbt .hand{transition:none !important}}
   .wb-more{margin-top:14px;color:#111014}
@@ -555,11 +557,16 @@
           <div class="wb-head">How Our Packages Work</div>
           <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span><u>Please Note:</u> The 24-hour timetable starts from the time your images are sent.</span></div><div class="ln l"><span>Sunday 12pm to Friday 12pm: Ready <u>within</u> 24 hours.</span></div><div class="ln l"><span>Images sent <u>after</u> Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</span></div></div>
           <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span>All images sent <u>after</u> Friday 12pm (including weekends): Ready to collect by Monday 12pm.</span></div><div class="ln l"><span>Public holidays: Ready to collect the next working day.</span></div><div class="ln l"><span>If you need a video sooner, please use the Motion Studio, any time.</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div><div class="ln pic"><img src="img/board/thanks.webp" alt="Example: Emailed Stripe Receipt Number #1544-4774, Order Number #1002" style="--ph:34cqw" loading="eager"></div></div>
-          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Follow the inputs 1 and 2.</span></div><div class="ln pic"><img src="img/board/step1.webp" alt="Step 1, Add Your Images: Take Photos or Choose Images" style="--ph:15cqw" loading="eager"></div></div>
-          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln pic"><img src="img/board/step2.webp" alt="Step 2, Video Choices: font, property address and message" style="--ph:26cqw" loading="eager"></div><div class="ln l"><span>Each video can be for a different property.</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Once you are happy and have agreed to Our Terms, send your images. You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Example: Order Number #1002, Private Code FN-ABCDEF" style="--ph:11cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
-          <div class="wbl"><div class="ln t"><span>Packages with more than one video:</span></div><div class="ln l"><span>Unused videos in your package do not expire.</span></div><div class="ln l"><span>No GST is added. The price you see at checkout is the full price.</span></div></div>
+          <div class="wbl" data-tag="Start"><div class="ln pic"><img src="img/board/start-thanks.webp" alt="Thank you. Payment accepted. Emailed Stripe Receipt Number #1544-4774. Order Number #1002." style="--ph:52cqw" loading="eager"></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln l"><span>Follow the inputs 1 and 2.</span></div><div class="ln pic"><img src="img/board/step1-buttons.webp" alt="1, Add Your Images: Take Photos or Choose Images" style="--ph:30cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln pic"><img src="img/board/step1-tips.webp" alt="Warning, and tips: original images work best, send your images in the order you would like them to appear. Add up to 12 images." style="--ph:66cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln pic"><img src="img/board/step2-words.webp" alt="2, Video Choices: font for the address, property address, add message" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln pic"><img src="img/board/step2-style.webp" alt="Video length, video style and video shape" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln pic"><img src="img/board/step2-logo.webp" alt="Your logo: Add Your Logo" style="--ph:44cqw" loading="eager"></div><div class="ln l"><span>Each video can be for a different property.</span></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln pic"><img src="img/board/step2-music1.webp" alt="Choose Fionah Music" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln pic"><img src="img/board/step2-music2.webp" alt="More Fionah Music, I agree to the Terms, and Send" style="--ph:58cqw" loading="eager"></div><div class="ln l"><span>Once you are happy and have agreed to Our Terms, send your images.</span></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Order Number #1002, Private Code FN-ABCDEF" style="--ph:18cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
+          <div class="wbl" data-tag="Next"><div class="ln l"><span>Unused videos in your package do not expire.</span></div><div class="ln l"><span>No GST is added. The price you see at checkout is the full price.</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
         <div class="wbt-wrap">
@@ -807,7 +814,7 @@ document.querySelectorAll('#who .whobtn').forEach(function (b) {
     for (let n = 0; n < 12; n++) {
       ls.forEach(l => l.style.setProperty('--fit', f.toFixed(3)));
       const over = ls.some(l => { const was = l.style.display; l.style.display = '';
-        const r = l.getBoundingClientRect(), h = [...l.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + (parseFloat(getComputedStyle(l.querySelector('.t')).marginBottom) || 0);
+        const r = l.getBoundingClientRect(), h = [...l.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0) + (l.querySelector('.t') ? parseFloat(getComputedStyle(l.querySelector('.t')).marginBottom) || 0 : 0);
         l.style.display = was; return h > r.height; });
       if (!over) break; f *= 0.94;
     }
