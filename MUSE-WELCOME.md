@@ -56,7 +56,7 @@ Fi is not a tech person. Explain everything in simple, friendly words, with simp
 - Main action buttons are all the same size (240 × 78).
 - The pointer finger shows only on things that really click.
 - One tap should open and play at the same time (for example, tapping a song picks it and plays it).
-- Music in Motion Studio: only Fionah Music. Never add a way for users to upload their own songs.
+- Music in Motion Studio: only Muszart Music. Never add a way for users to upload their own songs.
 
 ## If you are unsure
 
