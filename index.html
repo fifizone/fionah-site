@@ -433,6 +433,19 @@
   .wbt.on{opacity:1}
   .wbt-tap .hand{transform-origin:56% 59.1%;transition:transform .35s ease-in-out}   /* she taps the board with her marker, then lowers her hand */
   .wbt-tap.up .hand{transform:rotate(28deg)}
+  /* 22 Dec (Fi, cube rule): on computers the board is taller and every step sits in the same size frame, in the same spot, with bigger pictures. Phones keep their own layout. */
+  @media (min-width:561px){
+    .wb-stage{aspect-ratio:4/3}
+    .wbt-wrap{height:79%;top:auto;bottom:-8%}
+    .wbl{bottom:14%}
+    .wbl[data-tag]{left:38%;right:auto;width:56%;top:12%;bottom:4%;box-sizing:border-box;background:#FFFFFF;border:.25cqw solid var(--wb-accent);border-radius:1cqw;padding:1.2cqw;box-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.15)}
+    .wbl[data-tag]::before{top:-6.6cqw;left:0}
+    .wbl[data-tag] .pic{padding:0}
+    .wbl[data-tag] .pic img{width:auto;height:auto;max-width:100%;max-height:57cqw;box-shadow:none}
+    .wbl[data-tag]:has(.l) .pic img{max-height:47cqw}
+    #wbLesson .wbl[data-tag] .l span{font-size:2.6cqw !important}
+    #wbLesson .wbl[data-tag] .pic + .l,#wbLesson .wbl[data-tag] .l + .pic{margin-top:1.6cqw}
+  }
   .wb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
   .wb-dots{display:flex;gap:6px;flex-wrap:wrap}
   .wb-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--wb-accent);display:block}
@@ -486,7 +499,7 @@
       <h1>Turn Your Property Images Into Ready&#8209;To&#8209;Share Videos</h1>
       <p class="lead">A smooth 1080p video with gentle movement and soft fades.</p>
       <p class="lead lead2">All Package Videos include two versions:</p>
-      <ul class="leadlist"><li>Wide for property listings.</li><li>Phone for social media.</li></ul>
+      <ul class="leadlist"><li>Wide for property listings.</li><li>Mobile Ready for social media.</li></ul>
       <div class="ctas ctas-stack">
         <a class="btn btn-main" href="app/">Make Your Own Video Now</a>
         <a class="btn btn-main" href="#pricing">View Video Packages</a>
@@ -551,19 +564,19 @@
       <div class="price"><h3>Agent Pack</h3><div class="amt">$75<small>AUD</small></div><ul><li>6 videos</li><li>1 minute 50 second videos</li><li>Up to 15 images per video</li><li>Optional music</li><li>Wide Screen and Mobile Ready views</li><li>Ready within 24 hours (please see the timetable below)</li></ul><a class="btn btn-main" href="https://buy.stripe.com/5kQbJ28MC4kw31i1el4AU07" target="_blank" rel="noopener">Buy Agent Pack</a></div>
     </div>
     <div class="pnote wb" id="wbLesson" aria-label="How our packages work">
-      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard. Video Ready, Perth time: the 24-hour timetable starts when your images are sent; Sunday 12pm to Friday 12pm, ready within 24 hours; images sent after Thursday 5pm and before Friday 12pm are ready by Friday 5pm; images sent after Friday 12pm, including weekends, are ready by Monday 12pm; public holidays, the next working day; need it sooner, use Motion Studio. Then, step by step, pictures of the real form: Start, the Thank You page with your Emailed Stripe Receipt Number and Order Number; Step 1, add your images; Step 2, font, address and message; Step 3, length, style and shape; Step 4, your logo, and Steps 5 and 6, choose Muszart Music, agree to the Terms and send; Step 7, you receive your Order Number and a Private Code, keep them safe to collect your video.">
+      <div class="wb-stage" role="img" aria-label="A teacher explains how our packages work on a whiteboard. Video Ready, Perth time: the 24-hour timetable starts when your images are sent; Sunday 12pm to Friday 12pm, ready within 24 hours; images sent after Thursday 5pm and before Friday 12pm are ready by Friday 5pm; images sent after Friday 12pm, including weekends, are ready by Monday 12pm; public holidays, the next working day; need it sooner, use Motion Studio. Then, step by step, pictures of the real form: Start, the Thank You page with your Emailed Stripe Receipt Number and Order Number; Step 1, add your images; Step 2, font, details and message; Step 3, length, style and shape; Step 4, your logo; Step 5, choose Muszart Music; Step 6, agree to the Terms and send; Step 7, you receive your Order Number and a Private Code, keep them safe to collect your video.">
         <div class="wb-board">
           <div class="wb-head">How Our Packages Work</div>
           <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span><u>Please Note:</u> The 24-hour timetable starts from the time your images are sent.</span></div><div class="ln l"><span>Sunday 12pm to Friday 12pm: Ready <u>within</u> 24 hours.</span></div><div class="ln l"><span>Images sent <u>after</u> Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</span></div></div>
           <div class="wbl"><div class="ln t"><span>Video Ready: Perth AWST:</span></div><div class="ln l"><span>All images sent <u>after</u> Friday 12pm (including weekends): Ready to collect by Monday 12pm.</span></div><div class="ln l"><span>Public holidays: Ready to collect the next working day.</span></div><div class="ln l"><span>If you need a video sooner, please use the Motion Studio, any time.</span></div></div>
-          <div class="wbl" data-tag="Start"><div class="ln pic"><img src="img/board/start-thanks.webp" alt="Thank you. Payment accepted. Emailed Stripe Receipt Number #1544-4774. Order Number #1002." style="--ph:70cqw" loading="eager"></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number and Order Number.</span></div></div>
-          <div class="wbl" data-tag="Step 1"><div class="ln pic"><img src="img/board/step1.webp" alt="1, Add Your Images: Take Photos or Choose Images. Warning, and tips: original images work best, send your images in the order you would like them to appear. Add up to 12 images." style="--ph:98cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 2"><div class="ln pic"><img src="img/board/step2-words.webp" alt="2, Video Choices: Choose Your Font, More Details, Add Message" style="--ph:104cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 3"><div class="ln pic"><img src="img/board/step2-style.webp" alt="Video length, video style and video shape" style="--ph:104cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 4"><div class="ln pic"><img src="img/board/step2-logo.webp" alt="Your logo: Add Your Logo" style="--ph:70cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp" alt="Choose Muszart Music: numbered rows" style="--ph:98cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 6"><div class="ln pic"><img src="img/board/step2-music2.webp" alt="More Muszart Music, I agree to the Terms, and Send" style="--ph:78cqw" loading="eager"></div><div class="ln l"><span>When you are happy and have agreed to Our Terms, send your images.</span></div></div>
-          <div class="wbl" data-tag="Step 7"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp" alt="Order Number #1002, Private Code FN-ABCDEF" style="--ph:30cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
+          <div class="wbl" data-tag="Start"><div class="ln pic"><img src="img/board/start-thanks.webp?v=22b" alt="Thank you. Payment accepted. Emailed Stripe Receipt Number #1234-5678. Order Number #1001." style="--ph:70cqw" loading="eager"></div><div class="ln l"><span>Send your images for one video at a time with your Emailed Stripe Receipt Number.</span></div></div>
+          <div class="wbl" data-tag="Step 1"><div class="ln pic"><img src="img/board/step1.webp?v=22b" alt="1, Add Your Images: Take Photos or Choose Images. Warning, and tips: original images work best, send your images in the order you would like them to appear. The number of images depends on your package." style="--ph:98cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 2"><div class="ln pic"><img src="img/board/step2-words.webp?v=22b" alt="2, Video Choices: Choose Your Font, More Details, Add Message" style="--ph:104cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 3"><div class="ln pic"><img src="img/board/step2-style.webp?v=22b" alt="3, Length, Style And Shape" style="--ph:104cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 4"><div class="ln pic"><img src="img/board/step2-logo.webp?v=22b" alt="4, Your Logo: Add Your Logo" style="--ph:70cqw" loading="eager"></div></div>
+          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp?v=22b" alt="5, Choose Muszart Music: numbered rows" style="--ph:86cqw" loading="eager"></div><div class="ln l"><span>Choose from 16 Muszart Music clips, or No Music.</span></div></div>
+          <div class="wbl" data-tag="Step 6"><div class="ln pic"><img src="img/board/step2-music2.webp?v=22b" alt="6, Agree And Send: I agree to the Terms, and Send" style="--ph:78cqw" loading="eager"></div><div class="ln l"><span>When you are happy and have agreed to Our Terms, send your images.</span></div></div>
+          <div class="wbl" data-tag="Step 7"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp?v=22b" alt="Order Number #1001, Private Code FN-ABCDEF" style="--ph:30cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
         </div>
         <div class="wbt-wrap">
@@ -583,8 +596,8 @@
       <hr class="wb-line">
       <p><u>Motion Studio</u></p>
       <ul>
-        <li>Do It Yourself.~With our Logo.<br>Unlimited free use, in line with our terms.</li>
-        <li>Do It Yourself.~Without our Logo.</li>
+        <li>Do It Yourself.~With our Icon.<br>Unlimited free use, in line with our terms.</li>
+        <li>Do It Yourself.~Without our Icon.</li>
         <li>Buy Credits. 1 Credit = 1 Video</li>
         <li>Use your Emailed Stripe Receipt Number to claim your videos.</li>
       </ul>
@@ -607,7 +620,7 @@
     <div class="faq whobox" id="whoFor" hidden>
         <p>For busy people who want a beautiful property video, with no video skills needed and no software to learn.</p>
         <ul>
-          <li><b>Real estate agents:</b> A video for every listing. The Agent Pack gives you 6 videos, each one for a different property, in Wide for listing websites and Phone for Reels.</li>
+          <li><b>Real estate agents:</b> A video for every listing. The Agent Pack gives you 6 videos, each one for a different property, in Wide for listing websites and Mobile Ready for Reels.</li>
           <li><b>Private sellers and landlords:</b> Help your home stand out when you sell or rent it. The Starter Pack gives you 1 video.</li>
           <li><b>Property managers and builders:</b> Show rentals, new builds and renovations.</li>
           <li><b>Available to Anyone:</b> Motion Studio offers a free use and paid service, in line with our Terms. (fair use applies)</li>

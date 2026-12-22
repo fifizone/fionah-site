@@ -247,7 +247,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         const i = Number(b.dataset.i), k = i + Number(b.dataset.d); [photos[i], photos[k]] = [photos[k], photos[i]]; draw();
       }));
       $('.ordnote').style.display = photos.length > 1 ? 'block' : 'none';
-      $('.count').textContent = photos.length > MAX ? `${photos.length} images added` : photos.length ? `${photos.length} of ${MAX} images added` : `Add up to ${MAX} images`;
+      $('.count').textContent = photos.length > MAX ? `${photos.length} images added` : photos.length ? (pick.len ? `${photos.length} of ${MAX} images added` : `${photos.length} image${photos.length === 1 ? '' : 's'} added`) : pick.len ? `Add up to ${MAX} images` : 'The number of images depends on your package';
       // 17 Dec (Fi): gentle message when the chosen length allows fewer images than were added (nothing is removed for them)
       const lw = $('.lenwarn');
       if (lw) { const over = pick.len && photos.length > MAX; lw.hidden = !over; if (over) lw.textContent = `${pick.len.replace('sec', 'Sec').replace('min', 'Min')} allows up to ${MAX} images. Please remove ${photos.length - MAX} image${photos.length - MAX === 1 ? '' : 's'} or choose a longer video.`; }
