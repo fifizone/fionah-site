@@ -274,6 +274,8 @@
   #songPick.songrows button.on{background:#E9EAEC !important;font-weight:700 !important;outline:none}
   #songPick.songrows button:focus-visible{outline:2px solid #1E8C7E;outline-offset:-2px}
   #songPick.songrows .songbar{height:3px !important;opacity:.45}
+  #songPick .songhead{font-size:12px !important;font-weight:700;color:#5E5E5E;background:#F6F7F8;padding:6px 12px;border-top:1px solid #EEF0F2}
+  .choosetile .pt-lab small{display:block;font-size:12px !important;font-weight:400;margin-top:3px}
   #songPick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}   /* 3 Dec (Fi): small time line in the playing song's button, shrinks as the music plays */
   #musicRule{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:var(--r);background:var(--field);color:var(--text);border:1.5px solid var(--line,#E4E2EC);line-height:1.5;text-align:left}
   #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
@@ -937,10 +939,12 @@
     const box = $('songPick'); if (!box) return;
     let paidOk = false, n = 0;
     try { paidOk = noIcon() || credits() > 0; n = credits(); } catch (e) {}   // 22 Dec: credit holders choose after the preview, so they see all 16
-    const list = paidOk ? FM.paid : FM.free;
+    const list = paidOk ? FM.free.concat(FM.paid) : FM.free;   // 22 Dec (Fi): credit holders see both groups, so a free video is always possible
     if (songNow && !list.some(x => x.src === songNow.src)) clearSong();   // a credit slice cannot stay on a free video
     box.innerHTML = `<button type="button" data-i="-1" class="${songNow ? '' : 'on'}">No Music</button>` +
-      list.map((x, i) => { const here = songNow && songNow.src === x.src; return `<button type="button" data-i="${i}" class="${here ? 'on' : ''}" aria-pressed="${here}" aria-label="${i + 1}. ${x.name}"><span class="sn">${i + 1}.</span> ${here && clipRaf ? '■ ' : ''}${here ? x.name : short3(x.name)}${here && clipRaf ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
+      list.map((x, i) => { const here = songNow && songNow.src === x.src; const head = paidOk && i === 0 ? '<div class="songhead">Free Samples · Every Video</div>' : paidOk && i === FM.free.length ? '<div class="songhead">Without Icon · Credit Videos</div>' : ''; return head + `<button type="button" data-i="${i}" class="${here ? 'on' : ''}" aria-pressed="${here}" aria-label="${i + 1}. ${x.name}"><span class="sn">${i + 1}.</span> ${here && clipRaf ? '■ ' : ''}${here ? x.name : short3(x.name)}${here && clipRaf ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
+    const ft = $('freeTile'), fl = ft && ft.querySelector('.pt-lab');
+    if (fl) fl.innerHTML = 'Continue<br>Free Video With Icon' + (songNow && !FM.free.some(x => x.src === songNow.src) ? '<br><small>' + (freeTwin(songNow) ? 'With the free sample of ' + freeTwin(songNow).name : 'With No Music') + '</small>' : '');
     box.querySelectorAll('button').forEach(b => b.onclick = () => {
       const i = Number(b.dataset.i);
       if (i < 0) { clearSong(); renderSongs(); return; }
@@ -955,7 +959,8 @@
     $('songNote').style.display = paidOk ? 'none' : '';
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
   }
-  // 22 Dec (Fi): a free video uses the 5 free samples; a credit clip needs Without Icon
+  // 22 Dec (Fi): the free sample of the same song, e.g. "The Emperor 2" -> "The Emperor" (none for Midnight Lounge Groove)
+  function freeTwin(x) { const base = String(x && x.name || '').replace(/\s+\d+$/, ''); return FM.free.find(f => f.name === base) || null; }
   function freeSongNote() {
     openModal(`
       <h3>Music</h3>
@@ -1420,9 +1425,15 @@
     const bl = $('buyLab'); if (bl) bl.innerHTML = n > 0 ? `Without Icon<br>Use 1 Credit<br>(You Have ${n})` : 'Without Icon<br>Buy Credits<br>1 Credit = 1 Video';
     const ft = $('freeTile'); if (ft) ft.onclick = () => {
       if (S.recording) return;
-      if (songNow && !FM.free.some(x => x.src === songNow.src)) return freeSongNote();
-      S.noIcon = false; S.freePick = true; updTrial(); draw(S.t);
-      try { $('makeBtn').onclick(); } finally { setTimeout(() => { S.freePick = false; }, 0); }
+      const go = () => { S.noIcon = false; S.freePick = true; updTrial(); draw(S.t); try { $('makeBtn').onclick(); } finally { setTimeout(() => { S.freePick = false; }, 0); } };
+      if (songNow && !FM.free.some(x => x.src === songNow.src)) {   // 22 Dec (Fi): a free video uses the free sample of the same song (or no music), so no credit is needed
+        const twin = freeTwin(songNow);
+        if (!twin) { clearSong(); renderSongs(); return go(); }
+        pickSong(twin, false);
+        const t0 = Date.now(), wait = () => (M.on && songNow === twin) || Date.now() - t0 > 4000 ? go() : setTimeout(wait, 100);
+        return wait();
+      }
+      go();
     };
     const rt = $('restoreTop'); if (rt) rt.onclick = () => openRestore();   // first tile: only the Buy Credits half is tappable
     if (typeof renderStats === 'function' && S.slides.length) renderStats();
