@@ -688,8 +688,11 @@
     $('tools').style.display = n ? 'flex' : 'none';
     $('empty').style.display = n ? 'none' : 'grid';
     $('stats').innerHTML = n ? `
-      <span class="pill"><b>${n}</b> of ${photoMax()} images</span>
-      <span class="pill"${tooLong() ? ' style="color:var(--bad);border-color:var(--bad)"' : ''}>Video length <b>${fmt(total())}</b> of ${fmt(secsMax())}</span>
+      ${credits() > 0 && !noIcon()   // 22 Dec (Fi, A): with credits, show both limits so the counter always matches the choice
+        ? `<span class="pill"><b>${n}</b> images · Free up to ${PHOTOS_FREE} · Without Icon up to ${PHOTOS_PAID}</span>
+      <span class="pill"${tooLong() ? ' style="color:var(--bad);border-color:var(--bad)"' : ''}>Video length <b>${fmt(total())}</b> · Free up to ${fmt(SECS_FREE)} · Without Icon up to ${fmt(SECS_PAID)}</span>`
+        : `<span class="pill"><b>${n}</b> of ${photoMax()} images</span>
+      <span class="pill"${tooLong() ? ' style="color:var(--bad);border-color:var(--bad)"' : ''}>Video length <b>${fmt(total())}</b> of ${fmt(secsMax())}</span>`}
       <span class="pill">File about <b>${Math.max(1, Math.round(bitrate() * total() / 8 / 1048576))} MB</b></span>
       ${bad ? `<span class="pill" style="color:var(--bad)">${bad} could not open</span>` : ''}` : '';
     $('timeLbl').textContent = `${fmt(S.t)} / ${fmt(total())}`;
