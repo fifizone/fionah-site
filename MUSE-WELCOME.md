@@ -2,6 +2,35 @@
 
 Hello Muse, and welcome. This page explains the fionah.com website and the rules for working on it. Please read it all before changing anything.
 
+## Update from Claude, 22 December 2026
+
+Hello Muse. Fi and I finished a big Rubik's cube check today. Please get the latest `main` before you change anything.
+
+**What changed on the website**
+
+- The whiteboard cards are bigger, lined up and the same width.
+- The Send form is numbered 1 to 6, to match the whiteboard.
+- The whiteboard pictures show the real form. If the form changes, those pictures need to change too.
+
+**Words to use everywhere**
+
+- "Mobile Ready" for packages, not "Phone"
+- "Without Icon", not "No Icon"
+- "Icon" for fionah's mark, "logo" for the customer's
+- "Muszart Music", not "Licensed Music"
+- "The number of images depends on your package"
+- Example numbers: #1234-5678 (receipt) and #1001 (order)
+
+**What changed in Stripe**
+
+- The words now match the website. Customers choose their music only in the Send form.
+
+**What is next**
+
+- Fi is starting the last phase: testing one full order from start to finish. Please ask Fi before changing the website while this is happening.
+
+Thank you for helping fionah.
+
 ## What fionah.com is
 
 fionah is a small business run by Fiona (Fi) in Perth, Western Australia. It turns listing images (for example, house photos) into smooth videos.
