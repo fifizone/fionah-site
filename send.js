@@ -6,7 +6,7 @@ const SEND_URL = "https://script.google.com/macros/s/AKfycbw2oT-nZbNCAQf3ee0gAgo
 /* ================================= */
 
 /* Safety guard wording (Fi to approve the exact words) */
-const STOP_MSG = "One or more of your images has been red flagged, so this order has been stopped. If you think this is a mistake, email orders@fionah.com.";
+const STOP_MSG = "Three images could not be accepted, so this order has been stopped. If you think this is a mistake, email orders@fionah.com.";
 const REPLACE_MSG = "This image cannot be accepted. Please choose another image in its place.";
 const MAX_REFUSED = 3;   // a refused photo can be replaced; the 3rd refused photo stops the order (same rule as The Waitress)
 const BUSY_MSG = "We are very busy right now. Please try again in about an hour.";
@@ -250,7 +250,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       $('.count').textContent = photos.length > MAX ? `${photos.length} images added` : photos.length ? (pick.len ? `${photos.length} of ${MAX} images added` : `${photos.length} image${photos.length === 1 ? '' : 's'} added`) : pick.len ? `Add up to ${MAX} images` : 'The number of images depends on your package';
       // 17 Dec (Fi): gentle message when the chosen length allows fewer images than were added (nothing is removed for them)
       const lw = $('.lenwarn');
-      if (lw) { const over = pick.len && photos.length > MAX; lw.hidden = !over; if (over) lw.textContent = `${pick.len.replace('sec', 'Sec').replace('min', 'Min')} allows up to ${MAX} images. Please remove ${photos.length - MAX} image${photos.length - MAX === 1 ? '' : 's'} or choose a longer video.`; }
+      if (lw) { const over = pick.len && photos.length > MAX; lw.hidden = !over; if (over) lw.textContent = `${pick.len.replace('sec', 'Sec').replace('min', 'Min')} allows up to ${MAX} images. Please remove ${photos.length - MAX} image${photos.length - MAX === 1 ? '' : 's'}.`; }
       showSmall();
       check();
     }
@@ -272,7 +272,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       try {
         const d = await (await fetch(SEND_URL + '?packinfo=1&ref=' + encodeURIComponent(v))).json();
         if (!d.ok) packNote("That Emailed Stripe Receipt Number was not found. Please check it and try again.");
-        else if (d.left < 1) packNote(`Order #${d.number} has no videos left to send. You can buy another pack on the home page.`);
+        else if (d.left < 1) packNote(`Order #${d.number} has no videos left to send. You can buy another package on the home page.`);
         else {
           const pl = packLen(Number(d.total) || 1);
           pack = { ref: v, left: d.left, number: d.number }; pick.len = pl[0]; PACK_MAX = Math.min(d.images || 15, pl[1]); setMax(); draw();
@@ -303,7 +303,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       $('.note').textContent = !SEND_URL ? 'Sending opens soon.'
         : !paid ? 'Enter your Emailed Stripe Receipt Number to send your images.'
         : !words ? WORDS_MSG
-        : photos.length > MAX ? `This video allows up to ${MAX} images. Please remove ${photos.length - MAX}, or choose a longer video.` : !filled ? 'Choose a video length and add at least one image.'
+        : photos.length > MAX ? `This video allows up to ${MAX} images. Please remove ${photos.length - MAX}.` : !filled ? 'Please add at least one image.'
         : !logoOk ? 'Please tick to confirm you own your logo or have permission to use it.'
         : !agreed ? 'Please tick to agree to the Terms.' : 'Ready to send.';
       $('.note').classList.toggle('warnnote', !!SEND_URL && !words);
@@ -335,7 +335,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
         $('.note').textContent = 'Getting your order ready…';
         const rr = await fetch(SEND_URL + '?reserve=1&ref=' + encodeURIComponent(pack.ref));
         const rj = await rr.json();
-        if (rj.nopack) { packNote('This order has no videos left to send. You can buy another pack on the home page.'); pack.left = 0; throw new Error('no pack'); }
+        if (rj.nopack) { packNote('This order has no videos left to send. You can buy another package on the home page.'); pack.left = 0; throw new Error('no pack'); }
         code = rj.code; order.id = code; order.video = rj.video;
         if (rj.busy) { $('.prog').style.display = 'none'; $('.note').textContent = BUSY_MSG; $('.send').disabled = false; return; }
         order.number = String(rj.number || '');

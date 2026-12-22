@@ -956,9 +956,9 @@
       else pickSong(x, true);
     });
     // wording (Fi, 8 Dec): free videos see "Unlimited Videos ~ See Audio Options Below." and "Prefer No Icon: Tap Buy Credits…"
-    const sh = $('songHead'); if (sh) sh.textContent = paidOk ? 'No Icon Videos ~ See Audio Options Below.' : 'Unlimited Videos ~ See Audio Options Below.';
+    const sh = $('songHead'); if (sh) sh.textContent = paidOk ? 'Videos Without Icon ~ See Audio Options Below.' : 'Unlimited Videos ~ See Audio Options Below.';
     $('songNote').innerHTML = paidOk ? ''
-      : 'Prefer No Icon: Tap Buy Credits to see your audio options.';
+      : 'Prefer Without Icon: Tap Buy Credits to see your audio options.';
     $('songNote').style.display = paidOk ? 'none' : '';
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
   }
@@ -1500,7 +1500,7 @@
       const b = $('buyx'); if (b) b.onclick = openCredits;
       $('okx').onclick = closeModal;
     } else if (d && d.pack) {
-      openRestore('This receipt is for a done-for-you pack, not credits. Please use the Collect My Video page on fionah.com.');
+      openRestore('This receipt is for a done-for-you package, not credits. Please use the Collect My Video page on fionah.com.');
     } else if (d && d.busy) {
       openRestore('There have been too many tries. Please try again in an hour.');
     } else if (d) {
