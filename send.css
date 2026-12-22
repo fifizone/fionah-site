@@ -198,3 +198,12 @@
 .sendbox .songrows button .sn{display:inline-block;min-width:2.2em;font-weight:700}
 .sendbox .songrows button.on{font-weight:700;outline:3px solid #1E8C7E;outline-offset:1px}
 :root[data-look="purple"] .sendbox .songrows button.on{outline-color:#4B33C4}
+
+/* 22 Dec (Fi, 12:24 pm): music rows like a plain list (her Windows Settings picture): no button boxes, no jade, 10 pt words; the tapped song gets a soft grey highlight with its full name */
+#sbMusic.songrows{display:flex !important;flex-direction:column;gap:0;margin:6px 0 4px;border:1px solid #D9DCE1;border-radius:6px;overflow:hidden;background:#fff}
+#sbMusic.songrows button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:8px 12px;font-size:13px !important;font-weight:400 !important;color:#111014 !important;background:#fff !important;cursor:pointer;position:relative;box-shadow:none !important;border:none !important;outline:none}
+#sbMusic.songrows button + button{border-top:1px solid #EEF0F2 !important}
+#sbMusic.songrows button .sn{display:inline-block;min-width:2em;color:#5E5E5E;font-size:13px !important}
+#sbMusic.songrows button.on{background:#E9EAEC !important;font-weight:700 !important}
+#sbMusic.songrows button:focus-visible{outline:2px solid #1E8C7E;outline-offset:-2px}
+#sbMusic.songrows .songbar{height:3px;opacity:.45}
