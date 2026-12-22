@@ -262,6 +262,11 @@
   .bar .agree a{color:inherit;text-decoration:underline}
   [data-look="purple"] .bar .agree input{accent-color:#4B33C4}
   #songPick button{position:relative;overflow:hidden}
+  #songPick.songrows{display:flex;flex-direction:column;gap:8px}   /* 22 Dec (Fi): numbered rows */
+  #songPick.songrows button{width:100%;text-align:left;justify-content:flex-start;padding:11px 14px;min-height:46px}
+  #songPick.songrows button .sn{display:inline-block;min-width:2.2em;font-weight:700}
+  #songPick.songrows button.on{font-weight:700;outline:3px solid #1E8C7E;outline-offset:1px}
+  [data-look="purple"] #songPick.songrows button.on{outline-color:#4B33C4}
   #songPick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}   /* 3 Dec (Fi): small time line in the playing song's button, shrinks as the music plays */
   #musicRule{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:var(--r);background:var(--field);color:var(--text);border:1.5px solid var(--line,#E4E2EC);line-height:1.5;text-align:left}
   #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
@@ -278,6 +283,10 @@
   .pictile{display:flex;align-items:stretch;gap:10px;font:inherit;margin:0 4px 18px 0 !important}
   .pictile .pt-buy{font:inherit;color:inherit;background:none;border:none;padding:4px;cursor:pointer;border-radius:var(--r)}
   .pictile .pt-buy .pt-lab{text-decoration:underline;text-underline-offset:3px}
+  .choosetile{width:100%;max-width:727px;margin:4px 5px 4px 0 !important}   /* 22 Dec (Fi): the two choices sit under Preview */
+  .choosetile .pt-free{font:inherit;color:inherit;background:none;border:none;padding:4px;cursor:pointer;border-radius:var(--r)}
+  .choosetile .pt-free .pt-lab{text-decoration:underline;text-underline-offset:3px}
+  .choosetile .pt-half:focus-visible{outline:3px solid currentColor;outline-offset:2px}
   .pictile .pt-half{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
   .pictile .pt-row{display:flex;align-items:center;gap:5px}
   .pictile .pt-lab{font-size:13px;font-weight:700;line-height:1.35}
@@ -370,13 +379,6 @@
 </header>
 
 <main>
-  <!-- first choice: free videos, or buy credits for videos without the icon -->
-  <div class="trialtile pictile" id="trialTile">
-    <span class="pt-half pt-free"><span class="pt-lab">Create Unlimited Videos With Icon</span></span>
-    <span class="pt-line"></span>
-    <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Buy credits: 1 credit equals 1 video without the icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab">Buy Credits<br>1 Credit = 1 Video Without Icon</span></button>
-  </div>
-  <p class="restline">Already bought credits? <button type="button" class="restlink" id="restoreTop">Restore My Credits</button></p>
   <!-- 1. Photos -->
   <section class="card">
     <h2>1 · Add your images</h2>
@@ -463,16 +465,16 @@
     </div>
     <label class="logook" id="logoOkRow" hidden><input type="checkbox" id="logoOk"> I own this logo or have permission to use it</label>
     <p class="tip">Your logo sits small on every image, in the spot you choose. A PNG with a see-through background looks best.</p>
-    <!-- 3 Dec (Fi): music rule. Only Fionah Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
-         Free videos choose from 5 Fionah Music samples; No Icon (1 Credit) videos from all 16 slices (see renderSongs). -->
+    <!-- 3 Dec (Fi): music rule. Only Muszart Music can be added in Motion Studio, so nobody can add their own songs to a video with the fionah icon.
+         Free videos choose from 5 Muszart Music samples; No Icon (1 Credit) videos from all 16 slices (see renderSongs). -->
     <div id="musicRule" role="note">
-      <b>Music:</b> Only Fionah Music can be added to videos made inside the Motion Studio.<br>
-      We are not liable for music added outside fionah.com.
+      <b>Music:</b> Only Muszart Music can be added to videos made in Motion Studio.<br>
+      We are not responsible for any music, images or features of any kind added outside fionah.com. (See Terms)
     </div>
-    <label class="f">Choose Fionah Music:</label>
+    <label class="f">Choose Muszart Music:</label>
     <p class="tip" id="songHead" style="margin:0 0 4px">Unlimited Videos ~ See Audio Options Below.</p>
     <p class="tip" style="margin:0 0 8px">Tap music to hear it. Tap it again to stop.</p>
-    <div class="seg two" id="songPick" role="group" aria-label="Choose Fionah Music"></div>
+    <div class="seg songrows" id="songPick" role="group" aria-label="Choose Muszart Music"></div>
     <p class="tip" id="songNote" style="margin-top:8px"></p>
     <div hidden><b id="musicName"></b><input type="file" id="music" disabled tabindex="-1" aria-hidden="true"></div>
     <div id="musicVol" hidden>
@@ -480,7 +482,7 @@
     <div class="slider"><input type="range" id="mVol" min="0" max="10" step="1" value="10"><output id="mVolOut">10</output></div>
     </div>
     <div id="musicPanel" style="display:none;margin-top:12px">
-      <div hidden><!-- 3 Dec: Fionah Music clips already have soft fades and the right length, so these controls stay hidden -->
+      <div hidden><!-- 3 Dec: Muszart Music clips already have soft fades and the right length, so these controls stay hidden -->
       <label class="f">Start the song at:</label>
       <div class="slider"><input type="range" id="mStart" min="0" max="10" step="0.1" value="0"><output id="mStartOut">0:00</output></div>
       <label class="f">End the song at:</label>
@@ -516,11 +518,18 @@
 
 <div class="bar">
   <div class="trialnote" id="trialNote"></div>
-  <label class="agree"><input type="checkbox" id="msAgree"> I agree to the <a href="../policies.html#terms" target="_blank">Terms</a></label>
+  <label class="agree"><input type="checkbox" id="msAgree"> <span>I agree to the <a href="../policies.html#terms" target="_blank">Terms</a></span></label>
   <div class="barrow">
     <button class="b1" id="previewBtn">▶ Preview</button>
-    <button class="b2" id="makeBtn">Make Video</button>
+    <button class="b2" id="makeBtn" hidden>Make Video</button>
   </div>
+  <!-- 22 Dec (Fi): see first, then choose. After the preview: Continue = the free video with the icon; Without Icon = 1 credit (or buy credits) -->
+  <div class="trialtile pictile choosetile" id="trialTile">
+    <button type="button" class="pt-half pt-free" id="freeTile" aria-label="Continue: make and download the free video with the icon"><span class="pt-row"><span class="pv ic"></span></span><span class="pt-lab">Continue<br>Free Video With Icon</span></button>
+    <span class="pt-line"></span>
+    <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Without icon: 1 credit equals 1 video without the icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab" id="buyLab">Without Icon<br>Buy Credits<br>1 Credit = 1 Video</span></button>
+  </div>
+  <p class="restline">Already bought credits? <button type="button" class="restlink" id="restoreTop">Restore My Credits</button></p>
   <a class="closeapp" href="../">Close App</a>
   <p class="mailnote">Need help? Message us at <a class="mail" href="mailto:orders@fionah.com">orders@fionah.com</a></p>
 </div>
@@ -653,7 +662,7 @@
     }
     openModal(`
       <h3>Music</h3>
-      <p>Only Fionah Music can be added to videos made inside the Motion Studio.</p>
+      <p>Only Muszart Music can be added to videos made in Motion Studio.</p>
       <div class="acts"><button class="b1" id="nox">Back</button><button class="b2" id="yesx">Allow</button></div>`);
     $('nox').onclick = closeModal;
     $('yesx').onclick = () => { mark(key); closeModal(); input.click(); };
@@ -864,7 +873,7 @@
     if (clipRaf) cancelAnimationFrame(clipRaf);
     if (S.playing) pause();
     ensureAudio(); $('mPlay').textContent = '■ Stop';
-    const st = performance.now(), len = clipLen();
+    const st = performance.now(), len = Math.min(35, clipLen());   // 22 Dec (Fi): a 35-second snippet
     const loop = now => {
       const t = (now - st) / 1000;
       if (t >= len) return stopClip();
@@ -881,7 +890,7 @@
     M.on = false; $('musicPanel').style.display = 'none'; $('musicName').textContent = '';
   };
 
-  // ---------- Fionah Music (3 Dec, Fi) ----------
+  // ---------- Muszart Music (3 Dec, Fi) ----------
   // Free videos (with icon, up to 1 minute): 5 free samples, each taken from inside the song, not its beginning.
   // No Icon (1 Credit) videos: all 16 slices. The 14 slices are only fetched when a credit video picks one.
   // Record of every slice and sample: fionah.com Project note "fionah-music-clips-record".
@@ -916,14 +925,15 @@
     };
     renderSongs();
   }
+  const short3 = n => { const w = n.split(' '); return w.length > 3 ? w.slice(0, 3).join(' ') + '…' : n; };   // 22 Dec (Fi): numbered rows show up to the first 3 words; the full name shows when chosen
   function renderSongs() {
     const box = $('songPick'); if (!box) return;
     let paidOk = false, n = 0;
-    try { paidOk = noIcon(); n = credits(); } catch (e) {}
+    try { paidOk = noIcon() || credits() > 0; n = credits(); } catch (e) {}   // 22 Dec: credit holders choose after the preview, so they see all 16
     const list = paidOk ? FM.paid : FM.free;
     if (songNow && !list.some(x => x.src === songNow.src)) clearSong();   // a credit slice cannot stay on a free video
     box.innerHTML = `<button type="button" data-i="-1" class="${songNow ? '' : 'on'}">No Music</button>` +
-      list.map((x, i) => { const here = songNow && songNow.src === x.src; return `<button type="button" data-i="${i}" class="${here ? 'on' : ''}" aria-pressed="${here}">${here && clipRaf ? '■ ' : ''}${x.name}${here && clipRaf ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
+      list.map((x, i) => { const here = songNow && songNow.src === x.src; return `<button type="button" data-i="${i}" class="${here ? 'on' : ''}" aria-pressed="${here}" aria-label="${i + 1}. ${x.name}"><span class="sn">${i + 1}.</span> ${here && clipRaf ? '■ ' : ''}${here ? x.name : short3(x.name)}${here && clipRaf ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
     box.querySelectorAll('button').forEach(b => b.onclick = () => {
       const i = Number(b.dataset.i);
       if (i < 0) { clearSong(); renderSongs(); return; }
@@ -937,6 +947,16 @@
       : 'Prefer No Icon: Tap Buy Credits to see your audio options.';
     $('songNote').style.display = paidOk ? 'none' : '';
     const sb = $('songBuy'); if (sb) sb.onclick = () => { if (typeof openCredits === 'function') openCredits(); };
+  }
+  // 22 Dec (Fi): a free video uses the 5 free samples; a credit clip needs Without Icon
+  function freeSongNote() {
+    openModal(`
+      <h3>Music</h3>
+      <p>This music is for videos without the icon. A free video can use the free music samples.</p>
+      <div class="acts stack"><button class="b2" id="fsNo">Without Icon (1 Credit)</button><button class="b1" id="fsOff">Free Video With No Music</button><button class="b1" id="fsBack">Back</button></div>`);
+    $('fsBack').onclick = closeModal;
+    $('fsNo').onclick = () => { closeModal(); $('buyTile').onclick(); };
+    $('fsOff').onclick = () => { closeModal(); clearSong(); renderSongs(); $('freeTile').onclick(); };
   }
   $('mRemove').onclick = () => { clearSong(); renderSongs(); };
   setTimeout(renderSongs, 0);
@@ -1366,7 +1386,9 @@
   const PHOTOS_FREE = 10, PHOTOS_PAID = 15;
   // longest video (Fi, 3 Dec): free 60 seconds, credit (No Icon) 1 minute 30 seconds, same as the longest package video
   const SECS_FREE = 60, SECS_PAID = 90;
-  const secsMax = () => noIcon() ? SECS_PAID : SECS_FREE;
+  // 22 Dec (Fi): people choose AFTER the preview, so while editing, credit holders get the No Icon limits; tapping Continue checks the free limits
+  const roomy = () => noIcon() || (credits() > 0 && !S.freePick);
+  const secsMax = () => roomy() ? SECS_PAID : SECS_FREE;
   const tooLong = () => total() > secsMax() + 0.01;
   // over the time: a picture only, no words (Fi, 3 Dec) — jade = allowed time, red = time over
   function showOver() {
@@ -1378,20 +1400,27 @@
     $('okx').onclick = closeModal;
   }
   let wasOver = false, overTimer = 0;
-  const photoMax = () => noIcon() ? PHOTOS_PAID : PHOTOS_FREE;
-  const photoLimitMsg = () => noIcon()
+  const photoMax = () => roomy() ? PHOTOS_PAID : PHOTOS_FREE;
+  const photoLimitMsg = () => roomy()
     ? `You can add up to ${PHOTOS_PAID} images in one video.`
-    : (credits() > 0 ? `You can add up to ${PHOTOS_FREE} images in a free video. Choose No Icon (1 credit) to add up to ${PHOTOS_PAID}.` : `You can add up to ${PHOTOS_FREE} images in a free video. Buy credits to add up to ${PHOTOS_PAID}.`);
+    : (credits() > 0 ? `You can add up to ${PHOTOS_FREE} images in a free video. Tap Without Icon (1 credit) to use up to ${PHOTOS_PAID}.` : `You can add up to ${PHOTOS_FREE} images in a free video. Buy credits to add up to ${PHOTOS_PAID}.`);
   function setIcon(v) { if (S.recording) return; S.noIcon = v; updTrial(); draw(S.t); }
   function updTrial() {
     const n = credits();
     if (n < 1) S.noIcon = false;
-    // tile: free videos with the icon; hidden while the person has credits (the choice buttons show instead)
-    const bt = $('buyTile'); if (bt) bt.onclick = openCredits;
+    // 22 Dec (Fi): the two choices under Preview
+    const bt = $('buyTile'); if (bt) bt.onclick = () => { if (S.recording) return; if (credits() > 0) { S.noIcon = true; S.freePick = false; updTrial(); draw(S.t); $('makeBtn').onclick(); } else openCredits(); };
+    const bl = $('buyLab'); if (bl) bl.innerHTML = n > 0 ? `Without Icon<br>Use 1 Credit<br>(You Have ${n})` : 'Without Icon<br>Buy Credits<br>1 Credit = 1 Video';
+    const ft = $('freeTile'); if (ft) ft.onclick = () => {
+      if (S.recording) return;
+      if (songNow && !FM.free.some(x => x.src === songNow.src)) return freeSongNote();
+      S.noIcon = false; S.freePick = true; updTrial(); draw(S.t);
+      try { $('makeBtn').onclick(); } finally { setTimeout(() => { S.freePick = false; }, 0); }
+    };
     const rt = $('restoreTop'); if (rt) rt.onclick = () => openRestore();   // first tile: only the Buy Credits half is tappable
     if (typeof renderStats === 'function' && S.slides.length) renderStats();
     $('trialNote').innerHTML = n > 0
-      ? `<div>You have ${n} credit${n === 1 ? '' : 's'}.</div><div class="iconpick"><button id="icFree" class="${S.noIcon ? '' : 'on'}">With Icon (Free)</button><button id="icNo" class="${S.noIcon ? 'on' : ''}">No Icon (1 Credit)</button></div><a class="rm" id="rmMark" role="button" tabindex="0">Credits</a>`
+      ? `<div>You have ${n} credit${n === 1 ? '' : 's'}. <a class="rm" id="rmMark" role="button" tabindex="0">Credits</a></div>`
       : '';
     $('trialNote').style.display = n > 0 ? '' : 'none';
     const a = $('rmMark'); if (a) a.onclick = openCredits;
@@ -1409,9 +1438,8 @@
     openModal(`
       <h3>Credits</h3>
       <div class="credbal">You have ${n} credit${n === 1 ? '' : 's'}</div>
-      ${n > 0 ? '<p>To use a credit, choose No Icon (1 Credit) before you make your video.</p>' : '<p>Buy credits to make videos without the icon.</p><p>Choose audio options from Fionah Music.</p>'}
+      ${n > 0 ? '<p>To use a credit, preview your video, then tap Without Icon.</p>' : '<p>Buy credits to make videos without the icon.</p><p>Choose audio options from Muszart Music.</p>'}
       ${packs}
-      <p class="tip nzline">NZ customers pay the NZD price at checkout.</p>
       <button class="b1 restore" id="restoreBtn">Restore My Credits</button>
       <p class="tip">Use your Emailed Stripe Receipt Number to restore credits on any device.</p>
       <p class="tip">Payment questions? Message us at <a class="mail" href="mailto:accounts@fionah.com">accounts@fionah.com</a></p>

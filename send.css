@@ -182,7 +182,7 @@
 .sendbox .logospot[hidden]{display:none}
 .sendbox #sbLogoSpot button{font-size:15px}
 
-/* Fionah Music song buttons on the Send form (Fi, 8 Dec): same one-tap play and time line as Motion Studio */
+/* Muszart Music song buttons on the Send form (Fi, 8 Dec): same one-tap play and time line as Motion Studio */
 .sendbox .songpick button{position:relative;overflow:hidden}
 .sendbox .songpick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}
 .sendbox .lenfixed{font-size:16px;font-weight:700;margin:6px 0 4px}
@@ -191,3 +191,10 @@
 /* 18 Dec (Fi): Purple look - Find My Order is purple, to match its purple # and FN- */
 :root[data-look="purple"] .sendbox.getbox .findbtn,:root[data-look="purple"] .sendbox.getbox .findbtn:disabled{color:#FFFFFF !important}
 :root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox.getbox .findbtn::after,:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox.getbox .findbtn:disabled::after{background:#4B33C4;box-shadow:none}
+
+/* 22 Dec (Fi): music as numbered rows (up to the first 3 words; the full name when chosen; a 35-second snippet plays) */
+.sendbox .seg3.songrows{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.sendbox .seg3.songrows button{width:100%;text-align:left;justify-content:flex-start;padding:11px 14px;min-height:46px;font-weight:600}
+.sendbox .songrows button .sn{display:inline-block;min-width:2.2em;font-weight:700}
+.sendbox .songrows button.on{font-weight:700;outline:3px solid #1E8C7E;outline-offset:1px}
+:root[data-look="purple"] .sendbox .songrows button.on{outline-color:#4B33C4}
