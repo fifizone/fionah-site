@@ -268,6 +268,13 @@
   #songPick.songrows button .sn{display:inline-block;min-width:2.2em;font-weight:700}
   #songPick.songrows button.on{font-weight:700;outline:3px solid #1E8C7E;outline-offset:1px}
   [data-look="purple"] #songPick.songrows button.on{outline-color:#4B33C4}
+  #songPick.songrows{display:flex !important;flex-direction:column;gap:0 !important;border:1px solid #D9DCE1;border-radius:6px;overflow:hidden;background:#fff}   /* 22 Dec (Fi, 12:24 pm): plain list rows like her Windows Settings picture */
+  #songPick.songrows button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:8px 12px;font-size:13px !important;font-weight:400 !important;color:#111014 !important;background:#fff !important;cursor:pointer;position:relative;box-shadow:none !important;border:none !important;min-height:0 !important}
+  #songPick.songrows button + button{border-top:1px solid #EEF0F2 !important}
+  #songPick.songrows button .sn{display:inline-block;min-width:2em;color:#5E5E5E;font-size:13px !important}
+  #songPick.songrows button.on{background:#E9EAEC !important;font-weight:700 !important;outline:none}
+  #songPick.songrows button:focus-visible{outline:2px solid #1E8C7E;outline-offset:-2px}
+  #songPick.songrows .songbar{height:3px !important;opacity:.45}
   #songPick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}   /* 3 Dec (Fi): small time line in the playing song's button, shrinks as the music plays */
   #musicRule{margin:16px auto 0;max-width:520px;padding:14px 16px;border-radius:var(--r);background:var(--field);color:var(--text);border:1.5px solid var(--line,#E4E2EC);line-height:1.5;text-align:left}
   #musicDrop{width:240px;max-width:100%;min-height:78px;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
