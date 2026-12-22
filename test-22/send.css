@@ -1,0 +1,200 @@
+/* fionah — "Send your photos" box (used on send.html and thanks.html) */
+.sendbox{--sb-card:#FFFFFF;--sb-ink:#111014;--sb-line:#DDEBE8;--sb-field:#F4FAF9;--sb-btn:#1E8C7E;
+  background:var(--sb-card);color:var(--sb-ink);border-radius:6px;padding:24px 22px;max-width:560px;margin:0 auto;text-align:left;
+  font-family:Arial,Arimo,Helvetica,sans-serif;font-size:16px;font-weight:700;line-height:1.5}
+[data-look="night"] .sendbox{--sb-card:#16161D;--sb-ink:#F4F2EE;--sb-line:#2A2A33;--sb-field:#101016;--sb-btn:#2A9E8E}
+.sendbox *{box-sizing:border-box;font-weight:700}
+.sendbox h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;color:inherit}
+.sendbox label{display:block;margin:14px 0 6px}
+.sendbox input[type=text],.sendbox input[type=email]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-field);color:var(--sb-ink)}
+.sendbox input:focus{outline:2px solid var(--sb-btn);outline-offset:-1px}
+.sendbox .cnt{text-align:right;margin-top:4px}
+.sendbox .row2{display:flex;gap:10px;margin:18px 0 6px}
+.sendbox .sbtn{position:relative;z-index:0;flex:1;border:none;border-radius:4px;padding:14px 10px;font:inherit;font-size:16px;color:#fff;background:transparent;cursor:pointer;margin:0 5px 5px 0}
+.sendbox .sbtn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sb-btn);z-index:-1}
+.sendbox .sbtn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;transform:translate(5px,5px);
+  background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%)}
+.sendbox .sbtn:active{transform:translate(3px,3px)}
+.sendbox .sbtn:disabled{cursor:not-allowed}
+.sendbox .sbtn:disabled::after{background:#8CD5C7}
+[data-look="night"] .sendbox .sbtn:disabled::after{background:#1E4F49}
+.sendbox input[type=file]{display:none}
+.sendbox .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:12px}
+.sendbox .thumb{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--sb-field)}
+.sendbox .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sendbox .thumb button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:4px;border:none;background:var(--sb-btn);color:#fff;font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.sendbox .count{margin-top:10px}
+.sendbox .send{width:calc(100% - 5px);margin-top:20px;padding:16px}
+.sendbox .note{margin-top:10px;text-align:center}
+.sendbox .prog{height:10px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-field);overflow:hidden;margin-top:14px;display:none}
+.sendbox .prog i{display:block;height:100%;width:0;background:var(--sb-btn);transition:width .3s}
+.sendbox .done{display:none;text-align:center;padding:10px 0}
+.sendbox .done h2{margin-bottom:8px}
+.sendbox.is-done form{display:none}
+.sendbox.is-done .done{display:block}
+.sendbox .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sendbox .seg3.two{grid-template-columns:repeat(2,1fr)}
+.sendbox .seg3 button{font:inherit;font-size:16px;padding:12px 6px;border-radius:4px;border:none;background:var(--sb-btn);color:#fff;cursor:pointer;box-shadow:4px 4px 0 #A9B0BC}
+.sendbox .seg3 button.on{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%);color:#111014}
+.sendbox .thumb .mv{position:absolute;bottom:4px;left:4px;right:4px;display:flex;justify-content:space-between}
+.sendbox .thumb .mv button{position:static;width:26px;height:26px}
+.sendbox .thumb .n{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:0 6px;font-size:13px}
+.sendbox .ordnote{margin-top:8px;display:none}
+.sendbox .toplens{display:block;width:44px;margin:18px auto 0}
+.sendbox .toplens img{display:block;width:44px;height:44px}
+/* purple/white look: buttons are white with a thin purple edge; chosen = chrome */
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .sbtn{color:#111014}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .sbtn::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #1E8C7E}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .sbtn:disabled{color:#8CD5C7}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .sbtn:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #B2E6DC}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .seg3 button:not(.on),
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .thumb button{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .thumb button{box-shadow:inset 0 0 0 1.5px #1E8C7E}
+.sendbox .sbtn:active::after{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%) !important}
+.sendbox .sbtn:active{color:#111014 !important}
+.sendbox .done .code,.sendbox .done .onum{font-size:28px;letter-spacing:.08em;margin:14px auto;padding:12px 18px;width:max-content;border-radius:4px;color:#fff;background:var(--sb-btn);box-shadow:4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .done .code,:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .done .onum{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
+.sendbox .done a{color:inherit;text-decoration:underline}
+.sendbox .getrow{display:flex;gap:10px;align-items:stretch;margin-top:6px}
+.sendbox .getrow input{flex:1;text-transform:uppercase;letter-spacing:.06em}
+.sendbox .getrow .sbtn{flex:none;width:auto;padding:12px 18px;margin-top:0}
+.sendbox .result{margin-top:16px;text-align:center}
+.sendbox .result .sbtn{display:block;width:calc(100% - 5px);text-decoration:none;text-align:center;margin-top:10px}
+.sendbox .done .pair{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.sendbox .done .pair span{display:block;font-size:13px}
+.sendbox .done .onum,.sendbox .done .code{margin:6px auto 10px}
+.sendbox .bhelp{margin:0 0 14px}
+.sendbox .bday{margin:14px 0 8px}
+.sendbox .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.sendbox .tile{font:inherit;font-size:16px;padding:12px 6px;border-radius:4px;border:none;cursor:pointer;background:var(--sb-btn);color:#fff;box-shadow:4px 4px 0 #A9B0BC;margin:0 4px 4px 0}
+.sendbox .tile[aria-disabled="true"]{cursor:default}
+.sendbox .tile.ready{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%);color:#111014}
+.sendbox .tile.picked{outline:3px solid var(--sb-btn);outline-offset:2px}
+.sendbox .bnote{margin:6px 0}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .tile:not(.ready){background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
+/* Download + Delete buttons highlight in chrome when the video is ready */
+.sendbox .sbtn.hl{color:#111014 !important}
+.sendbox .sbtn.hl::after{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%) !important;box-shadow:none !important}
+.sendbox .lensnote{text-align:center;margin:10px 0 0}
+.getbox .lensnote{margin-top:6px;line-height:1.5}
+.getbox .lensnote .homelink{display:inline-block;font-weight:700;color:inherit;text-decoration:underline;padding:4px 8px}
+.getbox .lensnote .lensor{display:block;margin:2px 0}
+.getbox .gnotes{list-style:disc;text-align:left;display:inline-block;margin:6px auto 10px;padding-left:22px;max-width:340px}
+.getbox .gnotes li{margin:4px 0}
+/* email lines (22 Nov) */
+.mailnote{text-align:center;margin:14px 0 0;font-size:16px}
+[data-look="night"] .mailnote{color:#F4F2EE}   /* 4 Dec: light words on the dark Night card */
+.mailnote a.mail,a.mail{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* safety guard */
+.sendbox .note.warnnote{color:#C2413B}
+.sendbox .stopmsg{margin:14px 0 0;padding:12px 14px;border:2px solid #C2413B;border-radius:4px;background:#fff;color:#1a1a1a;text-align:center;line-height:1.45}
+.sendbox.is-stopped .row2,.sendbox.is-stopped .send{opacity:.45}
+.sendbox .warntile{margin:16px 5px 8px 0}
+.sendbox .warntile summary{list-style:none;cursor:pointer;text-align:center;padding:14px 10px;border-radius:4px;background:var(--sb-btn);color:#fff;box-shadow:4px 4px 0 #A9B0BC}
+.sendbox .warntile summary::-webkit-details-marker{display:none}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .warntile summary{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
+.sendbox .warntile[open] summary{background:linear-gradient(135deg,#FFFFFF 0%,#9AA3B2 18%,#F4F6F9 36%,#6B7384 54%,#E6E9EE 72%,#8A93A3 88%,#F0F2F5 100%) !important;color:#111014 !important;box-shadow:4px 4px 0 #A9B0BC !important}
+.sendbox .warntile p{margin:12px 2px 4px;line-height:1.45;color:var(--sb-ink)}
+.sendbox .agree{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 10px;font-size:16px;cursor:pointer}
+.sendbox .agree input{width:22px;height:22px;margin:0;accent-color:#1E8C7E;flex:none}
+.sendbox .agree a{color:inherit;text-decoration:underline}
+/* pack code under its box */
+.sendbox .packnote{min-height:1.2em;margin:4px 0 2px;font-size:14px}
+.sendbox .packnote.ok::before{content:"✓ "}
+.getbox .findbtn{display:block;width:calc(100% - 5px);margin-top:18px}
+.getbox .result p{margin:14px 0 10px}
+/* Get Your Video: friendly note when a Stripe receipt number is typed in the order box */
+.sendbox .rcptnote{margin:8px 0 6px;padding:12px 14px;border-radius:4px;font-size:15px;line-height:1.45;border:1.5px solid #1E8C7E;background:rgba(30,140,126,.07)}
+.sendbox .rcptnote[hidden]{display:none}
+/* a refused photo: friendly message + Choose Another Photo (Fi, 26 Nov) */
+.sendbox .repmsg{margin:14px 0 0;padding:12px 14px;border:2px solid #1E8C7E;border-radius:4px;background:#fff;color:#1a1a1a;text-align:center;line-height:1.45}
+.sendbox .repmsg p{margin:0 0 10px}
+.sendbox .repmsg p:last-child{margin:0}
+.sendbox .repmsg .repbtn{display:inline-block;width:auto;padding:12px 22px}
+/* The Kitchen choices (27 Nov) */
+.sendbox .lennote,.sendbox .stylenote{font-size:14px;margin:8px 0 0}
+.sendbox .stylenote:empty{display:none}
+.sendbox #sbStyle button,.sendbox #sbShape button{font-size:15px;line-height:1.25}
+.sendbox .tips{margin:16px 0 4px;padding-left:20px;font-size:15px}
+.sendbox .tips li{margin:4px 0}
+.sendbox .thumb .sm{position:absolute;top:34px;left:4px;background:#C99A3B;color:#111014;border-radius:4px;padding:0 6px;font-size:12px}
+.sendbox .smallmsg{margin:12px 0 0;padding:12px 14px;border:2px solid #C99A3B;border-radius:4px;background:#fff;color:#1a1a1a;text-align:center;line-height:1.45}
+.sendbox .smallmsg[hidden]{display:none}
+
+/* Collect My Video: Watch First preview (28 Nov) */
+.gvid{margin:0 0 14px}
+.gwatch{display:block;margin:6px auto 0;background:none;border:none;font:inherit;font-size:16px;font-weight:700;text-decoration:underline;color:inherit;cursor:pointer;padding:6px 10px}
+.gview iframe{display:block;margin:8px auto 0;border:0;border-radius:6px;background:#000;width:100%}
+.gview iframe.wide{aspect-ratio:16/9}
+.gview iframe.tall{aspect-ratio:9/16;max-width:360px}
+
+/* Collect My Video: messages and replies (28 Nov) */
+.gmsgs{text-align:left;margin-top:16px}.gmsg{border:1.5px solid #DCE9E6;border-radius:6px;padding:10px 12px;margin:8px 0}.gmsg p{margin:6px 0}.greply{background:#EAF8F5;border-radius:4px;padding:8px 10px;color:#111014;white-space:pre-line}
+
+/* font choice for the address on the video (Fi, 2 Dec) */
+.sendbox select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-field);color:var(--sb-ink)}
+.sendbox .fontpeek{margin:8px 0 4px;padding:10px 12px;border-radius:4px;background:#1F2E2C;color:#fff;line-height:1.3;min-height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700}
+
+/* pointer finger only on things that really click (Fi, 3 Dec) */
+.sendbox button:not(:disabled),.sendbox select,.sendbox input[type=checkbox],.sendbox input[type=radio]{cursor:pointer}
+
+/* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices stay as they are */
+.sendbox .sbtn,.sendbox .getrow .sbtn,.sendbox .result .sbtn{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sendbox .warntile summary{width:240px;max-width:100%;min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+
+/* purple look: purple edges instead of jade (Fi, 3 Dec: everything must correspond) */
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .sbtn::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #4B33C4}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .thumb button{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .thumb button{box-shadow:inset 0 0 0 1.5px #4B33C4}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .done .code,:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .done .onum{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .tile:not(.ready){background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .warntile summary{background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .seg3 button:not(.on){background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .agree input{accent-color:#4B33C4}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .rcptnote{border-color:#4B33C4;background:rgba(75,51,196,.06)}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .repmsg{border-color:#4B33C4}
+/* buttons that cannot be pressed yet look the same as the others (dark words, same edge); only the pointer shows they are not ready (Fi, 3 Dec) */
+.sendbox .sbtn:disabled::after,[data-look="night"] .sendbox .sbtn:disabled::after{background:var(--sb-btn)}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .sbtn:disabled{color:#111014}
+:root:not([data-look="classic"]):not([data-look="night"]) .sendbox .sbtn:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #1E8C7E}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .sbtn:disabled::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
+/* Font: small button with the drop-down, preview beside it in the page colour (same as Motion Studio, Fi 3 Dec) */
+.sendbox .fontrow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:0 5px 4px 0}
+.sendbox .fontrow #sbFont{width:auto;flex:0 0 210px;max-width:100%;margin:0;font-weight:700;border:none;border-radius:4px;background:#FFFFFF;color:#111014;box-shadow:inset 0 0 0 1.5px #1E8C7E,3px 3px 0 #A9B0BC;cursor:pointer}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .fontrow #sbFont{box-shadow:inset 0 0 0 1.5px #4B33C4,3px 3px 0 #A9B0BC}
+[data-look="classic"] .sendbox .fontrow #sbFont,[data-look="night"] .sendbox .fontrow #sbFont{background:var(--sb-btn);color:#FFFFFF;box-shadow:3px 3px 0 #A9B0BC}
+.sendbox .fontrow .fontpeek{flex:1 1 220px;min-width:0;margin:0;background:var(--bg,#8FD8C9);color:#111014;display:block}
+.sendbox .fontpeek[hidden]{display:none !important}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox .fontrow .fontpeek,[data-look="night"] .sendbox .fontrow .fontpeek{color:#FFFFFF}
+/* 17 Dec (Fi): Send page steps, same headings as Motion Studio; images added straight after the receipt number */
+.sendbox .stephead{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+.sendbox .lenwarn{margin:6px 0 4px;padding:10px 12px;border-radius:4px;background:#FFF6E0;color:#111014;border:1.5px solid #C99A3B}
+
+/* 18 Dec (Fi): Add Your Logo */
+.sendbox #sbLogo{display:none}
+.sendbox .logobox{position:relative;display:inline-block;margin:6px 0 4px;padding:10px;border-radius:4px;background:repeating-conic-gradient(#E6E9EE 0% 25%,#FFFFFF 0% 50%) 50%/16px 16px;border:1.5px solid #B2E6DC}
+.sendbox .logobox[hidden]{display:none}
+.sendbox .logobox img{display:block;max-width:160px;max-height:80px}
+.sendbox .logobox .rm{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:none;background:#111014;color:#fff;font-size:18px;line-height:28px;padding:0;cursor:pointer}
+.sendbox .agree.logook{justify-content:flex-start;margin:8px 0 6px}
+.sendbox .agree.logook[hidden]{display:none}
+.sendbox .logospot[hidden]{display:none}
+.sendbox #sbLogoSpot button{font-size:15px}
+
+/* Muszart Music song buttons on the Send form (Fi, 8 Dec): same one-tap play and time line as Motion Studio */
+.sendbox .songpick button{position:relative;overflow:hidden}
+.sendbox .songpick .songbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#111014;opacity:.55;border-radius:0 3px 3px 0;pointer-events:none}
+.sendbox .lenfixed{font-size:16px;font-weight:700;margin:6px 0 4px}
+.sendbox .logosmall[hidden]{display:none}
+
+/* 18 Dec (Fi): Purple look - Find My Order is purple, to match its purple # and FN- */
+:root[data-look="purple"] .sendbox.getbox .findbtn,:root[data-look="purple"] .sendbox.getbox .findbtn:disabled{color:#FFFFFF !important}
+:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox.getbox .findbtn::after,:root:not([data-look="classic"]):not([data-look="night"])[data-look="purple"] .sendbox.getbox .findbtn:disabled::after{background:#4B33C4;box-shadow:none}
+
+/* 22 Dec (Fi): music as numbered rows (up to the first 3 words; the full name when chosen; a 35-second snippet plays) */
+.sendbox .seg3.songrows{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.sendbox .seg3.songrows button{width:100%;text-align:left;justify-content:flex-start;padding:11px 14px;min-height:46px;font-weight:600}
+.sendbox .songrows button .sn{display:inline-block;min-width:2.2em;font-weight:700}
+.sendbox .songrows button.on{font-weight:700;outline:3px solid #1E8C7E;outline-offset:1px}
+:root[data-look="purple"] .sendbox .songrows button.on{outline-color:#4B33C4}
