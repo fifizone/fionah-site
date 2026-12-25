@@ -27,11 +27,6 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       'Classic Glide': 'Slow, smooth curved glides with soft fades.',
       'Soft Drift': 'Gentle drifts up and down and slow turns, with soft fades.'
     };
-    const SHAPE_NOTES = {
-      'Widescreen': 'Best for listing websites, YouTube and computers.',
-      'Phone (Upright)': 'Best for Reels, Stories and TikTok.',
-      'Both': 'You will receive two videos: one Widescreen and one Phone (Upright).'
-    };
     const SMALL_MSG = n => `Image ${n} is small and may not appear clearly on all screens. For the best result, please send the original image.`;
     const SMALL_PX = 1600;             // longest side under this = small (Full HD video is 1920 wide)
     let photos = [];                   // { file, url, small }
