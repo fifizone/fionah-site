@@ -454,13 +454,13 @@
       <div id="fontPeek" hidden></div>
     </div>
     <label class="f">Intro:</label>
-    <div class="wbox"><input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
+    <div class="wbox"><input type="text" id="headline" placeholder="For example: 12 Sample Street, 1234" maxlength="80"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
     <div class="cnt" id="headlineCnt" data-lim="25"></div>
     <label class="f">Details:</label>
-    <div class="wbox"><input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
+    <div class="wbox"><input type="text" id="subline" placeholder="For example: 3 bed, 2 bath, 2 car" maxlength="80"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
     <div class="cnt" id="sublineCnt" data-lim="40"></div>
     <label class="f">Thank you:</label>
-    <div class="wbox"><input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
+    <div class="wbox"><input type="text" id="closing" placeholder="For example: Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
     <div class="cnt" id="closingCnt" data-lim="40"></div>
     <!-- 18 Dec (Fi): Add Your Logo (free). It sits small in the top-right corner of every image. -->
     <label class="f">Your Logo:</label>
@@ -539,7 +539,7 @@
   <div class="trialtile pictile choosetile" id="trialTile">
     <button type="button" class="pt-half pt-free" id="freeTile" aria-label="Continue: make and download the free video with the icon"><span class="pt-row"><span class="pv ic"></span></span><span class="pt-lab">Continue<br>Free Video With Icon</span></button>
     <span class="pt-line"></span>
-    <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Without icon: 1 credit equals 1 video without the icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab" id="buyLab">Without Icon<br>Buy Credits<br>1 Credit = 1 Video</span></button>
+    <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Without Icon: 1 Credit equals 1 Video Without Icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab" id="buyLab">Without Icon<br>Buy Credits<br>1 Credit = 1 Video</span></button>
   </div>
   <p class="restline">Already bought credits? <button type="button" class="restlink" id="restoreTop">Restore My Credits</button></p>
   <a class="closeapp" href="../">Close App</a>
@@ -1421,7 +1421,7 @@
   const photoMax = () => roomy() ? PHOTOS_PAID : PHOTOS_FREE;
   const photoLimitMsg = () => roomy()
     ? `You can add up to ${PHOTOS_PAID} images in one video.`
-    : (credits() > 0 ? `You can add up to ${PHOTOS_FREE} images in a free video. Tap Without Icon (1 credit) to use up to ${PHOTOS_PAID}.` : `You can add up to ${PHOTOS_FREE} images in a free video. Buy credits to add up to ${PHOTOS_PAID}.`);
+    : (credits() > 0 ? `You can add up to ${PHOTOS_FREE} images in a free video. Tap Without Icon (1 Credit) to use up to ${PHOTOS_PAID}.` : `You can add up to ${PHOTOS_FREE} images in a free video. Buy credits to add up to ${PHOTOS_PAID}.`);
   function setIcon(v) { if (S.recording) return; S.noIcon = v; updTrial(); draw(S.t); }
   function updTrial() {
     const n = credits();
@@ -1524,7 +1524,7 @@
         addCard(d);
         try { history.replaceState(null, '', location.pathname); } catch (e) {}
         const rc = String(d.receipt || '').replace(/[^0-9-]/g, '');
-        openModal(`<h3>Thank You</h3><div class="credbal">${d.credits} Credits Added ✓</div><p>Your next video will have no icon.</p>${rc ? `<p>Emailed Stripe Receipt Number: <b class="nw" style="color:var(--text)">#${rc}</b></p>` : ''}<p>Please keep your Emailed Stripe Receipt. It lets you use your credits on any device.</p><div class="acts"><button class="b2" id="okx">OK</button></div>`);
+        openModal(`<h3>Thank You</h3><div class="credbal">${d.credits} Credits Added ✓</div><p>Your next video will be Without Icon.</p>${rc ? `<p>Emailed Stripe Receipt Number: <b class="nw" style="color:var(--text)">#${rc}</b></p>` : ''}<p>Please keep your Emailed Stripe Receipt. It lets you use your credits on any device.</p><div class="acts"><button class="b2" id="okx">OK</button></div>`);
       } else if (d.used && d.card) {                // already added: this phone simply joins the card (nothing is doubled)
         try { history.replaceState(null, '', location.pathname); } catch (e) {}
         addCard(d);
@@ -1620,7 +1620,7 @@
     openModal(`
       <h3>Ready to make your video?</h3>
       <p><b style="color:var(--text)">${S.slides.length} images · ${fmt(T)} long</b></p>
-      <p>${noIcon() ? 'This video uses 1 credit and has no icon.' : 'This video is free and has the small icon.'}</p>
+      <p>${noIcon() ? 'This video uses 1 Credit and is Without Icon.' : 'This video is free and has the small icon.'}</p>
       ${fastWay
         ? `<p>Your video is made picture by picture in ${sizeName()}. It usually takes less time than the video itself.</p>`
         : `<p>Your video is recorded live, so it takes the same time as the video — about <b style="color:var(--text)">${fmt(T)}</b>.</p>`}
