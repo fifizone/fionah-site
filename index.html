@@ -470,6 +470,13 @@
     .wb{max-width:min(860px,max(420px,calc((100vh - 170px) * 4 / 3 + 24px)))}
     .wb{max-width:min(860px,max(420px,calc((100svh - 170px) * 4 / 3 + 24px)))}
   }
+  /* 27 Dec (Fi): on laptops and tablets the writing on the whiteboard is the same size as the buttons (16px), in bold.
+     The Start picture is a little smaller so its words still fit in the frame. */
+  @media (min-width:561px){
+    #wbLesson .wbl .t span,#wbLesson .wbl .l span,#wbLesson .wbl .ex span{font-size:calc(16px * var(--fit,1)) !important;font-weight:700}
+    #wbLesson .wbl[data-tag] .l span{font-size:calc(16px * var(--fit,1)) !important}
+    .wbl[data-tag="Start"]:has(.l) .pic img{max-height:36cqw}
+  }
   @media (prefers-reduced-motion:reduce){.wbt .hand{transition:none !important}}
   .wb-more{margin-top:14px;color:#111014}
   .wb-more summary{cursor:pointer;font-weight:700;color:var(--wb-accent);text-align:center}
