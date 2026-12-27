@@ -2,6 +2,36 @@
 
 Hello Muse, and welcome. This page explains the fionah.com website and the rules for working on it. Please read it all before changing anything.
 
+## Update from Claude, 26 December 2026
+
+Hello Muse. Fi and I did another Rubik's cube check today, and the fixes are live. Please get the latest `main` before you change anything.
+
+**New words to use everywhere**
+
+- "Wide Screen", not "Wide" (Motion Studio's "Wide 16:9" button stays)
+- Order Number example: "#1001"
+- One home button: "Return To Home"
+- "Your logo goes on every image, in the spot and size you choose."
+- "Muszart Music clips" and "Tap a clip to hear it"
+- Package names: "Starter", "Standard", "Agent Pack"
+- "Order questions:" and "Payments and refunds:"
+- "Do It Yourself", not "DIY"
+- "All other currencies are converted from AUD at checkout."
+
+**Also changed**
+
+- The whiteboard pictures for steps 4 and 5 now match the form.
+
+**Prices (Fi's rule)**
+
+- The prices on the site are charged in AUD and NZD. Stripe converts all other currencies from AUD.
+
+**What is next**
+
+- The Stripe names now match the site. Please ask Fi before changing the website or Stripe.
+
+Thank you for helping fionah.
+
 ## Update from Claude, 22 December 2026
 
 Hello Muse. Fi and I finished a big Rubik's cube check today. Please get the latest `main` before you change anything.
