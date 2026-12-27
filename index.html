@@ -317,6 +317,9 @@
   .hero p.lead.lead2{margin:12px 0 4px}
   .hero ul.leadlist{color:var(--ink);margin:0;padding-left:22px;max-width:500px}
   .hero ul.leadlist li{margin:2px 0}
+  /* No Sign Up Needed bullet (Fi, 27 Dec) */
+  .hero ul.leadlist.nosign{margin-top:12px}
+  #pricing ul.nosign{list-style-position:inside;padding:0;margin:0 0 10px;color:var(--ink);font-size:16px}
   .hero .ctas.ctas-stack{margin-top:34px}
   .hero .ctas.ctas-stack .btn{white-space:normal;flex:1 1 0;max-width:240px}
   .hero .promise{margin-top:22px}
@@ -517,7 +520,7 @@
       <p class="lead">A Smooth 1080p Video With Gentle Movement And Soft Fades.</p>
       <p class="lead lead2">All Package Videos Include Two Versions:</p>
       <ul class="leadlist"><li>Wide Screen For Property Listings.</li><li>Mobile Ready For Social Media.</li></ul>
-      <p class="lead lead2">No Sign Up Needed.</p>
+      <ul class="leadlist nosign"><li>No Sign Up Needed.</li></ul>
       <div class="ctas ctas-stack">
         <a class="btn btn-main" href="app/">Make Your Own Video Now</a>
         <a class="btn btn-main" href="#pricing">View Video Packages</a>
@@ -573,6 +576,7 @@
 <section id="pricing">
   <div class="wrap">
     <div class="center"><h2>Video Packages</h2>
+      <ul class="nosign"><li>No Sign Up Needed.</li></ul>
       <p class="sub" style="margin-bottom:18px">We make your videos for you. Prices in AUD and NZD. All other currencies are converted from AUD at checkout.</p>
       <div class="cur" role="group" aria-label="Choose currency"><button data-c="AUD" class="on">AUD</button><button data-c="NZD">NZD</button></div>
     </div>
