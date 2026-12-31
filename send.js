@@ -300,7 +300,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       const ready = paid && filled && words && agreed && logoOk;
       $('.send').disabled = !SEND_URL || !ready;
       $('.note').textContent = !SEND_URL ? 'Sending opens soon.'
-        : !paid ? 'Enter your Emailed Stripe Receipt Number to send your images.'
+        : !paid ? ''   /* 31 Dec (Fi): no repeat of the receipt line here (the Video length line already asks for it) */
         : !words ? WORDS_MSG
         : photos.length > MAX ? `This video allows up to ${MAX} images. Please remove ${photos.length - MAX}.` : !filled ? 'Please add at least one image.'
         : !logoOk ? 'Please tick to confirm you own your logo or have permission to use it.'

@@ -137,6 +137,9 @@
   @keyframes kb1{0%{transform:scale(1)}14.44%{transform:scale(1.12) translate(2%,-1%)}100%{transform:scale(1.12) translate(2%,-1%)}}
   @keyframes kb2{0%{transform:scale(1.1) translateX(3%)}14.44%{transform:scale(1.1) translateX(-3%)}100%{transform:scale(1.1) translateX(-3%)}}
   @keyframes kb3{0%{transform:scale(1.13)}14.44%{transform:scale(1.0)}100%{transform:scale(1.0)}}
+  /* 31 Dec (Fi): the sample video sits in .demobox so the small "(AI-generated images)" note can sit under it, on the right */
+  .demobox{justify-self:center;width:100%;max-width:420px}
+  .demobox .aimark{margin:6px 4px 0 0;text-align:right;font-size:12px !important;line-height:1.3;color:var(--ink);opacity:.8}
   .demo .demovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:transparent}
   .demo .sound{position:absolute;top:12px;right:12px;z-index:3;border:0;border-radius:999px;padding:8px 14px;background:rgba(10,10,14,.62);color:#fff;font-family:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .demo .sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -528,6 +531,7 @@
       <p class="promise">Secure checkout with Stripe</p>
     </div>
 
+    <div class="demobox">
     <div class="demo" aria-label="Example of a smooth listing video">
       <video class="demovid" src="img/sample-video.mp4" poster="img/sample-front.jpg" autoplay muted loop playsinline preload="auto" aria-label="Sample fionah video of a house, made from 9 images"></video>
       <button type="button" class="sound" aria-pressed="false">Tap For Sound</button>
@@ -541,6 +545,9 @@
       <div class="scene"><img src="img/sample-bath-2.jpg" alt="Family bathroom with white subway tiles and sage floor" width="896" height="1120" decoding="async" loading="lazy"></div>
       <div class="scene"><img src="img/sample-garage.jpg" alt="Double garage with polished concrete floor and storage" width="896" height="1120" decoding="async" loading="lazy"></div>
       <div class="cap"><b>Watch A Sample Property Video</b><small>Made from 9 images</small></div>
+    </div>
+    <!-- 31 Dec (Fi): small note under the sample video, right corner -->
+    <p class="aimark">(AI-generated images)</p>
     </div>
   </div>
 </header>
@@ -596,7 +603,7 @@
           <div class="wbl" data-tag="Step 2"><div class="ln pic"><img src="img/board/step2-words.webp?v=22b" alt="2, Video Choices: Choose Your Font, More Details, Add Message" style="--ph:104cqw" loading="eager"></div></div>
           <div class="wbl" data-tag="Step 3"><div class="ln pic"><img src="img/board/step2-style.webp?v=22b" alt="3, Length, Style And Shape" style="--ph:104cqw" loading="eager"></div></div>
           <div class="wbl" data-tag="Step 4"><div class="ln pic"><img src="img/board/step2-logo.webp?v=26a" alt="4, Your Logo: Add Your Logo" style="--ph:70cqw" loading="eager"></div></div>
-          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp?v=26a" alt="5, Choose Muszart Music: numbered rows" style="--ph:86cqw" loading="eager"></div><div class="ln l"><span>Choose from 16 Muszart Music clips, or No Music.</span></div></div>
+          <div class="wbl" data-tag="Step 5"><div class="ln pic"><img src="img/board/step2-music1.webp?v=26a" alt="5, Choose Muszart Music: numbered rows" style="--ph:86cqw" loading="eager"></div></div>
           <div class="wbl" data-tag="Step 6"><div class="ln pic"><img src="img/board/step2-music2.webp?v=22b" alt="6, Agree And Send: I agree to the Terms, and Send" style="--ph:78cqw" loading="eager"></div><div class="ln l"><span>When you are happy and have agreed to Our Terms, send your images.</span></div></div>
           <div class="wbl" data-tag="Step 7"><div class="ln l"><span>You will receive your Order Number <u>and</u> a Private Code.</span></div><div class="ln pic"><img src="img/board/sent.webp?v=22b" alt="Order Number #1001, Private Code FN-ABCDEF" style="--ph:30cqw" loading="eager"></div><div class="ln l"><span>Please keep your Order Number and Private Code safe. You will need these to <u>Collect Your Video</u>.</span></div></div>
           <div class="wb-tray"><i></i><i class="p"></i><i class="e"></i></div>
@@ -713,7 +720,7 @@
           </ul></details>
         <details><summary>When will my video be ready?</summary><p>Packages:</p><p>Video Ready Timetable (Perth Time, AWST):</p><ul><li>The 24-hour timetable starts from the time your images are sent.</li><li>Sunday 12pm to Friday 12pm: Ready within 24 hours.</li><li>Images sent after Thursday 5pm and before Friday 12pm: Ready to collect by Friday 5pm.</li><li>All images sent after Friday 12pm (including weekends): Ready to collect by Monday 12pm.</li><li>Public holidays: Ready to collect the next working day.</li></ul><p>If you need a video sooner, please use the Motion Studio, any time. Motion Studio: Your video is made on your device, with no waiting for us.</p></details>
         <details><summary>How do I use my credits on another device?</summary><ul><li>Open Motion Studio on the new device.</li><li>Tap Restore My Credits, just under the top tile.</li><li>Enter your Emailed Stripe Receipt Number, for example #1234-5678.</li><li>Your credits are ready to use.</li></ul></details>
-        <details><summary>Is the music OK to use?</summary><p>Yes.</p><p>In Motion Studio:</p><ul><li>Free Videos With Icon: Choose from 5 Muszart Music clips.</li><li>Videos Without Icon (1 Credit): Choose from 16 Muszart Music clips.</li></ul><p>In Video Packages:</p><ul><li>Package Videos: Choose from 16 Muszart Music clips for each video.</li></ul><p>Music: Only Muszart Music can be added to videos made in Motion Studio and Video Packages. We are not responsible for any music, images or features of any kind added outside fionah.com. (See Terms)</p></details>
+        <details><summary>Is the music OK to use?</summary><p>Yes.</p><p>Music: Only Muszart Music can be added to videos made in Motion Studio and Video Packages. We are not responsible for any music, images or features of any kind added outside fionah.com. (See Terms)</p></details>
         <details><summary>I bought credits. Does the icon come off my old videos?</summary><ul><li>No. Motion Studio offers unlimited free video use with the icon.</li><li>After you have previewed your video, and you are happy to have the free version, tap Continue to download.</li><li>If you prefer your video without our icon, you will need to buy credits and follow the prompts.</li></ul></details>
         <details><summary>How long are my images and videos kept?</summary><p>For 5 days after your video is ready to collect. Then they are deleted for your privacy, so please download your video within 5 days. You can delete them sooner by tapping Delete My Files on the Collect My Video page.</p></details>
       </div>
