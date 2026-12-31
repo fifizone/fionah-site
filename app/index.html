@@ -70,7 +70,7 @@
   [data-look="pastel"]{--btn:#FFFFFF;--btn-ink:#111014}
   /* purple/white look: every button and tile is white with a thin purple edge */
   [data-look="pastel"] .b1::after,[data-look="pastel"] .b2::after{box-shadow:inset 0 0 0 1.5px #1E8C7E}
-  [data-look="pastel"] .pickbtn,[data-look="pastel"] .tiny,[data-look="pastel"] .ib,[data-look="pastel"] .seg button:not(.on),[data-look="pastel"] .presets button:not(.on),[data-look="pastel"] .trialtile,[data-look="pastel"] .trialnote,[data-look="pastel"] .closeapp{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
+  [data-look="pastel"] .pickbtn,[data-look="pastel"] .tiny,[data-look="pastel"] .ib,[data-look="pastel"] .spot9 button:not(.on),[data-look="pastel"] .seg button:not(.on),[data-look="pastel"] .presets button:not(.on),[data-look="pastel"] .trialtile,[data-look="pastel"] .trialnote,[data-look="pastel"] .closeapp{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   [data-look="pastel"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #B2E6DC}
   [data-look="pastel"] header .brand .title,[data-look="pastel"] header .brand .title span{color:#111014}
   :root{
@@ -124,7 +124,7 @@
   .pick{display:flex;gap:8px;width:100%;margin:6px 0}
   /* 18 Dec (Fi): Add Your Logo */
   .logobox{position:relative;display:inline-block;margin:8px 0 4px;padding:10px;border-radius:var(--r);background:repeating-conic-gradient(#E6E9EE 0% 25%,#FFFFFF 0% 50%) 50%/16px 16px;border:1.5px solid var(--line)}
-  .logobox[hidden],.logook[hidden],#logoSpotRow[hidden],#wordSpotRow[hidden],#logoSmall[hidden]{display:none}
+  .logobox[hidden],.logook[hidden],#logoSpotRow[hidden],#logoSmall[hidden]{display:none}
   .logobox img{display:block;max-width:160px;max-height:80px}
   .logorm{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:none;background:#111014;color:#fff;line-height:28px;padding:0;cursor:pointer}
   .logook{display:flex;align-items:center;gap:10px;margin:8px 0 4px;color:var(--text);cursor:pointer}
@@ -224,6 +224,15 @@
   .cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:4px;min-height:15px}
   /* 5 Dec (Fi): word boxes can be wiped clean with one tap; the font preview only shows once there are words */
   .wbox{position:relative}
+  /* 31 Dec (Fi): nine small spot buttons (TL TM TR / ML M MR / BL BM BR) next to Intro, Details, Thank you and the logo.
+     Same size family as the up, down and x buttons; the chosen one is chrome, like the AUD / NZD buttons. Paid videos only (the logo has 6 for free videos). */
+  .lblrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .lblrow label.f{margin-bottom:10px}
+  .spot9{display:grid;grid-template-columns:repeat(3,34px);gap:5px;margin:12px 4px 10px 0}
+  .spot9[hidden]{display:none}
+  .spot9 button{height:26px;padding:0;border:none;border-radius:var(--r);background:var(--btn);color:var(--btn-ink);font:inherit;font-size:11px;font-weight:700;line-height:1;box-shadow:2px 2px 0 #A9B0BC}
+  .spot9 button.on{background:var(--chrome);color:#111014}
+  .spot9 button:disabled{opacity:.3}
   .wbox input[type=text]{padding-right:48px}
   .wclr{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;line-height:1;display:grid;place-items:center}
   .wclr:hover,.wclr:focus-visible{color:var(--text);outline:2px solid var(--gold);outline-offset:-4px}
@@ -356,7 +365,7 @@
   [data-look="purple"]{--btn:#FFFFFF;--btn-ink:#111014}
   /* purple/white look: every button and tile is white with a thin purple edge */
   [data-look="purple"] .b1::after,[data-look="purple"] .b2::after{box-shadow:inset 0 0 0 1.5px #4B33C4}
-  [data-look="purple"] .pickbtn,[data-look="purple"] .tiny,[data-look="purple"] .ib,[data-look="purple"] .seg button:not(.on),[data-look="purple"] .presets button:not(.on),[data-look="purple"] .trialtile,[data-look="purple"] .trialnote,[data-look="purple"] .closeapp{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+  [data-look="purple"] .pickbtn,[data-look="purple"] .tiny,[data-look="purple"] .ib,[data-look="purple"] .spot9 button:not(.on),[data-look="purple"] .seg button:not(.on),[data-look="purple"] .presets button:not(.on),[data-look="purple"] .trialtile,[data-look="purple"] .trialnote,[data-look="purple"] .closeapp{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
   [data-look="purple"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9C1F0}
   [data-look="purple"] header .brand .title,[data-look="purple"] header .brand .title span{color:#FFFFFF}
   [data-look="purple"] .warntile summary{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
@@ -453,21 +462,15 @@
       <select id="wordFont"><option value="">Plain (Default)</option><option value="Alex Brush">Alex Brush</option><option value="Allura">Allura</option><option value="Cookie">Cookie</option><option value="Courgette">Courgette</option><option value="Dancing Script">Dancing Script</option><option value="Great Vibes">Great Vibes</option><option value="Italianno">Italianno</option><option value="Kaushan Script">Kaushan Script</option><option value="Lobster">Lobster</option><option value="Mr Dafoe">Mr Dafoe</option><option value="Pacifico">Pacifico</option><option value="Parisienne">Parisienne</option><option value="Petit Formal Script">Petit Formal Script</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Sacramento">Sacramento</option><option value="Satisfy">Satisfy</option><option value="Tangerine">Tangerine</option><option value="Yellowtail">Yellowtail</option></select>
       <div id="fontPeek" hidden></div>
     </div>
-    <label class="f">Intro:</label>
+    <div class="lblrow"><label class="f">Intro:</label><div class="spot9" data-for="headline" role="group" aria-label="Where should your Intro go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div></div>
     <div class="wbox"><input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
     <div class="cnt" id="headlineCnt" data-lim="25"></div>
-    <label class="f">Details:</label>
+    <div class="lblrow"><label class="f">Details:</label><div class="spot9" data-for="subline" role="group" aria-label="Where should your Details go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div></div>
     <div class="wbox"><input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
     <div class="cnt" id="sublineCnt" data-lim="40"></div>
-    <label class="f">Thank you:</label>
+    <div class="lblrow"><label class="f">Thank you:</label><div class="spot9" data-for="closing" role="group" aria-label="Where should your Thank you go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div></div>
     <div class="wbox"><input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
     <div class="cnt" id="closingCnt" data-lim="40"></div>
-    <!-- 31 Dec (Fi): No Icon (1 Credit) videos choose where the words go, just like the logo. Free videos keep them at the bottom left. -->
-    <div id="wordSpotRow" hidden>
-      <label class="f">Where should your words go?</label>
-      <div class="seg three" id="wordSpot" role="group" aria-label="Words position"><button type="button" data-v="Top Left">Top Left</button><button type="button" data-v="Top Middle">Top Middle</button><button type="button" data-v="Top Right">Top Right</button><button type="button" data-v="Middle">Middle</button><button type="button" data-v="Bottom Left">Bottom Left</button><button type="button" data-v="Bottom Middle">Bottom Middle</button></div>
-      <p class="tip">For No Icon (1 Credit) videos. Free videos keep the words at the bottom left.</p>
-    </div>
     <!-- 18 Dec (Fi): Add Your Logo (free). It sits small in the top-right corner of every image. -->
     <label class="f">Your Logo:</label>
     <div class="pick"><button type="button" class="pickbtn" id="logoBtn">Add Your Logo</button></div>
@@ -475,8 +478,7 @@
     <div class="logobox" id="logoBox" hidden><img id="logoImg" alt="Your logo"><button type="button" class="logorm" id="logoRm" aria-label="Remove your logo">×</button></div>
     <p class="tip" id="logoSmall" hidden>Your logo is small and may look blurry on the video. A bigger logo file works best.</p>
     <div id="logoSpotRow" hidden>
-      <label class="f">Where should your logo go?</label>
-      <div class="seg three" id="logoSpot" role="group" aria-label="Logo position"><button type="button" data-v="Top Left">Top Left</button><button type="button" data-v="Top Middle">Top Middle</button><button type="button" data-v="Top Right">Top Right</button><button type="button" data-v="Middle">Middle</button><button type="button" data-v="Bottom Left">Bottom Left</button><button type="button" data-v="Bottom Middle">Bottom Middle</button></div>
+      <div class="lblrow"><label class="f">Where should your logo go?</label><div class="spot9" data-for="logo" role="group" aria-label="Where should your logo go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div></div>
       <p class="tip" id="logoSpotNote"></p>
       <label class="f">How big?</label>
       <div class="seg two" id="logoSize" role="group" aria-label="Logo size"><button type="button" data-v="Small">Small</button><button type="button" data-v="Medium">Medium</button></div>
@@ -565,9 +567,9 @@
     shape: '16:9', quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
     playing: false, t: 0, recording: false,
     logo: null,            // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
-    logoSpot: 'Top Right', // where it goes (the customer picks; Top Right if they don't)
-    logoSize: 'Small',     // Small = the same size as the fionah.com mark (the start); Medium is bigger
-    wordSpot: 'Bottom Left' // 31 Dec (Fi): where the words go on No Icon (1 Credit) videos, the same spots as the logo
+    logoSpot: 'TR',        // where it goes (the customer picks; TR = Top Right if they don't). 31 Dec: TL TM TR ML M MR BL BM BR
+    spots: { headline: 'BL', subline: 'BL', closing: 'BL' },   // 31 Dec (Fi): where each line of words goes (paid videos only)
+    logoSize: 'Small'      // Small = the same size as the fionah.com mark (the start); Medium is bigger
   };
   const AUTO = ['in', 'right', 'out', 'left'];
   const MOTIONS = [
@@ -1142,44 +1144,72 @@
     } catch (e) { s.lightMid = 0; }
     return s.lightMid;
   }
-  function drawThanks(text, alpha, dark) {   // Thank you, next to the Intro/Details words (or in the words' spot when there are none)
+  function drawThanks(text, alpha, dark) {   // Thank you: in its own spot (paid) or just above the Intro/Details words (free)
     if (!text || alpha <= 0) return;
-    const W = cv.width, H = cv.height, u = Math.min(W, H), pad = u * 0.07, maxW = W - pad * 2;
-    const cf = curlyFont(), k = cf ? (FONT_SCALE[cf] || 1.25) : 1;
-    const fam = cf ? `400 {s}px '${cf}', Arial, sans-serif` : '700 {s}px Arial, Arimo, Helvetica, sans-serif';
-    const f = fitLines(text, fam, u * 0.05 * k, u * 0.036 * k, maxW, 2);
-    const sp = wordSpotNow(), al = spotAlign(sp, W, pad);
-    ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = al.align; ctx.textBaseline = 'alphabetic';
+    const W = cv.width, H = cv.height, u = Math.min(W, H);
+    const it = wordLayout(W, H).items.closing;
+    if (!it) return;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = it.align; ctx.textBaseline = 'alphabetic';
     ctx.shadowColor = dark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.6)'; ctx.shadowBlur = u * 0.025;
-    ctx.fillStyle = dark ? '#16131c' : '#ffffff';
-    const lh = f.size * 1.2, n = f.lines.length;
-    if (/Bottom/.test(sp)) {   // just above the words (or at the bottom, above a bottom logo)
-      let yb = wordsTop != null ? wordsTop : H - pad - logoLift(W, H);
-      for (let i = n - 1; i >= 0; i--) { ctx.fillText(f.lines[i], al.x, yb, maxW); yb -= lh; }
-    } else {                   // Top or Middle: just under the words
-      let yb = wordsBottom != null ? wordsBottom + f.size * 1.1
-        : sp === 'Middle' ? Math.round(H / 2 - lh * n / 2 + f.size) + middleDrop(W, H)
-        : topStart(W, H) + f.size;
-      for (let i = 0; i < n; i++) { ctx.fillText(f.lines[i], al.x, yb, maxW); yb += lh; }
-    }
+    ctx.fillStyle = dark ? '#16131c' : '#ffffff'; ctx.font = it.font;
+    it.f.lines.forEach((l, i) => ctx.fillText(l, it.x, it.ys[i], it.maxW));
     ctx.restore();
   }
-  // ---------- where the words go (31 Dec, Fi): No Icon (1 Credit) videos pick a spot, just like the logo ----------
-  // Free videos (and the free choice under Preview) always keep the words at the bottom left.
-  function wordSpotNow() { try { return roomy() ? (S.wordSpot || 'Bottom Left') : 'Bottom Left'; } catch (e) { return 'Bottom Left'; } }
-  function spotAlign(sp, W, pad) {
-    return /Left/.test(sp) ? { align: 'left', x: pad } : /Right/.test(sp) ? { align: 'right', x: W - pad } : { align: 'center', x: W / 2 };
-  }
-  function topStart(W, H) {   // top line for words at the top: clear of the phone app buttons, and under a top logo
-    const u = Math.min(W, H), tall = H > W * 1.5;
-    let y = u * 0.07 + (tall ? H * 0.07 : 0);
-    if (S.logo && /Top/.test(S.logoSpot || '')) { const b = logoBox(W, H); y = Math.max(y, b.y + b.h + u * 0.035); }
-    return y;
-  }
-  function middleDrop(W, H) {   // a logo in the middle: the words sit just under it
-    if (!S.logo || S.logoSpot !== 'Middle') return 0;
-    const b = logoBox(W, H), u = Math.min(W, H);
-    return Math.round(b.h / 2 + u * 0.1);
+  // ---------- where the words go (31 Dec, Fi) ----------
+  // Paid videos (1 Credit, No Icon): Intro, Details and Thank you each pick one of nine spots
+  // (TL TM TR / ML M MR / BL BM BR). Free videos keep the old look: everything at the bottom left.
+  // Lines in the same spot stack neatly (never on top of each other). Lines in the same row share the width.
+  // Words in the same row as the logo move away from it (under a top or middle logo, above a bottom logo).
+  const FREE_LOGO = ['TL', 'TM', 'TR', 'M', 'BL', 'BM'];   // free videos: the six logo spots they always had (BR is the fionah.com mark)
+  const spotRow = sp => sp[0] === 'T' ? 'T' : sp[0] === 'B' ? 'B' : 'M';
+  const spotCol = sp => sp.length < 2 ? 'M' : sp[1] === 'L' ? 'L' : sp[1] === 'R' ? 'R' : 'M';
+  function paidNow() { try { return roomy(); } catch (e) { return false; } }
+  function spotsNow() { return paidNow() ? S.spots : { headline: 'BL', subline: 'BL', closing: 'BL' }; }
+  function logoSpotNow() { const sp = S.logoSpot || 'TR'; return paidNow() || FREE_LOGO.includes(sp) ? sp : 'TR'; }
+  let wordsCl = '';   // the Thank you words (set in draw), so the layout never jumps when they appear
+  function wordLayout(W, H) {
+    const u = Math.min(W, H), pad = u * 0.07, gap = u * 0.04, tall = H > W * 1.5, sp = spotsNow();
+    const safe = id => wordsOk(id) ? $(id).value.trim() : '';
+    const texts = { headline: safe('headline'), subline: safe('subline'), closing: wordsCl };
+    const cf = curlyFont(), k = cf ? (FONT_SCALE[cf] || 1.25) : 1;
+    const famC = cf ? `400 {s}px '${cf}', Arial, sans-serif` : '700 {s}px Arial, Arimo, Helvetica, sans-serif';
+    const famS = '400 {s}px Arial, Arimo, Helvetica, sans-serif';
+    const spec = { headline: [famC, 0.068 * k, 0.05 * k, 1.18], subline: [famS, 0.038, 0.03, 1.35], closing: [famC, 0.05 * k, 0.036 * k, 1.2] };
+    const keys = ['headline', 'subline', 'closing'].filter(id => texts[id]);
+    const rowCols = { T: new Set(), M: new Set(), B: new Set() }, groups = {};
+    keys.forEach(id => { rowCols[spotRow(sp[id])].add(spotCol(sp[id])); (groups[sp[id]] = groups[sp[id]] || []).push(id); });
+    const lg = S.logo ? logoSpotNow() : null, lb = lg ? logoBox(W, H) : null, sp2 = u * 0.012;
+    const items = {};
+    for (const g in groups) {
+      const r = spotRow(g), c = spotCol(g), cols = rowCols[r];
+      const nc = cols.has('M') && cols.size > 1 ? 3 : cols.size;
+      const maxW = (W - 2 * pad - gap * (nc - 1)) / nc;
+      const x = c === 'L' ? pad : c === 'R' ? W - pad : W / 2, align = c === 'L' ? 'left' : c === 'R' ? 'right' : 'center';
+      const order = r === 'B' ? ['closing', 'headline', 'subline'] : ['headline', 'subline', 'closing'];
+      const its = groups[g].slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(id => {
+        const [fam, s0, s1, lh] = spec[id], f = fitLines(texts[id], fam, u * s0, u * s1, maxW, 2);
+        return { id, f, font: fam.replace('{s}', Math.round(f.size)), lh, x, align, maxW, ys: [] };
+      });
+      if (r === 'B') {   // from the bottom up (as before): Details, then Intro, then Thank you
+        let yb = H - pad - (lg && spotRow(lg) === 'B' ? Math.max(0, (H - u * 0.07) - lb.y + u * 0.03) : 0);
+        for (let j = its.length - 1; j >= 0; j--) {
+          const it = its[j];
+          for (let i = it.f.lines.length - 1; i >= 0; i--) { it.ys[i] = yb; yb -= it.f.size * it.lh; }
+          yb -= sp2;
+        }
+      } else {           // from the top down: Intro, then Details, then Thank you
+        let y;
+        if (r === 'T') { y = u * 0.07 + (tall ? H * 0.07 : 0); if (lg && spotRow(lg) === 'T') y = Math.max(y, lb.y + lb.h + u * 0.035); }
+        else {
+          const core = its.filter(it => it.id !== 'closing'), use = core.length ? core : its;
+          const hc = use.reduce((a, it) => a + it.f.size * it.lh * it.f.lines.length, 0) + (use.length > 1 ? sp2 : 0);
+          y = H / 2 - hc / 2; if (lg && spotRow(lg) === 'M') y = Math.max(y, lb.y + lb.h + u * 0.04);
+        }
+        its.forEach((it, j) => { if (j) y += sp2; it.f.lines.forEach((l, i) => { y += it.f.size * (i ? it.lh : 1.0); it.ys[i] = y; }); y += it.f.size * (it.lh - 1); });
+      }
+      its.forEach(it => { items[it.id] = it; });
+    }
+    return { items, rows: rowCols };
   }
   // split text into at most `max` lines that fit `maxW` (long addresses wrap neatly)
   function wrap(text, maxW, max) {
@@ -1205,59 +1235,28 @@
     ctx.font = weightFamily.replace('{s}', Math.round(s));
     return { lines: wrap(text, maxW, max), size: s };
   }
-  let wordsTop = null, wordsBottom = null;
   function drawText(main, sub, alpha, si) {
     if (!main && !sub || alpha <= 0) return;
     const W = cv.width, H = cv.height, u = Math.min(W, H);
     const dark = wordsDark(si);   // dark words on light images, white words on dark images
-    const pad = u * 0.07, maxW = W - pad * 2, sp = wordSpotNow(), al = spotAlign(sp, W, pad);
-    // soft band behind the words: from the bottom (as before), from the top, or across the middle (31 Dec)
+    const L = wordLayout(W, H), sp = spotsNow();
+    // a soft band behind each row that has Intro or Details: from the bottom (as before), from the top, or across the middle
     const bandC = dark ? '255,255,255' : '0,0,0', bandA = dark ? 0.55 : 0.62;
-    let g;
-    if (/Top/.test(sp)) { g = ctx.createLinearGradient(0, 0, 0, H * 0.5); g.addColorStop(0, `rgba(${bandC},${bandA})`); g.addColorStop(1, `rgba(${bandC},0)`); }
-    else if (sp === 'Middle') { g = ctx.createLinearGradient(0, H * 0.2, 0, H * 0.8); g.addColorStop(0, `rgba(${bandC},0)`); g.addColorStop(0.5, `rgba(${bandC},${bandA * 0.8})`); g.addColorStop(1, `rgba(${bandC},0)`); }
-    else { g = ctx.createLinearGradient(0, H * 0.5, 0, H); g.addColorStop(0, `rgba(${bandC},0)`); g.addColorStop(1, `rgba(${bandC},${bandA})`); }
-    const gy = /Top/.test(sp) ? 0 : sp === 'Middle' ? H * 0.2 : H * 0.5, gh = sp === 'Middle' ? H * 0.6 : H * 0.5;
-    ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(0, gy, W, gh);
-    ctx.textAlign = al.align; ctx.textBaseline = 'alphabetic';
+    const rows = new Set(['headline', 'subline'].filter(id => L.items[id]).map(id => spotRow(sp[id])));
+    ctx.globalAlpha = alpha;
+    rows.forEach(r => {
+      let g;
+      if (r === 'T') { g = ctx.createLinearGradient(0, 0, 0, H * 0.5); g.addColorStop(0, `rgba(${bandC},${bandA})`); g.addColorStop(1, `rgba(${bandC},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.5); }
+      else if (r === 'M') { g = ctx.createLinearGradient(0, H * 0.2, 0, H * 0.8); g.addColorStop(0, `rgba(${bandC},0)`); g.addColorStop(0.5, `rgba(${bandC},${bandA * 0.8})`); g.addColorStop(1, `rgba(${bandC},0)`); ctx.fillStyle = g; ctx.fillRect(0, H * 0.2, W, H * 0.6); }
+      else { g = ctx.createLinearGradient(0, H * 0.5, 0, H); g.addColorStop(0, `rgba(${bandC},0)`); g.addColorStop(1, `rgba(${bandC},${bandA})`); ctx.fillStyle = g; ctx.fillRect(0, H * 0.5, W, H * 0.5); }
+    });
+    ctx.textBaseline = 'alphabetic';
     ctx.shadowColor = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)'; ctx.shadowBlur = u * 0.02;
-    // measure both parts first, so they can be placed from the top, the middle or the bottom
-    const cf = curlyFont(), k = cf ? (FONT_SCALE[cf] || 1.25) : 1;
-    const fam = cf ? `400 {s}px '${cf}', Arial, sans-serif` : '700 {s}px Arial, Arimo, Helvetica, sans-serif';
-    const fm = main ? fitLines(main, fam, u * 0.068 * k, u * 0.05 * k, maxW, 2) : null;
-    const fs = sub ? fitLines(sub, '400 {s}px Arial, Arimo, Helvetica, sans-serif', u * 0.038, u * 0.03, maxW, 2) : null;
-    const mainCol = dark ? '#16131c' : '#ffffff', subCol = dark ? '#3b3226' : '#e9dcc4';
-    const font = f => f === fm ? fam.replace('{s}', Math.round(fm.size)) : '400 ' + Math.round(fs.size) + 'px Arial, Arimo, Helvetica, sans-serif';
-    wordsTop = null; wordsBottom = null;
-    if (/Bottom/.test(sp)) {   // as before: Details at the bottom, Intro above it (a bottom logo pushes them up)
-      let yb = H - pad - logoLift(W, H);
-      if (fs) {
-        ctx.font = font(fs); ctx.fillStyle = subCol;
-        for (let i = fs.lines.length - 1; i >= 0; i--) { ctx.fillText(fs.lines[i], al.x, yb, maxW); yb -= fs.size * 1.35; }
-        yb -= u * 0.012;
-      }
-      if (fm) {
-        ctx.font = font(fm); ctx.fillStyle = mainCol;
-        let top = yb;
-        for (let i = fm.lines.length - 1; i >= 0; i--) { ctx.fillText(fm.lines[i], al.x, yb, maxW); top = yb; yb -= fm.size * 1.18; }
-        yb = top - fm.size * 1.0;
-      }
-      wordsTop = yb;   // Thank you sits just above these words
-    } else {                   // Top or Middle: Intro first, Details under it
-      const hm = fm ? fm.size * 1.18 * fm.lines.length : 0, hs = fs ? fs.size * 1.35 * fs.lines.length + (fm ? u * 0.012 : 0) : 0;
-      let y = sp === 'Middle' ? H / 2 - (hm + hs) / 2 + middleDrop(W, H) : topStart(W, H);
-      if (fm) {
-        ctx.font = font(fm); ctx.fillStyle = mainCol;
-        for (let i = 0; i < fm.lines.length; i++) { y += fm.size * (i ? 1.18 : 1.0); ctx.fillText(fm.lines[i], al.x, y, maxW); }
-        y += fm.size * 0.18;
-      }
-      if (fs) {
-        ctx.font = font(fs); ctx.fillStyle = subCol;
-        if (fm) y += u * 0.012;
-        for (let i = 0; i < fs.lines.length; i++) { y += fs.size * (i ? 1.35 : 1.1); ctx.fillText(fs.lines[i], al.x, y, maxW); }
-      }
-      wordsBottom = y;   // Thank you sits just under these words
-    }
+    [['headline', dark ? '#16131c' : '#ffffff'], ['subline', dark ? '#3b3226' : '#e9dcc4']].forEach(([id, col]) => {
+      const it = L.items[id]; if (!it) return;
+      ctx.font = it.font; ctx.fillStyle = col; ctx.textAlign = it.align;
+      it.f.lines.forEach((l, i) => ctx.fillText(l, it.x, it.ys[i], it.maxW));
+    });
     ctx.shadowBlur = 0; ctx.globalAlpha = 1; ctx.textAlign = 'left';
   }
 
@@ -1277,7 +1276,7 @@
     const safe = id => wordsOk(id) ? $(id).value.trim() : '';   // blocked words are never drawn
     const h = safe('headline'), sl = safe('subline'), cl = safe('closing');
     // Intro and Details stay on EVERY image (Fi, 2 Dec); their colour follows each image, blending during the soft fades
-    wordsTop = null; wordsBottom = null;
+    wordsCl = cl;   // 31 Dec: Thank you keeps its place in the layout, so nothing jumps when it appears
     if (h || sl) {
       const a = easeSine(clamp((t - 1) / 1.2));
       if (k > 0 && local < tr) { const e = easeSine(local / tr); drawText(h, sl, a * (1 - e), k - 1); drawText(h, sl, a * e, k); }
@@ -1309,15 +1308,16 @@
     const L = S.logo, u = Math.min(W, H), pad = Math.round(u * 0.035), tall = H > W * 1.5;
     const med = S.logoSize === 'Medium';   // Small: as tall as the fionah.com mark (7.5%); Medium: 12%
     const k = Math.min(u * (med ? 0.12 : 0.075) / L.height, u * (med ? 0.36 : 0.25) / L.width);
-    const w = Math.round(L.width * k), h = Math.round(L.height * k), sp = S.logoSpot || 'Top Right';
-    const x = /Left/.test(sp) ? Math.round(u * 0.07) : /Right/.test(sp) ? W - pad - w : Math.round((W - w) / 2);
-    const y = sp === 'Middle' ? Math.round((H - h) / 2)
-      : /Bottom/.test(sp) ? H - Math.round(u * 0.05) - h - (tall ? Math.round(H * 0.12) : 0)
+    const w = Math.round(L.width * k), h = Math.round(L.height * k), sp = logoSpotNow();
+    const c = spotCol(sp), r = spotRow(sp);
+    const x = c === 'L' ? Math.round(u * 0.07) : c === 'R' ? W - pad - w : Math.round((W - w) / 2);
+    const y = r === 'M' ? Math.round((H - h) / 2)
+      : r === 'B' ? H - Math.round(u * 0.05) - h - (tall ? Math.round(H * 0.12) : 0)
       : pad + (tall ? Math.round(H * 0.07) : 0);
     return { x, y, w, h };
   }
   function logoLift(W, H) {   // how far the words move up for a logo at the bottom
-    if (!S.logo || !/Bottom/.test(S.logoSpot || '')) return 0;
+    if (!S.logo || spotRow(logoSpotNow()) !== 'B') return 0;
     const b = logoBox(W, H), u = Math.min(W, H);
     return Math.max(0, (H - u * 0.07) - b.y + u * 0.03);
   }
@@ -1363,23 +1363,30 @@
     S.logo = c; showLogo();
   });
   $('logoRm').addEventListener('click', () => { S.logo = null; showLogo(); });
-  const SPOT_NOTES = { 'Bottom Left': 'If you add Intro or Details words, they move up so your logo fits underneath.', 'Bottom Middle': 'If you add Intro or Details words, they move up so your logo fits underneath.' };
-  function spotUpd() {
-    document.querySelectorAll('#logoSpot button').forEach(x => x.classList.toggle('on', x.dataset.v === S.logoSpot));
+  const SPOT_NOTES = { BL: 'Words at the bottom move up so your logo fits underneath.', BM: 'Words at the bottom move up so your logo fits underneath.', BR: 'Words at the bottom move up so your logo fits underneath.' };
+  // 31 Dec (Fi): the nine small spot buttons. Words: paid (credit) videos only. Logo: all nine for paid videos, the first six spots for free videos.
+  function spot9Upd() {
+    let n = 0; try { n = credits(); } catch (e) {}
+    if (!(n > 0) && !FREE_LOGO.includes(S.logoSpot)) S.logoSpot = 'TR';
+    document.querySelectorAll('.spot9').forEach(g => {
+      const id = g.dataset.for, cur = id === 'logo' ? S.logoSpot : S.spots[id];
+      if (id !== 'logo') g.hidden = !(n > 0);
+      g.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('on', b.dataset.v === cur);
+        b.setAttribute('aria-pressed', b.dataset.v === cur ? 'true' : 'false');
+        if (id === 'logo') b.disabled = !(n > 0) && !FREE_LOGO.includes(b.dataset.v);
+      });
+    });
     $('logoSpotNote').textContent = SPOT_NOTES[S.logoSpot] || '';
   }
-  document.querySelectorAll('#logoSpot button').forEach(b => b.addEventListener('click', () => { S.logoSpot = b.dataset.v; spotUpd(); draw(S.t); }));
-  spotUpd();
+  document.querySelectorAll('.spot9').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    if (g.dataset.for === 'logo') S.logoSpot = b.dataset.v; else S.spots[g.dataset.for] = b.dataset.v;
+    spot9Upd(); draw(S.t);
+  })));
+  spot9Upd();
   function sizeUpd() { document.querySelectorAll('#logoSize button').forEach(x => x.classList.toggle('on', x.dataset.v === S.logoSize)); }
   document.querySelectorAll('#logoSize button').forEach(b => b.addEventListener('click', () => { S.logoSize = b.dataset.v; sizeUpd(); draw(S.t); }));
   sizeUpd();
-  // 31 Dec (Fi): where the words go (No Icon / 1 Credit videos)
-  function wordSpotUpd() {
-    document.querySelectorAll('#wordSpot button').forEach(x => x.classList.toggle('on', x.dataset.v === S.wordSpot));
-    let n = 0; try { n = credits(); } catch (e) {}
-    $('wordSpotRow').hidden = !(n > 0);
-  }
-  document.querySelectorAll('#wordSpot button').forEach(b => b.addEventListener('click', () => { S.wordSpot = b.dataset.v; wordSpotUpd(); draw(S.t); }));
 
   // ---------- free videos: lens mark + 'fionah.com', small in the bottom-right corner (unlimited free videos) ----------
   const lensImg = new Image(); lensImg.src = '../logo.png';
@@ -1491,7 +1498,7 @@
   function updTrial() {
     const n = credits();
     if (n < 1) S.noIcon = false;
-    try { wordSpotUpd(); } catch (e) {}   // 31 Dec: the words spot choice shows only when there are credits
+    try { spot9Upd(); } catch (e) {}   // 31 Dec: the spot buttons follow the credits
     // 22 Dec (Fi): the two choices under Preview
     const bt = $('buyTile'); if (bt) bt.onclick = () => { if (S.recording) return; if (credits() > 0) { S.noIcon = true; S.freePick = false; updTrial(); draw(S.t); $('makeBtn').onclick(); } else openCredits(); };
     const bl = $('buyLab'); if (bl) bl.innerHTML = n > 0 ? `Without Icon<br>Use 1 Credit<br>(You Have ${n})` : 'Without Icon<br>Buy Credits<br>1 Credit = 1 Video';
