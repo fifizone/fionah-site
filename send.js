@@ -93,9 +93,9 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       pk.style.fontFamily = f ? `'${f}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif';
       pk.style.fontWeight = f ? '400' : '700';
       pk.style.setProperty('font-size', Math.round(22 * k) + 'px', 'important');
-      const words = $('#sbAddr').value.trim(); pk.textContent = words; pk.hidden = !words;   // 5 Dec: show only the customer's own words, like Motion Studio
+      const words = $('#sbIntro').value.trim() || $('#sbAddr').value.trim(); pk.textContent = words; pk.hidden = !words;   // 5 Dec: show only the customer's own words, like Motion Studio
     };
-    $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); fontUpd();
+    $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); $('#sbIntro').addEventListener('input', fontUpd); fontUpd();
 
     // letter counters (More Details 40, Fi 21 Dec)
     box.querySelectorAll('input[data-lim]').forEach(inp => {
@@ -173,7 +173,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     // 31 Dec (Fi): nine small spot buttons (TL TM TR / ML M MR / BL BM BR) for More Details, Add Message and the logo.
     // The chosen one is chrome, like the AUD / NZD buttons. The Kitchen gets the full names (e.g. 'Top Left').
     const SPOT_NAMES = { TL: 'Top Left', TM: 'Top Middle', TR: 'Top Right', ML: 'Middle Left', M: 'Middle', MR: 'Middle Right', BL: 'Bottom Left', BM: 'Bottom Middle', BR: 'Bottom Right' };
-    const spots = { sbAddrSpot: 'BM', sbMsgSpot: 'BM', sbLogoSpot: 'TR' };   // BM = where the words have always been; logo starts Top Right
+    const spots = { sbIntroSpot: 'BM', sbAddrSpot: 'BM', sbMsgSpot: 'BM', sbLogoSpot: 'TR' };   // BM = where the words have always been; logo starts Top Right
     let logoSize = 'Small';            // Small = the same size as the fionah.com mark (the start); Medium is bigger
     const SPOT_NOTES = {
       BL: 'Words at the bottom move up so your logo fits underneath.',
@@ -288,7 +288,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     box.fillPack = (receipt, sid) => { if (sid) hiddenRef = sid; if (receipt) $('#sbPack').value = receipt; checkPack(); };   // used by the thank-you page
     try { const saved = localStorage.getItem('fionah-receipt'); if (saved && !/^cs_/.test(saved) && !new URLSearchParams(location.search).get('session_id')) setTimeout(() => box.fillPack(saved), 0); } catch (e) {}
 
-    const wordsOk = () => !guard || (guard.checkWords($('#sbAddr').value).ok && guard.checkWords($('#sbMsg').value).ok);   // the message is checked too (18 Dec)
+    const wordsOk = () => !guard || (guard.checkWords($('#sbIntro').value).ok && guard.checkWords($('#sbAddr').value).ok && guard.checkWords($('#sbMsg').value).ok);   // 31 Dec: Intro is checked too   // the message is checked too (18 Dec)
     function check() {
       if (stopped) { $('.send').disabled = true; $('.note').textContent = ''; return; }
       if (checking) { $('.send').disabled = true; return; }
@@ -326,7 +326,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked || (logo && !$('#sbLogoOk').checked)) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), message: $('#sbMsg').value.trim(), font: $('#sbFont').value, addressSpot: SPOT_NAMES[spots.sbAddrSpot], messageSpot: SPOT_NAMES[spots.sbMsgSpot], notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? SPOT_NAMES[spots.sbLogoSpot] : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { intro: $('#sbIntro').value.trim(), introSpot: SPOT_NAMES[spots.sbIntroSpot], address: $('#sbAddr').value.trim(), message: $('#sbMsg').value.trim(), font: $('#sbFont').value, addressSpot: SPOT_NAMES[spots.sbAddrSpot], messageSpot: SPOT_NAMES[spots.sbMsgSpot], notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? SPOT_NAMES[spots.sbLogoSpot] : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       if (playing) stopSong();
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {

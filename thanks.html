@@ -67,7 +67,7 @@
   .packcard .pkcode{font-size:22px}
   [data-look="night"] .packcard{border-color:#2A2A33}
 </style>
-<link rel="stylesheet" href="send.css?v=31dec">
+<link rel="stylesheet" href="send.css?v=31dec-2">
 <style>
   /* 19 curly fonts Fi picked (free Google Fonts, SIL Open Font License) for the address on the video */
   @font-face{font-family:'Alex Brush';src:url('fonts/curly/alex-brush.woff2') format('woff2');font-display:swap}
@@ -143,6 +143,11 @@
       <div id="sbFontPeek" class="fontpeek" aria-hidden="true" hidden></div>
     </div>
     <!-- 31 Dec (Fi): nine small spot buttons in one line under More Details, Add Message and the logo (TL TM TR / ML M MR / BL BM BR) -->
+    <!-- 31 Dec (Fi): Intro, like Motion Studio (big words; the customer picks the spot) -->
+    <label for="sbIntro">Intro (25 characters):</label>
+    <input type="text" id="sbIntro" maxlength="25" data-lim="25" placeholder="e.g. 12 Sample Street">
+    <div class="spot9" id="sbIntroSpot" role="group" aria-label="Where should your Intro go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div>
+    <div class="cnt" data-for="sbIntro"></div>
     <label for="sbAddr">More Details (40 characters):</label>
     <input type="text" id="sbAddr" maxlength="40" data-lim="40" placeholder="Add Your Description">
     <div class="spot9" id="sbAddrSpot" role="group" aria-label="Where should your More Details go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div>
@@ -197,7 +202,7 @@
     <a class="btn" href="./">Return To Home</a>
   </div>
 <script src="safety/safety.js"></script>
-<script src="send.js?v=31dec"></script>
+<script src="send.js?v=31dec-2"></script>
 <script src="mail.js"></script>
 </body>
 </html>
