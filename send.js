@@ -185,6 +185,11 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     box.querySelectorAll('#sbLogoSize button').forEach(b => b.addEventListener('click', () => { logoSize = b.dataset.v; sizeUpd(); }));
     sizeUpd();
     spotUpd();
+    // 31 Dec (Fi): where the words go (More Details + Add Message). Bottom Middle = where they have always been.
+    let wordSpot = 'Bottom Middle';
+    const wordSpotUpd = () => box.querySelectorAll('#sbWordSpot button').forEach(x => x.classList.toggle('on', x.dataset.v === wordSpot));
+    box.querySelectorAll('#sbWordSpot button').forEach(b => b.addEventListener('click', () => { wordSpot = b.dataset.v; wordSpotUpd(); }));
+    wordSpotUpd();
     const LOGO_BAD = 'This logo cannot be accepted. Please choose another logo.';
     const logoPng = f => new Promise((res, rej) => {
       const img = new Image(), u = URL.createObjectURL(f);
@@ -322,7 +327,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
       e.preventDefault();
       if ($('.send').disabled || stopped || !wordsOk() || !$('#sbAgree').checked || (logo && !$('#sbLogoOk').checked)) return;
       let code = '';                     // the order's Private Code comes from the helper (one code for all videos in the order)
-      const order = { address: $('#sbAddr').value.trim(), message: $('#sbMsg').value.trim(), font: $('#sbFont').value, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
+      const order = { address: $('#sbAddr').value.trim(), message: $('#sbMsg').value.trim(), font: $('#sbFont').value, wordSpot, notes: '' /* Notes box removed (Fi, 8 Dec): The Cook never read it */, length: pick.len, music: pick.music, song: pick.song, songName: (FM_CLIPS.find(x => x[1] === pick.song) || [''])[0], style: pick.style, shape: pick.shape, logo: logo ? 'Yes' : 'No', logoSpot: logo ? logoSpot : '', logoSize: logo ? logoSize : '', small: photos.map((p, i) => p.small ? i + 1 : 0).filter(Boolean).join(',') };
       if (playing) stopSong();
       $('.send').disabled = true; $('.prog').style.display = 'block';
       try {
