@@ -10,7 +10,7 @@ const STOP_MSG = "Three images could not be accepted, so this order has been sto
 const REPLACE_MSG = "This image cannot be accepted. Please choose another image in its place.";
 const MAX_REFUSED = 3;   // a refused photo can be replaced; the 3rd refused photo stops the order (same rule as The Waitress)
 const BUSY_MSG = "We are very busy right now. Please try again in about an hour.";
-const WORDS_MSG = "Please change the words in More Details or Add Message. fionah does not accept rude, sexual or violent words.";
+const WORDS_MSG = "Please change the words in Intro, Details or Thank you. fionah does not accept rude, sexual or violent words.";
 const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard 3 words)
 {
   const box = document.querySelector('.sendbox:not(.getbox)');
@@ -97,7 +97,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     };
     $('#sbFont').addEventListener('change', fontUpd); $('#sbAddr').addEventListener('input', fontUpd); $('#sbIntro').addEventListener('input', fontUpd); fontUpd();
 
-    // letter counters (More Details 40, Fi 21 Dec)
+    // letter counters (Details 40, Fi 21 Dec)
     box.querySelectorAll('input[data-lim]').forEach(inp => {
       const out = inp.parentElement.querySelector('.cnt[data-for="' + inp.id + '"]');
       const upd = () => { out.textContent = inp.value.length + ' / ' + inp.dataset.lim; };
@@ -170,7 +170,7 @@ const guard = window.fionahSafety;   // safety/safety.js (Guard 1 photos + Guard
     // ---------- Your logo (Fi, 18 Dec): optional and free with every package ----------
     // Checked by the same safety guard as photos. Kept as a PNG (up to 800px) so a see-through background stays see-through.
     let logo = null;                   // { url, data } — data is the PNG (base64) sent to The Kitchen
-    // 31 Dec (Fi): nine small spot buttons (TL TM TR / ML M MR / BL BM BR) for More Details, Add Message and the logo.
+    // 31 Dec (Fi): nine small spot buttons (TL TM TR / ML M MR / BL BM BR) for Details, Thank you and the logo.
     // The chosen one is chrome, like the AUD / NZD buttons. The Kitchen gets the full names (e.g. 'Top Left').
     const SPOT_NAMES = { TL: 'Top Left', TM: 'Top Middle', TR: 'Top Right', ML: 'Middle Left', M: 'Middle', MR: 'Middle Right', BL: 'Bottom Left', BM: 'Bottom Middle', BR: 'Bottom Right' };
     const spots = { sbIntroSpot: 'BM', sbAddrSpot: 'BM', sbMsgSpot: 'BM', sbLogoSpot: 'TR' };   // BM = where the words have always been; logo starts Top Right

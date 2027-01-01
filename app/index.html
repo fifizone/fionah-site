@@ -324,6 +324,11 @@
   #trialTile .pt-buy{background:var(--btn);color:var(--btn-ink);border-radius:var(--r);padding:12px 8px;box-shadow:4px 4px 0 #A9B0BC}
   [data-look="pastel"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   #trialTile .pt-buy .pt-lab{text-decoration:none}
+  /* 2 Jan 2027 (Fi): Continue and Without Icon are the same size as Preview and Close App (240 x 78), one under the other */
+  #trialTile{flex-direction:column;align-items:center;gap:16px;max-width:none;margin:8px 0 14px !important}
+  #trialTile .pt-half{flex:none;box-sizing:border-box;width:240px;max-width:100%;height:78px;padding:4px 6px;flex-direction:row;gap:8px}
+  #trialTile .pt-row{flex:none;gap:3px}
+  #trialTile .pt-lab{line-height:1.25}
   #musicDrop{border:none;background:var(--btn);color:var(--btn-ink);border-radius:var(--r);box-shadow:4px 4px 0 #A9B0BC}
   [data-look="pastel"] #musicDrop{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   #musicDrop.hot{background:var(--soft)}
@@ -463,15 +468,15 @@
       <div id="fontPeek" hidden></div>
     </div>
     <label class="f">Intro:</label>
-    <div class="wbox"><input type="text" id="headline" placeholder="e.g. 12 Sample Street, 1234" maxlength="80"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
+    <div class="wbox"><input type="text" id="headline" maxlength="40"><button type="button" class="wclr" data-for="headline" aria-label="Clear Intro" hidden>✕</button></div>
     <div class="spot9" data-for="headline" role="group" aria-label="Where should your Intro go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div>
-    <div class="cnt" id="headlineCnt" data-lim="25"></div>
+    <div class="cnt" id="headlineCnt" data-lim="40"></div>
     <label class="f">Details:</label>
-    <div class="wbox"><input type="text" id="subline" placeholder="e.g. 3 bed, 2 bath, 2 car" maxlength="80"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
+    <div class="wbox"><input type="text" id="subline" maxlength="40"><button type="button" class="wclr" data-for="subline" aria-label="Clear Details" hidden>✕</button></div>
     <div class="spot9" data-for="subline" role="group" aria-label="Where should your Details go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div>
     <div class="cnt" id="sublineCnt" data-lim="40"></div>
     <label class="f">Thank you:</label>
-    <div class="wbox"><input type="text" id="closing" placeholder="e.g. Thank you for watching" maxlength="80"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
+    <div class="wbox"><input type="text" id="closing" maxlength="40"><button type="button" class="wclr" data-for="closing" aria-label="Clear Thank you" hidden>✕</button></div>
     <div class="spot9" data-for="closing" role="group" aria-label="Where should your Thank you go?"><button type="button" data-v="TL" aria-label="Top Left" title="Top Left">TL</button><button type="button" data-v="TM" aria-label="Top Middle" title="Top Middle">TM</button><button type="button" data-v="TR" aria-label="Top Right" title="Top Right">TR</button><button type="button" data-v="ML" aria-label="Middle Left" title="Middle Left">ML</button><button type="button" data-v="M" aria-label="Middle" title="Middle">M</button><button type="button" data-v="MR" aria-label="Middle Right" title="Middle Right">MR</button><button type="button" data-v="BL" aria-label="Bottom Left" title="Bottom Left">BL</button><button type="button" data-v="BM" aria-label="Bottom Middle" title="Bottom Middle">BM</button><button type="button" data-v="BR" aria-label="Bottom Right" title="Bottom Right">BR</button></div>
     <div class="cnt" id="closingCnt" data-lim="40"></div>
     <!-- 18 Dec (Fi): Add Your Logo (free). It sits small in the top-right corner of every image. -->
@@ -827,13 +832,10 @@
   function countFor(id) {
     const el = $(id), c = $(id + 'Cnt'), lim = Number(c.dataset.lim), n = el.value.trim().length;
     if (!wordsOk(id)) { c.textContent = WORDS_MSG; c.className = 'cnt bad'; return; }
-    if (!n) { c.textContent = `Best up to ${lim} characters`; c.className = 'cnt'; return; }
-    if (n <= lim) { c.textContent = `${n} / ${lim} ✓ fits on one line`; c.className = 'cnt ok'; }
-    else if (n <= lim * 2) { c.textContent = `${n} / ${lim} · will wrap neatly onto 2 lines`; c.className = 'cnt warn'; }
-    else { c.textContent = `${n} / ${lim} · too long — letters will shrink`; c.className = 'cnt bad'; }
+    c.textContent = `${n} / ${lim}`; c.className = 'cnt';   // 1 Jan 2027 (Fi): same counter as the Send forms, 40 for all three
   }
   ['headline', 'subline', 'closing'].forEach(id => { countFor(id); $(id).addEventListener('input', () => { countFor(id); draw(S.t); }); });
-  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); $('closing').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
+  $('wordFont').addEventListener('change', fontChanged); $('headline').addEventListener('input', fontChanged); $('subline').addEventListener('input', fontChanged); $('closing').addEventListener('input', fontChanged); setTimeout(fontChanged, 0);
   // ✕ in each word box: one tap wipes it clean (5 Dec, Fi)
   document.querySelectorAll('.wclr').forEach(b => {
     const el = $(b.dataset.for), show = () => { b.hidden = !el.value.trim(); };
@@ -1135,13 +1137,13 @@
     ctx.globalAlpha = 1;
   }
 
-  // ---------- curly font for the Intro and Thank you words (Details stays plain Arial so it is easy to read) ----------
+  // ---------- curly font for the Intro and Thank you words and Details too (Fi, 1 Jan 2027: all three the same font and size) ----------
   const FONT_SCALE = {'Satisfy':1.25,'Parisienne':1.3,'Sacramento':1.5,'Allura':1.4,'Tangerine':1.7,'Kaushan Script':1.1,'Yellowtail':1.25,'Cookie':1.4,'Lobster':1.1,'Courgette':1.05,'Italianno':1.6,'Rouge Script':1.45,'Petit Formal Script':1.0,'Mr Dafoe':1.35,'Pinyon Script':1.2,'Alex Brush':1.3,'Dancing Script':1.2,'Great Vibes':1.35,'Pacifico':1.0};   // script fonts look smaller than Arial at the same size
   const curlyFont = () => { const v = $('wordFont') ? $('wordFont').value : ''; return FONT_SCALE[v] ? v : ''; };
   function fontChanged() {
     const cf = curlyFont(), pk = $('fontPeek');
     if (pk) { pk.style.fontFamily = cf ? `'${cf}', Arial, sans-serif` : 'Arial, Arimo, Helvetica, sans-serif'; pk.style.fontWeight = cf ? '400' : '700';
-      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); const words = $('headline').value.trim() || $('closing').value.trim(); pk.textContent = words; pk.hidden = !words; }
+      pk.style.setProperty('font-size', Math.round(22 * (cf ? FONT_SCALE[cf] : 1)) + 'px', 'important'); const words = $('headline').value.trim() || $('subline').value.trim() || $('closing').value.trim(); pk.textContent = words; pk.hidden = !words; }
     try { if (cf) document.fonts.load(`48px '${cf}'`).then(() => draw(S.t)); } catch (e) {}
     draw(S.t);
   }
@@ -1201,8 +1203,7 @@
     const texts = { headline: safe('headline'), subline: safe('subline'), closing: wordsCl };
     const cf = curlyFont(), k = cf ? (FONT_SCALE[cf] || 1.25) : 1;
     const famC = cf ? `400 {s}px '${cf}', Arial, sans-serif` : '700 {s}px Arial, Arimo, Helvetica, sans-serif';
-    const famS = '400 {s}px Arial, Arimo, Helvetica, sans-serif';
-    const spec = { headline: [famC, 0.068 * k, 0.05 * k, 1.18], subline: [famS, 0.038, 0.03, 1.35], closing: [famC, 0.05 * k, 0.036 * k, 1.2] };
+    const same = [famC, 0.06482 * k, 0.045 * k, 1.25], spec = { headline: same, subline: same, closing: same };   // 1 Jan 2027 (Fi, 2 Jan): all three the same font and size, like the packages (70 on a 1080 video)
     const keys = ['headline', 'subline', 'closing'].filter(id => texts[id]);
     const rowCols = { T: new Set(), M: new Set(), B: new Set() }, groups = {};
     keys.forEach(id => { rowCols[spotRow(sp[id])].add(spotCol(sp[id])); (groups[sp[id]] = groups[sp[id]] || []).push(id); });
@@ -1216,11 +1217,15 @@
       const x = c === 'L' ? pad : c === 'R' ? W - pad : W / 2, align = c === 'L' ? 'left' : c === 'R' ? 'right' : 'center';
       const order = r === 'B' ? ['closing', 'headline', 'subline'] : ['headline', 'subline', 'closing'];
       const its = groups[g].slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(id => {
-        const [fam, s0, s1, lh] = spec[id], f = fitLines(texts[id], fam, u * s0, u * s1, maxW, 2);
+        const [fam, s0, s1, lh] = spec[id], f = fitWords(texts[id], fam, u * s0, u * s1, maxW, W > H && nc === 1);
         return { id, f, font: fam.replace('{s}', Math.round(f.size)), lh, x, align, maxW, ys: [] };
       });
       if (r === 'B') {   // from the bottom up (as before): Details, then Intro, then Thank you
         let yb = H - pad - (lg && spotRow(lg) === 'B' ? Math.max(0, (H - u * 0.07) - lb.y + u * 0.03) : 0);
+        if (showMark()) {   // free videos (Fi, 1 Jan 2027): words that reach the fionah.com icon (bottom right) move up, so they never cover it
+          const low = its[its.length - 1]; ctx.font = low.font;
+          if (x + Math.max(...low.f.lines.map(l => ctx.measureText(l).width)) > W - u * 0.32) yb = Math.min(yb, H - u * 0.15);
+        }
         for (let j = its.length - 1; j >= 0; j--) {
           const it = its[j];
           for (let i = it.f.lines.length - 1; i >= 0; i--) { it.ys[i] = yb; yb -= it.f.size * it.lh; }
@@ -1259,6 +1264,11 @@
     if (lines.length > max) { const keep = lines.slice(0, max - 1); keep.push(lines.slice(max - 1).join(' ')); return keep; }
     return lines;
   }
+  // wide videos: long words get a little smaller to stay on one line; if that is not enough (or on tall videos) they go onto 2 lines
+  function fitWords(text, fam, size, minSize, maxW, oneLine) {
+    if (oneLine) { const f = fitLines(text, fam, size, size * 0.7, maxW, 1); ctx.font = fam.replace('{s}', Math.round(f.size)); if (f.lines.every(l => ctx.measureText(l).width <= maxW)) return f; }
+    return fitLines(text, fam, size, minSize, maxW, 2);
+  }
   function fitLines(text, weightFamily, size, minSize, maxW, max) {
     let s = size, lines;
     for (; s >= minSize; s *= 0.94) {
@@ -1287,7 +1297,7 @@
     });
     ctx.textBaseline = 'alphabetic';
     ctx.shadowColor = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)'; ctx.shadowBlur = u * 0.02;
-    [['headline', dark ? '#16131c' : '#ffffff'], ['subline', dark ? '#3b3226' : '#e9dcc4']].forEach(([id, col]) => {
+    [['headline', dark ? '#16131c' : '#ffffff'], ['subline', dark ? '#16131c' : '#ffffff']].forEach(([id, col]) => {
       const it = L.items[id]; if (!it) return;
       ctx.font = it.font; ctx.fillStyle = col; ctx.textAlign = it.align;
       it.f.lines.forEach((l, i) => ctx.fillText(l, it.x, it.ys[i], it.maxW));
