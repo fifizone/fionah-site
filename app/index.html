@@ -1968,6 +1968,7 @@
       <p>${name} · ${mb} MB</p>
       <div class="acts"><button class="b1" id="closeR">Close</button><button class="b2" id="saveR">⬇ Save Video</button></div>
       <div class="msg" id="saveMsg"></div>
+      <p class="tip" id="saveTip">Only your video is saved. Your photos stay just as they are.</p>
       <p class="tip" id="sizeNote" hidden></p>
       ${ext === 'webm' ? '<p class="tip">This device made a .webm file. It plays on YouTube, Facebook and Android. For Instagram on iPhone you may need a free converter app to .mp4.</p>' : ''}`);
     box.classList.add('credbox');          // the box scrolls on small screens, so Save Video is always reachable
@@ -1985,6 +1986,9 @@
       const file = new File([blob], name, { type: blob.type });
       const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
       btn.textContent = canShare ? '⬇ Save / Share' : '⬇ Download';
+      $('saveTip').textContent = canShare   // 1 Jan (Fi): reassure customers that only the video is saved
+        ? 'Tap Save / Share, then choose Save Video. Only your video is saved. Your photos stay just as they are.'
+        : 'Tap Download. Only your video is saved. Your photos stay just as they are.';
       btn.onclick = async () => {
         msg.className = 'msg';
         if (canShare) {
