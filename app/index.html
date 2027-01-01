@@ -177,6 +177,8 @@
   .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .seg.three{grid-template-columns:repeat(3,1fr)}
   .seg.two{grid-template-columns:repeat(2,1fr)}
+  .seg.five{grid-template-columns:repeat(5,1fr)}
+  .seg.two{grid-template-columns:repeat(2,1fr)}
   .seg button{background:var(--btn);border:none;color:var(--btn-ink);box-shadow:4px 4px 0 #A9B0BC;border-radius:var(--r);padding:10px 4px;font:inherit;font-size:13px;line-height:1.35}
   .seg button small{color:inherit;font-size:11px}
   .seg button.on{border:none;background:var(--chrome);color:#111014}
@@ -427,18 +429,19 @@
     <div class="presets one" id="presets" hidden></div>
     <p class="tip" id="presetNote" style="display:none"></p>
     <label class="f">Screen Size:</label>
-    <div class="seg" id="shape">
-      <button data-v="16:9" class="on">Wide<br><small>16:9</small></button>
+    <div class="seg five" id="shape">
+      <button data-v="auto" class="on">Auto<br><small>match</small></button>
+      <button data-v="16:9">Wide<br><small>16:9</small></button>
       <button data-v="9:16">Reels<br><small>9:16</small></button>
       <button data-v="4:5">Post<br><small>4:5</small></button>
       <button data-v="1:1">Square<br><small>1:1</small></button>
     </div>
+    <p class="tip" id="autoNote">Auto: mostly wide photos make a Wide (16:9) video. Mostly tall photos make a Reels (9:16) video.</p>
 
     <label class="f">File size:</label>
-    <div class="seg three" id="size">
+    <div class="seg two" id="size">
       <button data-v="small">Small<br><small>720 · for sharing</small></button>
       <button data-v="balanced" class="on">Balanced<br><small>1080</small></button>
-      <button data-v="best">Best<br><small>1080</small></button>
     </div>
 
     <details class="warntile finetune"><summary>Fine Tune (Optional)</summary>
@@ -568,7 +571,7 @@
   // ---------- state ----------
   const S = {
     slides: [],            // {src: canvas, thumb, motion:'auto'|...}
-    shape: '16:9', quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
+    shape: '16:9', autoShape: true, quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
     playing: false, t: 0, recording: false,
     logo: null,            // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
     logoSpot: 'TR',        // where it goes (the customer picks; TR = Top Right if they don't). 31 Dec: TL TM TR ML M MR BL BM BR
@@ -720,6 +723,7 @@
   function resolveMotion(i) { const m = S.slides[i].motion; return m === 'auto' ? AUTO[i % AUTO.length] : m; }
 
   function renderList() {
+    try { autoShapeNow(); } catch (e) {}
     const L = $('list'); L.innerHTML = '';
     S.slides.forEach((s, i) => {
       const r = document.createElement('div'); r.className = 'row';
@@ -752,10 +756,33 @@
     $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       if (S.recording) return;
       $(id).querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on');
-      S[key] = num ? Number(b.dataset.v) : b.dataset.v;
+      if (key === 'shape') {   // 1 Jan (Fi): Auto picks Wide or Reels from the photos, so less is cut off
+        S.autoShape = b.dataset.v === 'auto';
+        S.shape = S.autoShape ? pickAutoShape() : b.dataset.v;
+        autoInfo();
+      } else S[key] = num ? Number(b.dataset.v) : b.dataset.v;
       if (key !== 'strength') clearPreset();
       sizeCanvas(); renderStats(); draw(S.t);
     }));
+  }
+  function pickAutoShape() {   // most photos tall = Reels 9:16, otherwise Wide 16:9
+    let tall = 0, wide = 0;
+    S.slides.forEach(s => { if (s.src.height > s.src.width) tall++; else wide++; });
+    return tall > wide ? '9:16' : '16:9';
+  }
+  function autoInfo() {
+    const n = $('autoNote'); if (!n) return;
+    if (!S.autoShape) { n.hidden = true; return; }
+    n.hidden = false;
+    n.textContent = !S.slides.length
+      ? 'Auto: mostly wide photos make a Wide (16:9) video. Mostly tall photos make a Reels (9:16) video.'
+      : (S.shape === '9:16' ? 'Auto: your photos are mostly tall, so your video is Reels (9:16).' : 'Auto: your photos are mostly wide, so your video is Wide (16:9).');
+  }
+  function autoShapeNow() {   // called whenever the photo list changes
+    if (!S.autoShape) return;
+    const v = pickAutoShape();
+    if (v !== S.shape) { S.shape = v; sizeCanvas(); }
+    autoInfo();
   }
   seg('shape', 'shape'); seg('size', 'size');
   // speed: 0 = no movement … 8 = fastest (4 = the old 'Buttery')
@@ -777,7 +804,7 @@
   function clearPreset() { if (!S.preset) return; S.preset = null; $('presets').querySelectorAll('button').forEach(b => b.classList.remove('on')); $('presetNote').innerHTML = ''; }
   function applyPreset(key) {
     const P = PRESETS[key]; if (!P) return;
-    S.preset = key; S.shape = P.shape; S.size = P.size; S.quality = P.size === 'small' ? 720 : 1080;
+    S.preset = key; S.autoShape = false; S.shape = P.shape; S.size = P.size; S.quality = P.size === 'small' ? 720 : 1080;
     let img = P.img, tr = P.tr, extra = '';
     const n = S.slides.length;
     if (P.max && n) {
