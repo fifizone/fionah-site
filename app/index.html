@@ -320,15 +320,13 @@
   /* 29 Nov (Fi): only clickable things look like buttons. "Continue to create unlimited videos" = plain white card; Buy Credits + Tap To Add Music = clickable tiles */
   #trialTile{background:none !important;box-shadow:none !important;padding:0 !important;gap:10px}
   #trialTile .pt-line{display:none}
-  #trialTile .pt-free{background:#FFFFFF;color:#111014;border-radius:var(--r);padding:14px 8px;box-shadow:inset 0 0 0 1px #DCE9E6}
+  #trialTile .pt-free{background:var(--btn);color:var(--btn-ink);border-radius:var(--r);padding:12px 8px;box-shadow:4px 4px 0 #A9B0BC}
   #trialTile .pt-buy{background:var(--btn);color:var(--btn-ink);border-radius:var(--r);padding:12px 8px;box-shadow:4px 4px 0 #A9B0BC}
-  [data-look="pastel"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
-  #trialTile .pt-buy .pt-lab{text-decoration:none}
-  /* 2 Jan 2027 (Fi): Continue and Without Icon are the same size as Preview and Close App (240 x 78), one under the other */
-  #trialTile{flex-direction:column;align-items:center;gap:16px;max-width:none;margin:8px 0 14px !important}
-  #trialTile .pt-half{flex:none;box-sizing:border-box;width:240px;max-width:100%;height:78px;padding:4px 6px;flex-direction:row;gap:8px}
-  #trialTile .pt-row{flex:none;gap:3px}
-  #trialTile .pt-lab{line-height:1.25}
+  [data-look="pastel"] #trialTile .pt-free,[data-look="pastel"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
+  #trialTile .pt-free .pt-lab,#trialTile .pt-buy .pt-lab{text-decoration:none}
+  /* 2 Jan 2027 (Fi): Continue matches Without Icon (green edge, shadow, no underline); the two sit side by side again */
+  #trialTile .pt-half{min-width:0 !important}   /* so both fit on the smallest phones */
+  @media (max-width:375px){#trialTile .pt-half{padding-left:3px;padding-right:3px}}
   #musicDrop{border:none;background:var(--btn);color:var(--btn-ink);border-radius:var(--r);box-shadow:4px 4px 0 #A9B0BC}
   [data-look="pastel"] #musicDrop{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   #musicDrop.hot{background:var(--soft)}
@@ -373,7 +371,7 @@
   [data-look="purple"] .b2:disabled::after{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #C9C1F0}
   [data-look="purple"] header .brand .title,[data-look="purple"] header .brand .title span{color:#FFFFFF}
   [data-look="purple"] .warntile summary{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
-  [data-look="purple"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
+  [data-look="purple"] #trialTile .pt-free,[data-look="purple"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
   [data-look="purple"] #musicDrop{box-shadow:inset 0 0 0 1.5px #4B33C4,4px 4px 0 #A9B0BC}
   [data-look="purple"] input[type=range]{accent-color:#4B33C4}
   [data-look="purple"] .iconpick button{border-color:#4B33C4}
