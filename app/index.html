@@ -429,11 +429,11 @@
     <p class="tip" id="presetNote" style="display:none"></p>
     <label class="f">Screen Size:</label>
     <div class="seg three" id="shape">
-      <button data-v="16:9" class="on">Wide<br><small>16:9</small></button>
+      <button data-v="16:9">Wide<br><small>16:9</small></button>
       <button data-v="9:16">Reels<br><small>9:16</small></button>
-      <button data-v="auto">Match My<br><small>Images</small></button>
+      <button data-v="auto" class="on">Match My<br><small>Images</small></button>
     </div>
-    <p class="tip" id="autoNote" hidden></p>
+    <p class="tip" id="autoNote">Match My Images: mostly wide images make a Wide (16:9) video. Mostly tall images make a Reels (9:16) video.</p>
 
     <label class="f">File size:</label>
     <div class="seg two" id="size">
@@ -568,7 +568,7 @@
   // ---------- state ----------
   const S = {
     slides: [],            // {src: canvas, thumb, motion:'auto'|...}
-    shape: '16:9', autoShape: false, quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
+    shape: '16:9', autoShape: true, quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
     playing: false, t: 0, recording: false,
     logo: null,            // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
     logoSpot: 'TR',        // where it goes (the customer picks; TR = Top Right if they don't). 31 Dec: TL TM TR ML M MR BL BM BR
