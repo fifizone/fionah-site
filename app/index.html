@@ -267,7 +267,7 @@
   /* uniform main buttons, same as the homepage top buttons (Fi, 3 Dec): 240 wide, 78 tall; rows of choices (shape, size) stay as they are */
   .pickbtn,#previewBtn,#makeBtn,.closeapp{flex:0 1 240px;width:240px;max-width:100%;min-height:78px;margin-left:auto;margin-right:auto}
   /* 4 Dec (Fi): "I agree to the Terms" tick box before Make Video (same as the Send form) */
-  .bar .agree{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 12px;font-size:16px;cursor:pointer;color:var(--text)}
+  .bar .agree{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 14px;font-size:16px;cursor:pointer;color:var(--text)}
   .bar .agree input{width:22px;height:22px;margin:0;accent-color:#1E8C7E;flex:none;cursor:pointer}
   .bar .agree a{color:inherit;text-decoration:underline}
   [data-look="purple"] .bar .agree input{accent-color:#4B33C4}
@@ -551,11 +551,12 @@
 
 <div class="bar">
   <div class="trialnote" id="trialNote"></div>
-  <label class="agree"><input type="checkbox" id="msAgree"> <span>I agree to the <a href="../policies.html#terms" target="_blank">Terms</a></span></label>
   <div class="barrow">
     <button class="b1" id="previewBtn">▶ Preview</button>
     <button class="b2" id="makeBtn" hidden>Make Video</button>
   </div>
+  <!-- 2 Jan 2027 (Fi): the order is Preview, then I agree to the Terms, then Free Video With Icon or Without Icon -->
+  <label class="agree"><input type="checkbox" id="msAgree"> <span>I agree to the <a href="../policies.html#terms" target="_blank">Terms</a></span></label>
   <!-- 22 Dec (Fi): see first, then choose. After the preview: Free Video With Icon = the free video with the icon; Without Icon = 1 credit (or buy credits) -->
   <div class="trialtile pictile choosetile" id="trialTile">
     <button type="button" class="pt-half pt-free" id="freeTile" aria-label="Free Video With Icon: make and download the free video with the icon"><span class="pt-lab">Free Video With Icon</span></button>
