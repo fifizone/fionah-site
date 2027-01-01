@@ -324,17 +324,15 @@
   #trialTile .pt-buy{background:var(--btn);color:var(--btn-ink);border-radius:var(--r);padding:12px 8px;box-shadow:4px 4px 0 #A9B0BC}
   [data-look="pastel"] #trialTile .pt-free,[data-look="pastel"] #trialTile .pt-buy{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   #trialTile .pt-free .pt-lab,#trialTile .pt-buy .pt-lab{text-decoration:none}
-  /* 2 Jan 2027 (Fi): Continue matches Without Icon (green edge, shadow, no underline). Side by side, each the same size as
+  /* 2 Jan 2027 (Fi): Free Video With Icon matches Without Icon (green edge, shadow, no underline, words only). Side by side, each the same size as
      Preview and Close App (240 x 78). Two of those are wider than a phone, so on phones they keep the 78 height and share the width */
   #trialTile{justify-content:center;gap:12px;max-width:none;margin:8px 0 14px !important}
-  #trialTile .pt-half{flex:0 1 240px;box-sizing:border-box;min-width:0 !important;height:78px;padding:4px 6px;flex-direction:row;gap:8px}
-  #trialTile .pt-row{flex:none;gap:3px}
+  #trialTile .pt-half{flex:0 1 240px;box-sizing:border-box;min-width:0 !important;height:78px;padding:4px 6px}
   #trialTile .pt-lab{line-height:1.25}
   @media (max-width:540px){
-    #trialTile .pt-half{flex:1 1 0;max-width:240px;flex-direction:column;gap:3px;padding:3px}
-    #trialTile .pt-lab{font-size:14px !important;line-height:1.15}
-    #trialTile .pt-row{zoom:.72}
+    #trialTile .pt-half{flex:1 1 0;max-width:240px;padding:3px}
   }
+  @media (max-width:359px){#trialTile .pt-lab{font-size:14px !important}}
   #musicDrop{border:none;background:var(--btn);color:var(--btn-ink);border-radius:var(--r);box-shadow:4px 4px 0 #A9B0BC}
   [data-look="pastel"] #musicDrop{box-shadow:inset 0 0 0 1.5px #1E8C7E,4px 4px 0 #A9B0BC}
   #musicDrop.hot{background:var(--soft)}
@@ -558,13 +556,13 @@
     <button class="b1" id="previewBtn">▶ Preview</button>
     <button class="b2" id="makeBtn" hidden>Make Video</button>
   </div>
-  <!-- 22 Dec (Fi): see first, then choose. After the preview: Continue = the free video with the icon; Without Icon = 1 credit (or buy credits) -->
+  <!-- 22 Dec (Fi): see first, then choose. After the preview: Free Video With Icon = the free video with the icon; Without Icon = 1 credit (or buy credits) -->
   <div class="trialtile pictile choosetile" id="trialTile">
-    <button type="button" class="pt-half pt-free" id="freeTile" aria-label="Continue: make and download the free video with the icon"><span class="pt-row"><span class="pv ic"></span></span><span class="pt-lab">Continue<br>Free Video With Icon</span></button>
+    <button type="button" class="pt-half pt-free" id="freeTile" aria-label="Free Video With Icon: make and download the free video with the icon"><span class="pt-lab">Free Video With Icon</span></button>
     <span class="pt-line"></span>
-    <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Without icon: 1 credit equals 1 video without the icon"><span class="pt-row"><span class="pcoin">1</span><span class="peq">=</span><span class="pv"></span></span><span class="pt-lab" id="buyLab">Without Icon<br>Buy Credits<br>1 Credit = 1 Video</span></button>
+    <button type="button" class="pt-half pt-buy" id="buyTile" aria-label="Without icon: 1 credit equals 1 video without the icon"><span class="pt-lab" id="buyLab">Without Icon<br>Buy Credits<br>1 Credit = 1 Video</span></button>
   </div>
-  <p class="restline">Already bought credits? <button type="button" class="restlink" id="restoreTop">Restore My Credits</button></p>
+  <p class="restline"><button type="button" class="restlink" id="restoreTop">Restore My Credits</button></p>
   <a class="closeapp" href="../">Close App</a>
   <p class="mailnote">Need help? Message us at <a class="mail" href="mailto:orders@fionah.com">orders@fionah.com</a></p>
 </div>
@@ -995,7 +993,7 @@
     box.innerHTML = `<button type="button" data-i="-1" class="${songNow ? '' : 'on'}">No Music</button>` +
       list.map((x, i) => { const here = songNow && songNow.src === x.src; const head = paidOk && i === 0 ? '<div class="songhead">Free Samples · Every Video</div>' : paidOk && i === FM.free.length ? '<div class="songhead">Without Icon · Credit Videos</div>' : ''; return head + `<button type="button" data-i="${i}" class="${here ? 'on' : ''}" aria-pressed="${here}" aria-label="${i + 1}. ${x.name}"><span class="sn">${i + 1}.</span> ${here && clipRaf ? '■ ' : ''}${here ? x.name : short3(x.name)}${here && clipRaf ? '<i class="songbar"></i>' : ''}</button>`; }).join('');
     const ft = $('freeTile'), fl = ft && ft.querySelector('.pt-lab');
-    if (fl) fl.innerHTML = 'Continue<br>Free Video With Icon' + (songNow && !FM.free.some(x => x.src === songNow.src) ? '<br><small>' + (freeTwin(songNow) ? 'With the free sample of ' + freeTwin(songNow).name : 'With No Music') + '</small>' : '');
+    if (fl) fl.innerHTML = 'Free Video With Icon' + (songNow && !FM.free.some(x => x.src === songNow.src) ? '<br><small>' + (freeTwin(songNow) ? 'With the free sample of ' + freeTwin(songNow).name : 'With No Music') + '</small>' : '');
     box.querySelectorAll('button').forEach(b => b.onclick = () => {
       const i = Number(b.dataset.i);
       if (i < 0) { clearSong(); renderSongs(); return; }
