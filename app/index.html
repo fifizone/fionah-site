@@ -429,11 +429,11 @@
     <p class="tip" id="presetNote" style="display:none"></p>
     <label class="f">Screen Size:</label>
     <div class="seg three" id="shape">
-      <button data-v="auto" class="on">Auto<br><small>match</small></button>
-      <button data-v="16:9">Wide<br><small>16:9</small></button>
+      <button data-v="16:9" class="on">Wide<br><small>16:9</small></button>
       <button data-v="9:16">Reels<br><small>9:16</small></button>
+      <button data-v="auto">Match My<br><small>Images</small></button>
     </div>
-    <p class="tip" id="autoNote">Auto: mostly wide photos make a Wide (16:9) video. Mostly tall photos make a Reels (9:16) video.</p>
+    <p class="tip" id="autoNote" hidden></p>
 
     <label class="f">File size:</label>
     <div class="seg two" id="size">
@@ -568,7 +568,7 @@
   // ---------- state ----------
   const S = {
     slides: [],            // {src: canvas, thumb, motion:'auto'|...}
-    shape: '16:9', autoShape: true, quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
+    shape: '16:9', autoShape: false, quality: 1080, size: 'balanced', imgSec: 5, trSec: 2, strength: 0.26,
     playing: false, t: 0, recording: false,
     logo: null,            // 18 Dec (Fi): the customer's logo (a canvas, see-through kept), or null
     logoSpot: 'TR',        // where it goes (the customer picks; TR = Top Right if they don't). 31 Dec: TL TM TR ML M MR BL BM BR
@@ -753,7 +753,7 @@
     $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       if (S.recording) return;
       $(id).querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on');
-      if (key === 'shape') {   // 1 Jan (Fi): Auto picks Wide or Reels from the photos, so less is cut off
+      if (key === 'shape') {   // 1 Jan (Fi): Match My Images picks Wide or Reels from the images, so less is cut off
         S.autoShape = b.dataset.v === 'auto';
         S.shape = S.autoShape ? pickAutoShape() : b.dataset.v;
         autoInfo();
@@ -772,8 +772,8 @@
     if (!S.autoShape) { n.hidden = true; return; }
     n.hidden = false;
     n.textContent = !S.slides.length
-      ? 'Auto: mostly wide photos make a Wide (16:9) video. Mostly tall photos make a Reels (9:16) video.'
-      : (S.shape === '9:16' ? 'Auto: your photos are mostly tall, so your video is Reels (9:16).' : 'Auto: your photos are mostly wide, so your video is Wide (16:9).');
+      ? 'Match My Images: mostly wide images make a Wide (16:9) video. Mostly tall images make a Reels (9:16) video.'
+      : (S.shape === '9:16' ? 'Match My Images: your images are mostly tall, so your video is Reels (9:16).' : 'Match My Images: your images are mostly wide, so your video is Wide (16:9).');
   }
   function autoShapeNow() {   // called whenever the photo list changes
     if (!S.autoShape) return;
