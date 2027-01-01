@@ -1186,15 +1186,15 @@
     ctx.restore();
   }
   // ---------- where the words go (31 Dec, Fi) ----------
-  // Paid videos (1 Credit, No Icon): Intro, Details and Thank you each pick one of nine spots
-  // (TL TM TR / ML M MR / BL BM BR). Free videos keep the old look: everything at the bottom left.
+  // All videos (2 Jan 2027, Fi; before: credit videos only): Intro, Details and Thank you each pick one of nine spots
+  // (TL TM TR / ML M MR / BL BM BR). They start at the bottom left.
   // Lines in the same spot stack neatly (never on top of each other). Lines in the same row share the width.
   // Words in the same row as the logo move away from it (under a top or middle logo, above a bottom logo).
   const FREE_LOGO = ['TL', 'TM', 'TR', 'M', 'BL', 'BM'];   // free videos: the six logo spots they always had (BR is the fionah.com mark)
   const spotRow = sp => sp[0] === 'T' ? 'T' : sp[0] === 'B' ? 'B' : 'M';
   const spotCol = sp => sp.length < 2 ? 'M' : sp[1] === 'L' ? 'L' : sp[1] === 'R' ? 'R' : 'M';
   function paidNow() { try { return roomy(); } catch (e) { return false; } }
-  function spotsNow() { return paidNow() ? S.spots : { headline: 'BL', subline: 'BL', closing: 'BL' }; }
+  function spotsNow() { return S.spots; }   // 2 Jan 2027 (Fi): everyone picks the word spots, free videos too, same as the Send forms
   function logoSpotNow() { const sp = S.logoSpot || 'TR'; return paidNow() || FREE_LOGO.includes(sp) ? sp : 'TR'; }
   let wordsCl = '';   // the Thank you words (set in draw), so the layout never jumps when they appear
   function wordLayout(W, H) {
@@ -1224,7 +1224,8 @@
         let yb = H - pad - (lg && spotRow(lg) === 'B' ? Math.max(0, (H - u * 0.07) - lb.y + u * 0.03) : 0);
         if (showMark()) {   // free videos (Fi, 1 Jan 2027): words that reach the fionah.com icon (bottom right) move up, so they never cover it
           const low = its[its.length - 1]; ctx.font = low.font;
-          if (x + Math.max(...low.f.lines.map(l => ctx.measureText(l).width)) > W - u * 0.32) yb = Math.min(yb, H - u * 0.15);
+          const lw = Math.max(...low.f.lines.map(l => ctx.measureText(l).width));
+          if (x + lw * (align === 'left' ? 1 : align === 'center' ? 0.5 : 0) > W - u * 0.32) yb = Math.min(yb, H - u * 0.15);
         }
         for (let j = its.length - 1; j >= 0; j--) {
           const it = its[j];
@@ -1409,13 +1410,12 @@
   });
   $('logoRm').addEventListener('click', () => { S.logo = null; showLogo(); });
   const SPOT_NOTES = { BL: 'Words at the bottom move up so your logo fits underneath.', BM: 'Words at the bottom move up so your logo fits underneath.', BR: 'Words at the bottom move up so your logo fits underneath.' };
-  // 31 Dec (Fi): the nine small spot buttons. Words: paid (credit) videos only. Logo: all nine for paid videos, the first six spots for free videos.
+  // 31 Dec (Fi): the nine small spot buttons. Words: all videos (2 Jan 2027). Logo: all nine for paid videos, the first six spots for free videos.
   function spot9Upd() {
     let n = 0; try { n = credits(); } catch (e) {}
     if (!(n > 0) && !FREE_LOGO.includes(S.logoSpot)) S.logoSpot = 'TR';
     document.querySelectorAll('.spot9').forEach(g => {
       const id = g.dataset.for, cur = id === 'logo' ? S.logoSpot : S.spots[id];
-      if (id !== 'logo') g.hidden = !(n > 0);
       g.querySelectorAll('button').forEach(b => {
         b.classList.toggle('on', b.dataset.v === cur);
         b.setAttribute('aria-pressed', b.dataset.v === cur ? 'true' : 'false');
